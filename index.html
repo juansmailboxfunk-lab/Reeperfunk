@@ -44,6 +44,28 @@ input{width:100%;background:#ffffff15;padding:10px;border-radius:6px;cursor:text
 .valve strong{font:italic bold 26px Georgia;letter-spacing:.08em}.valve .round,.valve #keys button{background:#efd5a2;color:#412518}.valve #scale{border-radius:50px}
 .digital article{background:linear-gradient(110deg,#3b4042,#151719);color:#ddd;border-radius:3px}.digital .glass{color:#52ffcb;text-shadow:0 0 7px #00bf91;background:#001d1c;border-radius:2px}.digital .meter{background:#76d6c1;border-radius:0}.digital .round{background:#515657;color:white}.digital strong{text-shadow:none;font-style:italic}
 @media(max-width:540px){strong{font-size:16px;letter-spacing:.14em}small,label{font-size:9px}#ticks b{font-size:12px}#display{font-size:24px}#power{width:46px;height:46px;font-size:20px}.step{width:35px}nav button{font-size:12px}.card button:first-child{font-size:16px}.card button+button{width:34px;font-size:20px}#dial{max-width:100px;max-height:100px}#state{font-size:10px}}
+#filterBtn{font-size:14px;color:#ffca66}
+#filters{background:linear-gradient(135deg,#182729,#0a1416);color:#fff3db;border-radius:13px;padding:3% 4%;box-shadow:inset 0 3px 12px #000;justify-content:flex-start}
+#filters small{color:#ebb968}
+#filters h2{margin:6px 0 10px;font-size:26px}
+.topline,#mode{display:flex;align-items:center;justify-content:space-between;flex:none}
+#scroll{overflow:auto;flex:1;-webkit-overflow-scrolling:touch;padding-right:4px}
+#filters button{font-weight:600;border-radius:8px;min-height:46px;padding:0 14px}
+#mode{position:sticky;top:0;background:#0d191b;padding:5px;border-radius:10px;z-index:1}
+#mode button{flex:1}
+#filters .inc,#filters #apply{background:#ffbf59;color:#241708;border-color:#ffbf59}
+#filters .exc{background:#ff987f;border-color:#ff987f;color:#36160e}
+#filters p,#summary{font-size:14px;line-height:1.45;color:#bfd0cb;margin:9px 0}
+#filters h3{margin:18px 0 7px;font-size:17px}
+#groups button{border:1px solid #576969;margin:0 6px 6px 0;font-size:15px}
+#groups span{display:inline-block;font-size:14px;margin-left:9px;opacity:.77}
+#summary{border-top:1px solid #475859;padding-top:10px;flex:none;color:#ffdca5}
+#apply:disabled{opacity:.55}
+#filters #reset{padding-left:0}
+#filters #cancel{padding-right:0}
+#resultHead{display:flex;align-items:center;justify-content:space-between;color:#ffca66;flex:none}
+#browse.results #map,#browse.results #cityPick{display:none}
+@media(max-width:540px){nav button,#filterBtn{font-size:11px;letter-spacing:0;padding:2px}#groups button,#filters button{font-size:14px;padding:0 8px}#filters h2{font-size:21px}}
 </style>
 <main><article>
 <header><select id="era" aria-label="Receiver style"><option value="valve">1950s</option><option value="classic" selected>1970s</option><option value="digital">1980s</option></select><div><strong>REEPERFUNK</strong><small>INTERNET RADIO</small></div><button id="heart" aria-label="Toggle favourite"></button></header>
@@ -57,8 +79,19 @@ input{width:100%;background:#ffffff15;padding:10px;border-radius:6px;cursor:text
 <button class="step" id="next" aria-label="Next station">+</button></div>
 <div id="keys" aria-label="First six favourites"></div>
 </section>
-<section id="browse" hidden><div id="map" hidden>Loading map…</div><select id="cityPick" aria-label="Choose a city" hidden style="background:#244544;color:white"><option value="">All cities</option></select><input type="search" id="search" placeholder="Search stations, cities or genres" aria-label="Search stations"><div id="list"></div><footer><div id="now"></div><button id="toggle" aria-label="Play or stop"></button></footer></section>
-<nav><button class="on">Player</button><button>Favourites</button><button>Explore</button></nav>
+<section id="browse" hidden><div id="resultHead" hidden><b id="total"></b><button onclick="page(2)">View map ↗</button></div><div id="map" hidden>Loading map…</div><select id="cityPick" aria-label="Choose a city" hidden style="background:#244544;color:white"><option value="">All cities</option></select><input type="search" id="search" placeholder="Search stations, cities or keywords" aria-label="Search stations"><div id="list"></div><footer><div id="now"></div><button id="toggle" aria-label="Play or stop"></button></footer></section>
+<section id="filters" hidden aria-label="Station filters">
+<div class="topline"><div><small>REEPERFUNK • SELECTOR</small><h2>Station filters</h2></div><button id="cancel">Cancel</button></div>
+<div id="scroll">
+<div id="mode"><button id="yes">+ Include</button><button id="no">− Exclude</button></div>
+<p>Choose a mode, then tap keywords. Tap again in the same mode to clear. Numbers show catalogue totals. Leave a group empty for all.</p>
+<div id="groups"></div>
+<p>Any included keyword in each group can match. Exclusions always win. Tags describe the station overall and may vary by show.</p>
+</div>
+<div id="summary" aria-live="polite"></div>
+<div class="topline"><button id="reset">Reset all</button><button id="apply"></button></div>
+</section>
+<nav><button class="on">Player</button><button>Favourites</button><button>Explore</button><button id="filterBtn">Filters</button></nav>
 </article></main><audio preload="none"></audio>
 <script>
 'use strict';
@@ -79,7 +112,100 @@ try{var prefs=JSON.parse(localStorage.reeperfunkRadio || localStorage.barbarella
 function save(){try{localStorage.reeperfunkRadio=JSON.stringify({i:i,favs:favs,era:$('era').value})}catch(e){}}
 $('era').onchange=function(){document.body.className=this.value;save()};
 $('era').onchange();
-stations.forEach(function(s,n){$('ticks').innerHTML+='<b>'+(88+n*2)+'</b>'});
+// Station-level editorial tags, independent of the currently airing show.
+var groups=[
+ ['Discovery','Accessible','Balanced','Adventurous'],
+ ['Broadcast format','Presenters','Specialist shows','DJ sets','Minimal talking','Continuous music'],
+ ['Music','Indie','Post-punk','Electronic','Soul','Jazz','Ambient','Experimental','Hip-hop','Global','Classical','Pop'],
+ ['Record selection','New releases','Deep cuts','Rare records']
+];
+var profiles={
+ 'NDR 90,3':'Accessible|Presenters|Pop|Deep cuts',
+ 'NDR 2':'Accessible|Presenters|Pop|New releases',
+ 'NDR Kultur':'Balanced|Presenters|Specialist shows|Classical|Jazz|Deep cuts',
+ 'N-JOY':'Accessible|Presenters|Pop|Hip-hop|New releases',
+ 'NTS 1':'Balanced|Presenters|Specialist shows|DJ sets|Indie|Post-punk|Electronic|Soul|Jazz|Hip-hop|Global|New releases|Deep cuts|Rare records',
+ 'NTS 2':'Adventurous|Specialist shows|DJ sets|Experimental|Electronic|Ambient|Global|Deep cuts|Rare records',
+ 'KEXP':'Balanced|Presenters|Specialist shows|Indie|Post-punk|Soul|Hip-hop|New releases|Deep cuts',
+ 'Groove Salad':'Accessible|Minimal talking|Continuous music|Electronic|Ambient',
+ 'Drone Zone':'Adventurous|Minimal talking|Continuous music|Ambient|Experimental|Electronic',
+ 'Secret Agent':'Accessible|Minimal talking|Continuous music|Electronic|Jazz|Deep cuts',
+ 'Triple R':'Adventurous|Presenters|Specialist shows|Indie|Post-punk|Experimental|Jazz|Global|New releases|Rare records'
+};
+stations.forEach(function(s){s.tags=(profiles[s.name]||'').split('|')});
+var rules={},draft={},mode=1,editing=false,buttons=[],matches=[];
+try{rules=JSON.parse(localStorage.reeperfunkFilters)||{}}catch(e){}
+function candidates(set){
+ var out=[];
+ stations.forEach(function(s,n){
+  var pass=groups.every(function(group){
+   var required=false,found=false;
+   for(var k=1;k<group.length;k++){
+    var key=group[k],has=s.tags.indexOf(key)>=0;
+    if(set[key]===-1&&has)return false;
+    if(set[key]===1){required=true;if(has)found=true}
+   }
+   return !required||found
+  });
+  if(pass)out.push(n)
+ });
+ return out
+}
+function refreshPool(){
+ matches=candidates(rules);
+ if(!matches.length){rules={};matches=candidates(rules)}
+ $('filterBtn').textContent='Filters'+(Object.keys(rules).length?' • '+matches.length:'');
+ $('ticks').innerHTML='';
+ matches.forEach(function(n,k){
+  var b=document.createElement('b');
+  b.textContent=matches.length===1?98:Math.round(88+20*k/(matches.length-1));
+  $('ticks').appendChild(b)
+ });
+ $('ticks').style.justifyContent=matches.length===1?'center':'space-between'
+}
+function preview(){
+ var result=candidates(draft);
+ $('yes').className=mode===1?'inc':'';
+ $('no').className=mode===-1?'exc':'';
+ $('yes').setAttribute('aria-pressed',mode===1);
+ $('no').setAttribute('aria-pressed',mode===-1);
+ buttons.forEach(function(item){
+  var b=item.button,key=item.key,v=draft[key];
+  b.className=v===1?'inc':v===-1?'exc':'';
+  b.setAttribute('aria-label',key+(v===1?', included':v===-1?', excluded':', neutral'));
+  b.innerHTML=(v===1?'+ ':v===-1?'− ':'')+key+'<span>'+item.count+'</span>'
+ });
+ $('summary').textContent=result.length?result.slice(0,3).map(function(n){return stations[n].name}).join('  ·  ')+(result.length>3?'  + '+(result.length-3)+' more':''):'No matches. Clear a keyword or reset all.';
+ $('apply').disabled=!result.length;
+ $('apply').textContent='Show '+result.length+(result.length===1?' station':' stations')
+}
+groups.forEach(function(group){
+ var h=document.createElement('h3');h.textContent=group[0];$('groups').appendChild(h);
+ group.slice(1).forEach(function(key){
+  var b=document.createElement('button');
+  buttons.push({button:b,key:key,count:stations.filter(function(s){return s.tags.indexOf(key)>=0}).length});
+  b.onclick=function(){if(draft[key]===mode)delete draft[key];else draft[key]=mode;preview()};
+  $('groups').appendChild(b)
+ })
+});
+function panel(open){
+ editing=open;$('filters').hidden=!open;$('player').hidden=open||!!view;$('browse').hidden=open||!view;
+ if(open){
+  draft=JSON.parse(JSON.stringify(rules));mode=1;preview();$('scroll').scrollTop=0
+ }else if(view===2&&map)map.invalidateSize()
+}
+$('filterBtn').onclick=function(){panel(!editing)};
+$('cancel').onclick=function(){panel(false)};
+$('yes').onclick=function(){mode=1;preview()};
+$('no').onclick=function(){mode=-1;preview()};
+$('reset').onclick=function(){draft={};preview()};
+$('apply').onclick=function(){
+ if(!candidates(draft).length)return;
+ rules=draft;try{localStorage.reeperfunkFilters=JSON.stringify(rules)}catch(e){}
+ refreshPool();$('cityPick').value='';page(2,true)
+};
+refreshPool();
+
 ['L','R'].forEach(function(side){
  var marks='';
  for(var a=-40;a<=40;a+=4)marks+='<path transform="rotate('+a+' 150 178)" stroke="'+(a>=20?'#af2614':'#322114')+'" d="M150 48v'+(a%20?7:15)+'"/>';
@@ -88,13 +214,14 @@ stations.forEach(function(s,n){$('ticks').innerHTML+='<b>'+(88+n*2)+'</b>'});
 var arms=document.querySelectorAll('.arm');
 setInterval(function(){if(statusText==='Live'){var angle=Math.random()*48-27;arms[0].style.transform='rotate('+angle+'deg)';arms[1].style.transform='rotate('+(angle+Math.random()*12-6)+'deg)'}},240);
 function render(){
- var s=stations[i],fraction=i/(stations.length-1);
- $('station').textContent=s.name;$('state').textContent=(s.city+'  •  '+statusText).toUpperCase();
+ var s=stations[i],pos=matches.indexOf(i),fraction=matches.length===1 ? 0.5:Math.max(pos,0)/(matches.length-1);
+ $('needle').hidden=pos<0;
+ $('station').textContent=s.name;$('state').textContent=(s.city+'  •  '+statusText+(pos<0?' • Outside filters':'')).toUpperCase();
  $('now').textContent=s.name+' · '+statusText;
  $('heart').textContent=favs.indexOf(i)<0?'♡':'♥';
  $('needle').style.left=(5+90*fraction)+'%';
  $('dial').style.transform='rotate('+(fraction*280-140)+'deg)';
- $('dial').setAttribute('aria-valuenow',i);$('dial').setAttribute('aria-valuemax',stations.length-1);$('dial').setAttribute('aria-valuetext',s.name);
+ $('dial').setAttribute('aria-valuenow',Math.max(0,pos));$('dial').setAttribute('aria-valuemax',matches.length-1);$('dial').setAttribute('aria-valuetext',s.name);
  $('toggle').textContent=active?'Ⅱ':'▶';
  $('player').className=active?'live':'';
  if(statusText!=='Live')arms[0].style.transform=arms[1].style.transform='';
@@ -121,17 +248,23 @@ function play(n){
 }
 audio.onpause=function(){if(active&&audio.paused&&statusText==='Live')stop('Stopped')};
 $('power').onclick=$('toggle').onclick=function(){if(active)stop('Stopped');else play(i)};
-function tune(n){play((n+stations.length)%stations.length)}
+function tune(n){
+ if(matches.length===stations.length)return play((n+stations.length)%stations.length);
+ var pos=matches.indexOf(i),step=n<i?-1:1;
+ if(pos<0)pos=step<0?0:-1;
+ play(matches[(pos+step+matches.length)%matches.length])
+}
 $('prev').onclick=function(){tune(i-1)};$('next').onclick=function(){tune(i+1)};
-$('scale').onclick=function(e){var r=this.getBoundingClientRect();play(Math.max(0,Math.min(stations.length-1,Math.round(((e.clientX-r.left)/r.width-.05)/.9*(stations.length-1)))))};
+$('scale').onclick=function(e){var r=this.getBoundingClientRect();play(matches[Math.max(0,Math.min(matches.length-1,Math.round(((e.clientX-r.left)/r.width-.05)/.9*(matches.length-1))))])};
 $('dial').onkeydown=function(e){if(/^Arrow/.test(e.key)){e.preventDefault();tune(i+(/Right|Up/.test(e.key)?1:-1))}};
 var dragging=false,target;
 function drag(e){
  if(!dragging)return;e.preventDefault();
  var p=e.touches?e.touches[0]:e,r=$('dial').getBoundingClientRect();
  var a=Math.max(-140,Math.min(140,Math.atan2(p.clientX-r.left-r.width/2,r.top+r.height/2-p.clientY)*180/Math.PI));
- target=Math.round((a+140)/280*(stations.length-1));
- $('dial').style.transform='rotate('+a+'deg)';$('station').textContent=stations[target].name;$('state').textContent='RELEASE TO TUNE';$('needle').style.left=(5+90*target/(stations.length-1))+'%'
+ var slot=Math.round((a+140)/280*(matches.length-1));
+ target=matches[slot];$('needle').hidden=false;
+ $('dial').style.transform='rotate('+a+'deg)';$('station').textContent=stations[target].name;$('state').textContent='RELEASE TO TUNE';$('needle').style.left=(5+90*(matches.length===1 ? 0.5 : slot/(matches.length-1)))+'%'
 }
 function begin(e){dragging=true;drag(e)}
 function end(){if(dragging){dragging=false;play(target)}}
@@ -141,14 +274,14 @@ function favourite(n){var j=favs.indexOf(n);if(j<0)favs.unshift(n);else favs.spl
 $('heart').onclick=function(){favourite(i)};
 function library(){
  var list=$('list'),q=$('search').value.trim().toLowerCase(),scroll=list.scrollTop;list.innerHTML='';
- (view===1?favs:stations.map(function(s,n){return n})).forEach(function(n){
- var s=stations[n];if(view===2&&$('cityPick').value&&s.city!==$('cityPick').value)return;if((s.name+' '+s.city+' '+s.genre).toLowerCase().indexOf(q)<0)return;
+ (view===1?favs:matches).forEach(function(n){
+ var s=stations[n];if(view===2&&$('cityPick').value&&s.city!==$('cityPick').value)return;if((s.name+' '+s.city+' '+s.genre+' '+s.tags.join(' ')).toLowerCase().indexOf(q)<0)return;
  var tile=document.createElement('div');tile.className='card'+(i===n?' on':'');
  tile.style.backgroundColor=['#185681','#99314f','#10665c','#a54821','#333340','#674c83'][n%6];
  tile.innerHTML='<button>'+s.name+'<small>'+s.city+' · '+s.genre+'</small></button><button aria-label="Toggle favourite for '+s.name+'">'+(favs.indexOf(n)<0?'♡':'♥')+'</button>';
  tile.firstChild.onclick=function(){play(n)};tile.lastChild.onclick=function(){favourite(n)};list.appendChild(tile)
  });
- if(!list.children.length)list.textContent=q?'No matches. Clear the search to see all stations.':'Tap a heart in Explore to save a station.';
+ if(!list.children.length)list.textContent=q||view===2?'No matches. Try another city, search or filter.':'Tap a heart in Explore to save a station.';
  list.scrollTop=scroll
 }
 $('search').oninput=library;
@@ -158,15 +291,26 @@ function chooseCity(name){
  if(map)map.setView(cities[name]||[20,5],name?6:1)
 }
 $('cityPick').onchange=function(){chooseCity(this.value)};
-var tabs=document.querySelectorAll('nav button'),map,loading=false;
-function page(n){
+var tabs=document.querySelectorAll('nav button'),map,loading=false,markers={};
+function showCities(){
+ Object.keys(markers).forEach(function(name){
+  var visible=matches.some(function(n){return stations[n].city===name});
+  if(visible)markers[name].addTo(map);else markers[name].remove()
+ })
+}
+function page(n,results){
+ panel(false);
+ $('resultHead').hidden=!results;
+ $('total').textContent=matches.length+(matches.length===1?' station':' stations');
+ $('browse').className=results?'results':'';
+
  view=n;$('player').hidden=!!n;$('browse').hidden=!n;$('cityPick').hidden=$('map').hidden=n!==2;$('search').value='';$('list').scrollTop=0;
  for(var j=0;j<3;j++)tabs[j].className=j===n?'on':'';
- render();if(n===2)explore()
+ render();if(n===2&&!results)explore()
 }
 [0,1,2].forEach(function(n){tabs[n].onclick=function(){page(n)}});
 function explore(){
- if(map){map.invalidateSize();return}if(loading)return;loading=true;
+ if(map){map.invalidateSize();showCities();return}if(loading)return;loading=true;
  var css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(css);
  var script=document.createElement('script');script.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
  script.onerror=function(){loading=false;$('map').textContent='Map offline. Browse stations below.'};
@@ -175,11 +319,11 @@ function explore(){
  map=L.map('map',{minZoom:1,maxZoom:12,worldCopyJump:true}).setView([20,5],1);
  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors © CARTO'}).addTo(map);
  Object.keys(cities).forEach(function(name){
- L.circleMarker(cities[name],{radius:9,color:'#ffd986',weight:2,fillColor:'#ff6800',fillOpacity:1}).addTo(map).bindTooltip(name).on('click',function(){
+ markers[name]=L.circleMarker(cities[name],{radius:9,color:'#ffd986',weight:2,fillColor:'#ff6800',fillOpacity:1}).addTo(map).bindTooltip(name).on('click',function(){
  chooseCity(name)
  })
  });
- map.on('click',function(){chooseCity('')})
+ showCities();map.on('click',function(){chooseCity('')})
  };document.head.appendChild(script)
 }
 render();
