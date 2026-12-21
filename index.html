@@ -463,16 +463,16 @@ html.listen .presets{display:none}
 #slats{transition:transform .53s cubic-bezier(.27,.75,.22,1)}
 @keyframes roll{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
 @media(prefers-reduced-motion:reduce){#crt.open #sleeveFrame:before{animation:none}#slats,#sleeveFrame{transition:none}}
-/* A fixed legend rail above individually hinged, injection-moulded keys. */
+/* Engraved legends and indicator windows share the hinged key face. */
 .studio article{
  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='127' height='127'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath d='M0 0h127v127H0z' opacity='.14' filter='url(%23n)'/%3E%3C/svg%3E");
  --resin:var(--grain),radial-gradient(ellipse at 34% 12%,#f2eee2 0%,#e6e1d4 55%,#d9d4c6 100%);
  --graphite:var(--grain),linear-gradient(145deg,#565651,#383835 78%,#32322f);
- --rail:30px
+
 }
 .studio nav{
- position:relative;height:12.4%;min-height:84px;margin:0;padding:0 3px;overflow:hidden;
- background:linear-gradient(180deg,#5b5b54,#393a36 2px,#2c2d29 28px,#161714 30px,#22221e);
+ position:relative;height:10.8%;min-height:78px;margin:0;padding:3px 2px 0;overflow:hidden;
+ background:#35342f;
  border:0;border-radius:3px 3px 0 0;
  box-shadow:0 -1px 0 #888983,0 -2px 0 #fff8,inset 1px 1px 3px #0008,inset -1px 0 1px #fff3
 }
@@ -481,11 +481,11 @@ html.listen .presets{display:none}
 }
 .studio nav button.on:after{display:none}
 .studio nav button span{
- position:absolute;left:0;right:0;top:0;line-height:var(--rail);font-size:13px;font-weight:500;
- color:#f1eee3;text-shadow:0 1px 1px #0007;letter-spacing:.045em
+ position:absolute;left:0;right:0;top:46%;line-height:1.2;font-size:17px;font-weight:500;
+ color:#393831;text-shadow:0 1px 0 #fff,0 -1px .5px #4c453c66;letter-spacing:.005em
 }
 .studio nav button b{
- position:absolute;left:0;right:0;top:var(--rail);height:calc(109% - var(--rail));
+ position:absolute;left:0;right:0;top:0;height:110%;
  transform-origin:50% 0;transform:perspective(980px) rotateX(0deg);
  transition:transform .155s cubic-bezier(.15,.55,.18,1.08),box-shadow .15s;
  border-radius:2px 2px 3px 3px;
@@ -498,7 +498,7 @@ html.listen .presets{display:none}
  box-shadow:inset 0 8px 7px -6px #0006,inset 2px 0 3px #0002,inset -2px 0 3px #0003,inset 0 -2px 1px #fffa,0 1px #978f80,0 5px #b1aa9b,0 6px #726e64,0 9px 5px #0009
 }
 .studio nav button b:after{
- content:'';position:absolute;left:50%;margin-left:-10px;top:23%;width:20px;height:4px;border-radius:1px;
+ content:'';position:absolute;left:50%;margin-left:-10px;top:26%;width:20px;height:4px;border-radius:1px;
  background:linear-gradient(#272621,#514b3e);box-shadow:inset 0 1px 2px #13120f,0 1px 0 #fff9;transition:box-shadow .25s
 }
 .studio #player[data-power=on]~nav button.on b:after{
@@ -506,8 +506,8 @@ html.listen .presets{display:none}
  box-shadow:inset 0 1px 1px #773215aa,0 1px 0 #fff7,0 0 5px #ff6b1988
 }
 .studio nav button:focus-visible{outline-offset:-3px}
-@media(max-height:780px){.studio article{--rail:26px}}
-@media(max-width:500px){.studio nav button span{font-size:12px}}
+
+@media(max-width:500px){.studio nav button span{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.studio nav button b{transition:none}}
 /* Surface and lighting */
 .studio article{position:relative;--ivory:linear-gradient(145deg,#f7efe0,#cdc0ac)}
@@ -656,7 +656,7 @@ html[data-wear="2"] #switches>button:not(#master),html[data-wear="2"] nav button
 <div id="summary" aria-live="polite"></div>
 <div class="topline"><button id="reset">Reset all</button><button id="apply"></button></div>
 </section>
-<nav aria-label="Radio"><button><span>Player</span><b aria-hidden="true"></b></button><button><span>On Air</span><b aria-hidden="true"></b></button><button><span>Stations</span><b aria-hidden="true"></b></button><button id="saves"><span>Crate</span><b aria-hidden="true"></b></button></nav>
+<nav aria-label="Radio"><button><b><span>Player</span></b></button><button><b><span>On Air</span></b></button><button><b><span>Stations</span></b></button><button id="saves"><b><span>Crate</span></b></button></nav>
 </article></main>
 <div id="lightbox" role="dialog" aria-modal="true" aria-label="Artwork" hidden><div id="largeArt"></div><div id="caption"></div><button class="plain" id="dismiss">Close</button></div>
 <div id="notice" role="status" hidden></div><audio preload="none"></audio>
