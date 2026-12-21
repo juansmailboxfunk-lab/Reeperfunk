@@ -1136,6 +1136,11 @@ function releasePlayer(){
 }
 try{meterWanted=localStorage.rfMeters!=='off'}catch(e){meterWanted=true}
 var vuAngles=[-51,-51],vuSeen=false,vuStart=0;
+function suspendAnalysis(){
+ if(context&&context.suspend&&context.state!=='closed'){
+  try{var pending=context.suspend();if(pending&&pending.catch)pending.catch(function(){})}catch(e){}
+ }
+}
 function setupMeters(){
  try{
   if(!context){
@@ -1318,7 +1323,11 @@ function pollTrack(token){
  if(token!==version||!active)return;
  if(stations[i].key||stations[i].name==='KCRW Eclectic24')return;
  var src=sources[stations[i].name];
- if(!src)return sampleStream(token);
+ if(!src){
+  // In direct mode never open a second connection to the live stream.
+  if(!nativePlayback)sampleStream(token);
+  return
+ }
  var xhr=request=new XMLHttpRequest();
  function finish(){
   if(token!==version||xhr!==request)return;
@@ -1375,6 +1384,7 @@ function play(n,backup,direct,fromScan){
  vuSeen=false;vuStart=0;
  var desired=(meterWanted||(hardwareOnly&&level<1&&level>0))&&!direct&&!nativePlayback&&setupMeters()?meterAudio:plainAudio;
  if(desired!==audio){releasePlayer();audio=desired}
+ if(nativePlayback)suspendAnalysis();
  blockedVolume=hardwareOnly&&audio===plainAudio&&level>0&&level<1;
  if(blockedVolume){scanOff();notifyRadio('Stream volume unavailable. Set iPad volume, then tap DEVICE to unmute.')}
  var token=++version;clearTrack();i=n;save();active=true;statusText=backup?'Trying backup…':'Connecting…';render();
@@ -1767,9 +1777,15 @@ function settings(){
  action('Lock screen audio · '+(nativePlayback?'On':'Off'),function(){
   nativePlayback=!nativePlayback;
   try{localStorage.rfNative=nativePlayback?'on':'off'}catch(e){}
-  closeTray();if(active)play(i);
+  closeTray();if(active)play(i);else if(nativePlayback)suspendAnalysis();
   notifyRadio(nativePlayback?'Using system playback. Try locking your screen.':'Standard playback restored.')
  },'Uses direct playback for older iPads. Switching restarts the station. Use device volume. VU is simulated and audio analysis is unavailable. System controls depend on Safari.',nativePlayback);
+ var directURL=allowedURL((active&&audio.src)||stations[i].url);
+ if(directURL){
+  link(tray,'Open stream in Safari ↗',directURL);
+  tray.lastChild.onclick=function(){closeTray();stop('Opened externally');suspendAnalysis()};
+  node(tray,'small','Plays '+stations[i].name+' in a separate tab using device volume. Reeperfunk controls and sleep timer do not control that tab.')
+ }
  action(tourEnd?'Stop World Tour':'Start World Tour',function(){closeTray();if(tourEnd)tourEnd=0;else visit();clock()},'Visit a different city every 15 minutes within your filters.',!!tourEnd);
  action(sleepEnd?'Sleep timer · '+Math.ceil((sleepEnd-Date.now())/60000)+' min':'Sleep timer',function(){
   sheet('Sleep timer');note('Keep Reeperfunk open. If Safari suspends the page, the timer resumes when you return.');
@@ -1785,7 +1801,7 @@ function settings(){
   }catch(e){}
  },'Tap Controls again to return.');
  action('Night mode · '+(html.classList.contains('night')?'On':'Off'),function(){html.classList.toggle('night');settings()});
- action('Tuning clicks & static · '+(fx?'On':'Off'),function(){fx=!fx&&setupMeters();clickSound(false);settings()});
+ if(!nativePlayback)action('Tuning clicks & static · '+(fx?'On':'Off'),function(){fx=!fx&&setupMeters();clickSound(false);settings()});
  var label=note('Display brightness · '+brightness+'%'),slider=node(tray,'input','');
  slider.type='range';slider.min=25;slider.max=100;slider.value=brightness;slider.setAttribute('aria-label','Display brightness');
  slider.oninput=function(){brightness=+slider.value;$('shadeScreen').style.opacity=1-brightness/100;label.textContent='Display brightness · '+brightness+'%'};
