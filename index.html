@@ -443,6 +443,52 @@ html.listen .presets{display:none}
 #upper #display .readout,#crt{transition:opacity .8s,filter .8s}
 #player[data-power=off] #keys .on:before{background:#aaa;box-shadow:none}
 @media(max-width:550px){.studio nav #saves{font-size:14px}.studio #strip button,.studio #strip #scan{font-size:12px;padding:0 3px}}
+/* Brushed aluminium with irregular grain and edge wear */
+.studio article{
+ background:radial-gradient(ellipse at 16% 78%,#a28b6412,transparent 23%),
+ repeating-linear-gradient(0deg,#fff1 0,transparent 1px,#25231d08 2px,transparent 3px),
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.08 .78' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='%23777' opacity='.29' filter='url(%23g)' d='M0 0h190v190H0z'/%3E%3C/svg%3E"),
+ linear-gradient(117deg,#f3f2ef 0%,#d1d1cd 47%,#e8e7e2 76%,#c9cac6);
+ box-shadow:inset 1px 2px 2px #fff9,inset -2px 0 4px #625a4c55,inset 0 0 20px #4931000c;
+ border-radius:8px 8px 0 0
+}
+#crt{background:#171815}
+#sleeveFrame{overflow:hidden;transform-origin:50% 0;transform:translateY(-1px) scale(var(--zoom,2));transition:transform .53s cubic-bezier(.27,.75,.22,1),border-radius .35s;will-change:transform}
+#crt.open #sleeveFrame{transform:translateY(3.2%) scale(.936);border-radius:11% / 15%;top:0}
+#sleeveFrame:after,#sleeveFrame:before{content:'';position:absolute;top:0;bottom:0;left:0;right:0;pointer-events:none;z-index:1}
+#sleeveFrame:after{background:repeating-linear-gradient(0deg,#09100966 0,transparent 1px,transparent 3px),repeating-linear-gradient(90deg,#ff78661a 0,#63ffb012 1px,#5361ff20 2px,transparent 3px),radial-gradient(ellipse at center,transparent 44%,#10161038 68%,#000b 96%),linear-gradient(145deg,#fff4,transparent 31%);box-shadow:inset 0 0 14px 3px #000b;border-radius:inherit}
+#crt.open #sleeveFrame:before{background:linear-gradient(transparent 25%,#e9fff32b 46%,#10161621 51%,transparent 65%);animation:roll 5.2s linear infinite}
+#crt.open #cover,#crt.open #jacket{filter:blur(.68px) saturate(.79) contrast(1.16)}
+#crt.open #slats{background-color:#161815}
+#slats{transition:transform .53s cubic-bezier(.27,.75,.22,1)}
+@keyframes roll{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
+@media(prefers-reduced-motion:reduce){#crt.open #sleeveFrame:before{animation:none}#slats,#sleeveFrame{transition:none}}
+/* The hit area stays fixed while the key pivots into its well. */
+.studio nav{height:11%;margin:0 -4.4%;padding:5px 4px 0;background:linear-gradient(#121311,#393832 72%,#151512);border-radius:3px 3px 0 0;overflow:hidden}
+.studio nav button,.studio nav button.on,.studio nav button:active,.studio nav #saves{
+ position:relative;display:block;margin:0 1px;padding:0;min-height:0;border:0;background:transparent;box-shadow:none;transform:none;transition:none;font-weight:500;cursor:pointer
+}
+.studio nav button.on:after{display:none}
+.studio nav button span{
+ position:absolute;top:0;left:0;right:0;height:111%;padding-top:0;display:flex;flex-direction:column;justify-content:center;align-items:center;
+ transform-origin:center top;transform:perspective(640px) rotateX(0deg);
+ transition:transform .19s cubic-bezier(.3,.72,.2,1),box-shadow .18s;
+ border-radius:4px;background:linear-gradient(90deg,#00000010,transparent 4%,transparent 94%,#6e56331a),linear-gradient(#d3cbbb,#f6f1e4 7%,#e4dece 87%,#cec5b4);
+ box-shadow:inset 1px 2px 2px #fff9,inset -2px 0 2px #71665544,1px 0 2px #0009;
+ color:#2c2b26;letter-spacing:.01em
+}
+.studio nav button.on span,.studio nav button:active span{
+ transform:perspective(640px) rotateX(-33deg);
+ box-shadow:inset 0 10px 12px -6px #0006,inset 2px 0 3px #0003,inset -3px 0 4px #0002,inset 0 -3px 1px #fff7,0 5px 0 #857c6d,0 7px 4px #0008;
+ background:linear-gradient(#bcb4a5,#ddd6c7 24%,#ece5d7 96%,#c3b9a7)
+}
+.studio nav button span:after{
+ content:'';width:30px;height:5px;margin:10px 0 12px;border-radius:2px;background:#423e35;
+ box-shadow:inset 0 2px 2px #000c,0 1px 1px white;transition:background .38s,box-shadow .38s
+}
+.studio #player[data-power=on]~nav button.on span:after{
+ background:#ff8c29;box-shadow:inset 0 1px 2px #793006,0 1px 1px #fff9,0 0 7px #ff6500bd,0 0 15px #ff640056
+}
 </style>
 <div id="shadeScreen"></div><div id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="heading"><div id="tray"><div class="topline"><h2 id="heading"></h2><button id="closeSheet">Close ×</button></div><div id="inside"></div></div></div><main><article>
 <header><strong>Reeperfunk</strong><button id="settings" aria-label="Receiver controls" title="Receiver controls">02</button></header>
@@ -489,7 +535,7 @@ html.listen .presets{display:none}
 <div id="summary" aria-live="polite"></div>
 <div class="topline"><button id="reset">Reset all</button><button id="apply"></button></div>
 </section>
-<nav aria-label="Radio"><button>Player</button><button>On Air</button><button>Stations</button><button id="saves">Crate</button></nav>
+<nav aria-label="Radio"><button><span>Player</span></button><button><span>On Air</span></button><button><span>Stations</span></button><button id="saves"><span>Crate</span></button></nav>
 </article></main>
 <div id="lightbox" role="dialog" aria-modal="true" aria-label="Artwork" hidden><div id="largeArt"></div><div id="caption"></div><button class="plain" id="dismiss">Close</button></div>
 <div id="notice" role="status" hidden></div><audio preload="none"></audio>
@@ -1922,7 +1968,7 @@ function settings(){
  if(!nativePlayback)action('Tuning clicks & static · '+(fx?'On':'Off'),function(){fx=!fx&&setupMeters();clickSound(false);settings()});
  link(tray,'Station website ↗',$('site').href);
  if(!$('schedule').hidden)link(tray,'Programme schedule ↗',$('schedule').href);
- note('Tap the grille to reveal the artwork. Hold a preset to store a station. VU LIVE measures audio. SIM is decorative.')
+ note('Hover to preview the cover. Click or tap to lock or release the grille. Hold a preset to store a station. VU LIVE measures audio. SIM is decorative.')
 }
 $('settings').onclick=settings;
 // No microphone. Only encode a fresh sample after the explicit button press.
@@ -2022,16 +2068,30 @@ setInterval(paintPower,60000);
 $('master').onclick=function(){
  if(lit){lit=false;sleepEnd=0;stop('Off')}else{lit=true;play(i)}
 };
-$('crt').onclick=function(){
- var open=this.classList.toggle('open');this.setAttribute('aria-expanded',String(open));paintTube()
-};
+var pinned=false,grille=$('crt'),lastTouch=0;
+function showCover(open){
+ sizeGrille();
+ grille.classList.toggle('open',open);
+ grille.setAttribute('aria-expanded',String(open));
+ grille.setAttribute('aria-pressed',String(pinned));
+ paintTube()
+}
+grille.addEventListener('touchstart',function(){lastTouch=Date.now()},{passive:true});
+grille.onmouseenter=function(){if(Date.now()-lastTouch>950)showCover(true)};
+grille.onmouseleave=function(){if(!pinned)showCover(false)};
+grille.onclick=function(){pinned=!pinned;showCover(pinned)};
 $('scale').onkeydown=$('dial').onkeydown;
 for(var j=0;j<=10;j++){
  var r=(j*28-140)*Math.PI/180;
  var mark=node($('ring'),'i',j);
  mark.style.left=(50+62*Math.sin(r))+'%';mark.style.top=(50-62*Math.cos(r))+'%'
 }
-function sizeGrille(){if($('crt').offsetWidth)$('crt').style.setProperty('--reveal',$('crt').offsetWidth+'px')}
+function sizeGrille(){
+ var el=$('crt'),w=el.offsetWidth,h=el.offsetHeight;
+ if(!w||!h)return;
+ el.style.setProperty('--reveal',w+'px');
+ el.style.setProperty('--zoom',Math.max(1,h/w+.01))
+}
 window.addEventListener('resize',sizeGrille);sizeGrille();
 
 wireMedia();latch(0);render();
