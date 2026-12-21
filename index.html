@@ -471,13 +471,13 @@ html.listen .presets{display:none}
 
 }
 .studio nav{
- position:relative;height:10.8%;min-height:78px;margin:0;padding:3px 2px 0;overflow:hidden;
- background:#35342f;
- border:0;border-radius:3px 3px 0 0;
- box-shadow:0 -1px 0 #888983,0 -2px 0 #fff8,inset 1px 1px 3px #0008,inset -1px 0 1px #fff3
+ position:relative;height:10.8%;min-height:78px;margin:0;padding:1px 1px 0;overflow:hidden;
+ background:#746f65;
+ border:0;border-radius:2px 2px 0 0;
+ box-shadow:0 -1px 0 #fff8,inset 0 1px 1px #0003
 }
 .studio nav button,.studio nav button.on,.studio nav button:active,.studio nav #saves{
- position:relative;display:block;margin:0 1px;padding:0;min-height:0;border:0;background:transparent;box-shadow:none;transform:none;transition:none;cursor:pointer
+ position:relative;display:block;margin:0;padding:0;min-height:0;border:0;background:transparent;box-shadow:none;transform:none;transition:none;cursor:pointer
 }
 .studio nav button.on:after{display:none}
 .studio nav button span{
@@ -485,17 +485,17 @@ html.listen .presets{display:none}
  color:#393831;text-shadow:0 1px 0 #fff,0 -1px .5px #4c453c66;letter-spacing:.005em
 }
 .studio nav button b{
- position:absolute;left:0;right:0;top:0;height:110%;
- transform-origin:50% 0;transform:perspective(980px) rotateX(0deg);
+ position:absolute;left:0;right:1px;top:0;height:110%;
+ transform-origin:50% 0;transform:perspective(2400px) rotateX(0deg);
  transition:transform .155s cubic-bezier(.15,.55,.18,1.08),box-shadow .15s;
  border-radius:2px 2px 3px 3px;
  background:linear-gradient(90deg,#fffc 0,transparent 3px,transparent 96%,#463d2c19),linear-gradient(#73695766,#fff3 4px,transparent 7px),var(--resin);
- box-shadow:inset 0 1px 1px #fdfcf8,inset -2px 0 1px #544b383d,inset 1px 0 1px #fff,0 -2px 3px #0009
+ box-shadow:inset 0 1px 1px #fdfcf8,inset -1px 0 1px #544b3826,inset 1px 0 1px #fff9
 }
 .studio nav button.on b,.studio nav button:active b{
- transform:perspective(980px) rotateX(-34deg);
+ transform:perspective(2400px) rotateX(-34deg);
  background:linear-gradient(180deg,#322a1b50,transparent 32%,#ded7c542),var(--resin);
- box-shadow:inset 0 8px 7px -6px #0006,inset 2px 0 3px #0002,inset -2px 0 3px #0003,inset 0 -2px 1px #fffa,0 1px #978f80,0 5px #b1aa9b,0 6px #726e64,0 9px 5px #0009
+ box-shadow:inset 0 8px 7px -6px #0006,inset 1px 0 2px #0002,inset -1px 0 2px #0002,inset 0 -2px 1px #fffa,0 1px #978f80,0 5px #b1aa9b,0 6px #726e64,0 9px 5px #0009
 }
 .studio nav button b:after{
  content:'';position:absolute;left:50%;margin-left:-10px;top:26%;width:20px;height:4px;border-radius:1px;
@@ -610,6 +610,9 @@ html[data-wear="2"] #switches>button:not(#master),html[data-wear="2"] nav button
 #crt #slats:after{width:5px;background:linear-gradient(90deg,#aba9a4,#e1e0db 65%,#c2c1bb)}
 .studio #strip button,.studio #strip #scan{font-weight:500;color:#31322f}
 .studio #keys button:after{font-size:14px;font-weight:500}
+#crt,#crt *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.studio #rotary #volLabel{min-height:32px;bottom:-4px}
+.studio #strip button,.studio #strip #scan{letter-spacing:0}
 </style>
 <div id="shadeScreen"></div><div id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="heading"><div id="tray"><div class="topline"><h2 id="heading"></h2><button id="closeSheet">Close ×</button></div><div id="inside"></div></div></div><main><article>
 <header><strong>Reeperfunk</strong><button id="settings" aria-label="Receiver controls" title="Receiver controls">02</button></header>
@@ -843,6 +846,13 @@ stations.forEach(function(s){
   s.url=s.url.replace('ice5.',alternateHosts[match[1]]+'.')
  }
  if(s.name==='KCRW Eclectic24')s.backup=s.url+'/playlist.m3u8'
+});
+// The first NTS redirect lacks CORS on some networks. Use the station's
+// load-balanced Radio Mast target and keep the original URL as a fallback.
+stations.forEach(function(s){
+ if(s.name==='NTS 1'||s.name==='NTS 2'){
+  s.backup=s.url;s.url='https://streams.radiomast.io/nts'+s.name.slice(-1)
+ }
 });
 var curatedCount=stations.length;
 
@@ -1321,32 +1331,36 @@ function notifyRadio(msg){
  noticeTimer=setTimeout(function(){$('notice').hidden=true},3800)
 }
 // Use the media element where supported, otherwise control stream gain in Web Audio.
-var gainNode,level=1,volDrag=null,hardwareOnly=false,blockedVolume=false;
+var gainNode,level=1,volDrag=null,hardwareOnly=false,restoreLevel=1;
 try{plainAudio.volume=.71;hardwareOnly=Math.abs(plainAudio.volume-.71)>.01;plainAudio.volume=1}catch(e){hardwareOnly=true}
-try{var oldLevel=parseFloat(localStorage.rfLevel);if(oldLevel>=0&&oldLevel<=1)level=oldLevel}catch(e){}
+try{var oldLevel=parseFloat(localStorage.rfLevel);if(oldLevel>=0&&oldLevel<=1)level=oldLevel;if(level>0)restoreLevel=level}catch(e){}
+function deviceVolume(){return hardwareOnly&&audio===plainAudio&&(active||nativePlayback)}
 function setLevel(value){
+ if(!isFinite(value))return;
  level=Math.max(0,Math.min(1,value));var pct=Math.round(level*100);
+ if(level>0)restoreLevel=level;
  if(gainNode)gainNode.gain.value=level;
- if(!hardwareOnly)plainAudio.volume=level;
- plainAudio.muted=level===0||blockedVolume;
+ if(!hardwareOnly)try{plainAudio.volume=level}catch(e){hardwareOnly=true}
+ plainAudio.muted=level===0;
  $('volume').style.transform='rotate('+(level*280-140)+'deg)';
  $('volume').setAttribute('aria-valuenow',pct);
- $('volLabel').textContent=blockedVolume?'DEVICE':pct===0?'MUTED':hardwareOnly&&active&&audio===plainAudio?'VOLUME · iPad':'VOL '+pct+'%'
+ $('volLabel').textContent=level===0?'Unmute':deviceVolume()?'iPad buttons':'Vol '+pct+'%';
+ $('volume').setAttribute('aria-valuetext',level===0?'Muted':deviceVolume()?'Device volume':pct+' percent')
 }
-function finishVolume(){
- if(!volDrag)return;volDrag=null;
- try{localStorage.rfLevel=String(level)}catch(e){}
- if(hardwareOnly&&audio===plainAudio&&active){
-  if(blockedVolume){notifyRadio('Set the iPad volume first, then tap DEVICE to resume.');return}
-  if(level>0&&level<1){
-   if(!nativePlayback&&!meterWanted&&setupMeters()){meterWanted=true;play(i);return}
-   notifyRadio('Use the iPad buttons for this stream.')
-  }
+function finishVolume(e){
+ if(!volDrag)return;
+ var v=volDrag;volDrag=null;
+ if(e&&!v.moved&&v.circular&&e.type!=='touchcancel'&&e.type!=='blur'){
+  if(Math.abs(v.angle)<=150)setLevel((Math.max(-140,Math.min(140,v.angle))+140)/280)
  }
+ try{localStorage.rfLevel=String(level)}catch(err){}
+ if(deviceVolume()&&level>0)notifyRadio(nativePlayback?'Use iPad volume buttons. For dial control turn off Lock screen audio in 02.':'Use the iPad volume buttons for this stream.')
 }
 function volMove(e){
  if(!volDrag)return;
  e.preventDefault();var p=e.touches?e.touches[0]:e;
+ if(!volDrag.moved&&Math.abs(p.clientX-volDrag.x)+Math.abs(p.clientY-volDrag.y)<3)return;
+ volDrag.moved=true;
  if(volDrag.circular){
   var angle=Math.atan2(p.clientX-volDrag.cx,volDrag.cy-p.clientY)*180/Math.PI;
   var step=(angle-volDrag.angle+540)%360-180;
@@ -1355,6 +1369,7 @@ function volMove(e){
 }
 function volStart(e){
  if(dragging)return;
+ if(audio===meterAudio&&context&&context.state!=='running')setupMeters();
  e.preventDefault();var p=e.touches?e.touches[0]:e;
  var box=$('volume').parentNode.getBoundingClientRect();
  var cx=box.left+box.width/2,cy=box.top+box.height/2,dx=p.clientX-cx,dy=cy-p.clientY;
@@ -1369,10 +1384,22 @@ $('volume').onkeydown=function(e){
  e.preventDefault();volDrag={};setLevel(level+(/Right|Up/.test(e.key) ? 0.05 : -0.05));finishVolume()
 };
 $('volLabel').onclick=function(){
- if(blockedVolume){
-  blockedVolume=false;setLevel(1);try{localStorage.rfLevel='1'}catch(e){}
- }else notifyRadio('Turn the outer edge, or drag up and down from the centre.')
+ if(deviceVolume()&&level>0){
+  sheet('iPad volume');
+  note('This station is playing at device volume. Use the physical buttons on the iPad.');
+  if(nativePlayback)action('Try the receiver dial',function(){
+   nativePlayback=false;try{localStorage.rfNative='off'}catch(e){}
+   closeTray();if(active)play(i);else setLevel(level)
+  },'Turns off Lock screen audio and reconnects. Some streams only support device volume.');
+  action('Mute',function(){setLevel(0);try{localStorage.rfLevel='0'}catch(e){}closeTray()});
+  return
+ }
+ setLevel(level===0?restoreLevel:0);
+ try{localStorage.rfLevel=String(level)}catch(e){}
 };
+$('volume').addEventListener('wheel',function(e){
+ e.preventDefault();volDrag={moved:true};setLevel(level+(e.deltaY>0?-.04:.04));finishVolume()
+},{passive:false});
 setLevel(level);
 // The scan interval starts when sound begins, not while buffering.
 var scanning=false,scanTimer,scanMisses=0;
@@ -1657,17 +1684,16 @@ function sampleStream(token){
  }).catch(function(){finish()})
 }
 
-function stop(msg){account();remotePaused=false;tourEnd=0;scanOff();blockedVolume=false;version++;clearTrack();clearTimeout(timeout);active=false;audio.pause();audio.removeAttribute('src');audio.load();statusText=msg;render()}
+function stop(msg){account();remotePaused=false;tourEnd=0;scanOff();version++;clearTrack();clearTimeout(timeout);active=false;audio.pause();audio.removeAttribute('src');audio.load();statusText=msg;render()}
 function play(n,backup,direct,fromScan){
  account();if(n!==i)burst();
  if(!fromScan)scanOff();
  remotePaused=false;if(active&&n!==i)clickSound(true);
  vuSeen=false;vuStart=0;
- var desired=(meterWanted||(hardwareOnly&&level<1&&level>0))&&!direct&&!nativePlayback&&setupMeters()?meterAudio:plainAudio;
+ var desired=(meterWanted||hardwareOnly)&&!direct&&!nativePlayback&&setupMeters()?meterAudio:plainAudio;
  if(desired!==audio){releasePlayer();audio=desired}
  if(nativePlayback)suspendAnalysis();
- blockedVolume=hardwareOnly&&audio===plainAudio&&level>0&&level<1;
- if(blockedVolume){scanOff();notifyRadio('Stream volume unavailable. Set iPad volume, then tap DEVICE to unmute.')}
+ if(hardwareOnly&&audio===plainAudio&&level>0&&level<1)notifyRadio('Direct playback uses the iPad volume buttons.');
  var token=++version;clearTrack();i=n;save();active=true;statusText=backup?'Trying backup…':'Connecting…';render();
  clearTimeout(timeout);
  function fail(error){
@@ -1682,7 +1708,13 @@ function play(n,backup,direct,fromScan){
  }
  timeout=setTimeout(fail,18000);
  audio.onerror=function(){if(audio.error)fail()};audio.onended=fail;
- audio.onplaying=function(){if(token===version&&active&&!audio.paused){clearTimeout(timeout);statusText='Live';startLog();scanReady();recordPlay(token);render();clearTrack();pollTrack(token)}};
+ audio.onplaying=function(){if(token===version&&active&&!audio.paused){clearTimeout(timeout);
+  if(audio===meterAudio&&context.state&&context.state!=='running'){
+   setupMeters();setTimeout(function(){
+    if(token===version&&active&&audio===meterAudio&&context.state!=='running')play(n,backup,true,fromScan)
+   },1200)
+  }
+  statusText='Live';startLog();scanReady();recordPlay(token);render();clearTrack();pollTrack(token)}};
  audio.onwaiting=function(){if(active&&token===version){account();clearTrack();clearTimeout(scanTimer);statusText='Buffering…';render();clearTimeout(timeout);timeout=setTimeout(fail,18000)}};
  audio.onpause=function(){
   if(token!==version||!active||!audio.paused||audio.error)return;
@@ -1794,7 +1826,7 @@ function bindTuning(el){
 }
 bindTuning($('scale'));bindTuning($('dial'));
 window.onmousemove=function(e){if(volDrag)volMove(e);else drag(e)};
-window.onmouseup=function(){finishVolume();end(false)};
+window.onmouseup=function(e){finishVolume(e);end(false)};
 window.onblur=function(){end(true);finishVolume()};
 function favourite(n){var j=favs.indexOf(n);if(j<0)favs.unshift(n);else favs.splice(j,1);save();render()}
 $('heart').onclick=function(){favourite(i)};
@@ -2102,7 +2134,7 @@ function settings(){
 
  link(tray,'Station website ↗',$('site').href);
  if(!$('schedule').hidden)link(tray,'Programme schedule ↗',$('schedule').href);
- note('Hover to preview the cover. Click or tap to lock or release the grille. Hold a preset to store a station. VU LIVE measures audio. SIM is decorative.')
+ note('Hold the grille to peek, release to close. Tap to pin or release. Swipe to change CRT modes. Hold a preset to store a station. VU LIVE measures audio. SIM is decorative.')
 }
 $('settings').onclick=settings;
 // No microphone. Only encode a fresh sample after the explicit button press.
@@ -2206,7 +2238,7 @@ setInterval(paintPower,60000);
 $('master').onclick=function(){
  if(lit){lit=false;sleepEnd=0;stop('Off')}else play(i)
 };
-var pinned=false,grille=$('crt'),lastTouch=0;
+var pinned=false,grille=$('crt'),lastTouch=0,peekTimer,peeking=false,swiping=false;
 function showCover(open){
  sizeGrille();
  grille.classList.toggle('open',open);
@@ -2214,7 +2246,7 @@ function showCover(open){
  grille.setAttribute('aria-pressed',String(pinned));refreshScreen();
  paintTube()
 }
-grille.addEventListener('touchstart',function(){lastTouch=Date.now()},{passive:true});
+
 grille.onmouseenter=function(){if(Date.now()-lastTouch>950)showCover(true)};
 grille.onmouseleave=function(){if(!pinned)showCover(false)};
 grille.onclick=function(){if(Date.now()<ignoreTap)return;pinned=!pinned;showCover(pinned)};
@@ -2255,13 +2287,33 @@ function changeScreen(n){
  prefs03.screen=(n+4)%4;storePanel();pinned=true;showCover(true);
  notifyRadio(modes[prefs03.screen]+' · '+(prefs03.screen+1)+' / 4')
 }
-grille.addEventListener('touchstart',function(e){swipeX=e.touches[0].clientX;swipeY=e.touches[0].clientY},{passive:true});
-grille.addEventListener('touchend',function(e){
- var p=e.changedTouches[0],dx=p.clientX-swipeX;
- if(Math.abs(dx)>32&&Math.abs(dx)>Math.abs(p.clientY-swipeY)){
-  e.preventDefault();ignoreTap=Date.now()+500;changeScreen(prefs03.screen+(dx<0?1:-1))
+function releasePeek(){
+ clearTimeout(peekTimer);lastTouch=Date.now();
+ if(peeking){showCover(pinned);ignoreTap=lastTouch+550}
+ peeking=false
+}
+grille.addEventListener('touchstart',function(e){
+ releasePeek();swiping=false;
+ if(e.touches.length!==1){swiping=true;return}
+ swipeX=e.touches[0].clientX;swipeY=e.touches[0].clientY;
+ if(!pinned)peekTimer=setTimeout(function(){peeking=true;showCover(true)},260)
+},{passive:true});
+grille.addEventListener('touchmove',function(e){
+ var p=e.touches[0];
+ if(Math.abs(p.clientX-swipeX)>12||Math.abs(p.clientY-swipeY)>12){
+  swiping=true;clearTimeout(peekTimer)
  }
+},{passive:true});
+grille.addEventListener('touchend',function(e){
+ var p=e.changedTouches[0],dx=p.clientX-swipeX,dy=p.clientY-swipeY;
+ var tap=!peeking&&!swiping&&Math.abs(dx)<13&&Math.abs(dy)<13;
+ e.preventDefault();ignoreTap=Date.now()+550;
+ releasePeek();
+ if(tap){pinned=!pinned;showCover(pinned);return}
+ if(Math.abs(dx)>32&&Math.abs(dx)>Math.abs(dy))changeScreen(prefs03.screen+(dx<0?1:-1))
 },{passive:false});
+grille.addEventListener('touchcancel',releasePeek);
+grille.oncontextmenu=function(e){e.preventDefault()};
 grille.onkeydown=function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();changeScreen(prefs03.screen+(e.key==='ArrowRight'?1:-1))}};
 function refreshScreen(){
  clearTimeout(screenTimer);
