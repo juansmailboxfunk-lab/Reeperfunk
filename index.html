@@ -394,11 +394,11 @@ header strong{font-size:32px;letter-spacing:-1.6px}
 .studio #upper #needle{top:32%;bottom:0;background:#fa5000;transition:left .08s ease-out}
 #upper #needle:before{display:none}
 #switches{height:24%;display:flex;align-items:center;justify-content:space-between;padding-right:3%}
-#switches>button{width:7.6vh;height:7.6vh;max-width:14vw;max-height:14vw;min-height:0;border-radius:50%;background:linear-gradient(145deg,#f7efe0,#cdc0ac);box-shadow:inset 1px 2px 2px #fffc,inset -1px -2px 3px #0002,0 2px 1px #726554,1px 6px 7px #0004;display:flex;align-items:center;justify-content:center}
+#switches>button,.studio #switches>button#power{width:7.6vh;height:7.6vh;max-width:14vw;max-height:14vw;min-height:0;border-radius:50%;background:linear-gradient(145deg,#f7efe0,#cdc0ac);box-shadow:inset 1px 2px 2px #fffc,inset -1px -2px 3px #0002,0 2px 1px #726554,1px 6px 7px #0004;display:flex;align-items:center;justify-content:center}
 #switches #master{width:6.4vh;height:6.4vh;background:linear-gradient(135deg,#ff7c15,#ef4500)}
 #switches #master[aria-pressed=false]{filter:saturate(.6)}
-#switches #power{width:8.6vh;height:8.6vh}
-#switches>button:active{transform:translateY(3px);box-shadow:inset 0 2px 5px #0005}
+.studio #switches button#power{width:8.6vh;height:8.6vh}
+#switches>button:active,.studio #switches button#power:active{transform:translateY(3px);box-shadow:inset 0 2px 5px #0005}
 #rotary{width:26%;height:100%;position:relative;display:flex;align-items:center;justify-content:center}
 #ring{position:relative;width:11.6vh;height:11.6vh;max-width:16vw;max-height:16vw}
 #ring i{position:absolute;font:500 12px Helvetica;transform:translate(-50%,-50%)}
@@ -432,7 +432,7 @@ html.listen .presets{display:none}
 #collections button{font-size:11px}
 }
 .studio #strip button,.studio #strip #scan{background:none;border:none;box-shadow:none;width:auto;height:auto;min-height:36px;font-size:14px;text-transform:none;font-weight:500;letter-spacing:0;padding:0 6px}
-.studio #strip #scan.on{color:#ae3808}
+.studio #strip #scan,.studio #strip #levels[aria-pressed=true]{color:#252623}.studio #strip #scan.on{color:#ae3808}
 .studio nav #saves{font:500 18px "Helvetica Neue",Helvetica,Arial,sans-serif;text-transform:none}
 .studio nav #saves.on{font-weight:bold}
 .studio #switches #power{color:#1f201f}
@@ -1551,6 +1551,7 @@ function drawScale(){
  var steps=Math.min(window.innerWidth<520?5:9,len),studio=$('era').value==='studio';
  for(var k=0;k<steps;k++){
   var slot=steps===1?0:Math.round(k*(len-1)/(steps-1));
+  if(len===75&&steps===9)slot=[0,9,19,29,39,49,59,69,74][k];
   var label=node(rail,'b',('0'+(slot+1)).slice(-2));
   if(studio)label.style.left=(len===1?50:slot*100/(len-1))+'%'
  }
