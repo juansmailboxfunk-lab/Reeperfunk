@@ -59,7 +59,7 @@ section{min-height:0;flex:1;display:flex;flex-direction:column}
 .deck{height:23%;display:flex;justify-content:space-between;align-items:center}
 .meter{width:31%;height:76%;border:5px solid var(--key);box-shadow:0 2px 1px var(--light),inset 0 3px 12px #51300d9c;background:radial-gradient(ellipse at 50% 90%,#fff5cd,#ffdb8d 72%,#cc9245);border-radius:8px;overflow:hidden}
 .digital .meter{background:#96cfc0}
-.meter svg{width:100%;height:100%}.arm{transform-origin:150px 163px;transform:rotate(-51deg);transition:transform 130ms linear}
+.meter svg{width:100%;height:100%}
 .dialcase{width:28%;height:100%;display:flex;align-items:center;justify-content:center;position:relative}
 #dial{height:15vh;width:15vh;max-height:148px;max-width:148px;position:relative;background:#b8b5aa;background:conic-gradient(#928e82,#faf8eb,#9d9b8e,#eeeae0,#8c887f,#e7e5df,#918d86);border-radius:50%;border:2px solid #e4e0d5;box-shadow:inset 0 0 0 5px #0002,inset 0 0 12px #fff;touch-action:none;cursor:grab}
 .dialbase{background:#252624;border-radius:50%;padding:6px;box-shadow:0 0 0 2px var(--shade),0 0 0 5px var(--light),1px 7px 10px #0006}
@@ -309,7 +309,7 @@ body.studio{
 <div class="knob"><div class="dialbase"><span class="dialmarks" aria-hidden="true"></span><div id="dial" title="Turn the rim or drag up and down to preview stations" tabindex="0" role="slider" aria-label="Tune station"></div></div><span>TUNING</span></div>
 <div class="transport"><button id="prev" aria-label="Previous station"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v14M19 5L8 12l11 7z"/></svg></button><button id="power" aria-label="Play or stop"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l13-8z"/></svg></button><button id="next" aria-label="Next station"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5v14M5 5l11 7-11 7z"/></svg></button></div>
 <div class="knob"><div class="dialbase"><span class="dialmarks" aria-hidden="true"></span><div id="volume" role="slider" tabindex="0" aria-label="Stream volume" aria-valuemin="0" aria-valuemax="100"></div></div><button id="volLabel">VOL 100%</button></div></div>
-<div class="presets"><div class="rowhead"><span title="Hold a number to assign a station">PRESETS</span><i></i><button id="random">MIX</button><button id="saves">SAVED</button><button id="levels" title="Toggle live audio meters. Restarts the stream when playing.">VU • OFF</button><i></i><span id="counter"></span></div>
+<div class="presets"><div class="rowhead"><span title="Hold a number to assign a station">PRESETS</span><i></i><button id="random">MIX</button><button id="saves">SAVED</button><button id="levels" title="LIVE measures audio. SIM is animated when levels are unavailable. Tap to toggle.">VU • OFF</button><i></i><span id="counter"></span></div>
 <div id="keys" aria-label="Station presets. Hold a key to assign the current station."></div></div>
 <button id="scan" aria-pressed="false">SCAN</button>
 </section>
@@ -1060,46 +1060,77 @@ function releasePlayer(){
  audio.onplaying=audio.onpause=audio.onwaiting=audio.onended=audio.onerror=null;
  audio.pause();audio.removeAttribute('src');audio.load()
 }
+try{meterWanted=localStorage.rfMeters!=='off'}catch(e){meterWanted=true}
+var vuAngles=[-51,-51],vuSeen=false,vuStart=0;
 function setupMeters(){
  try{
   if(!context){
    context=new (window.AudioContext||window.webkitAudioContext)();
-   meterAudio=document.createElement('audio');meterAudio.crossOrigin='anonymous';
+   meterAudio=document.createElement('audio');meterAudio.crossOrigin='anonymous';document.body.appendChild(meterAudio);
    var source=context.createMediaElementSource(meterAudio),split=context.createChannelSplitter(2);
    gainNode=context.createGain();gainNode.gain.value=level;
    source.connect(gainNode);gainNode.connect(context.destination);source.connect(split);
+   var silent=context.createGain();silent.gain.value=0;silent.connect(context.destination);
    for(var k=0;k<2;k++){
     var meter=context.createAnalyser();meter.fftSize=1024;
-    split.connect(meter,k);channels.push({meter:meter,data:new Uint8Array(1024)})
+    split.connect(meter,k);meter.connect(silent);channels.push({meter:meter,data:new Uint8Array(1024)})
    }
   }
-  if(context.state!=='running')context.resume().catch(function(){});
+  if(context.state!=='running'&&context.resume){var pending=context.resume();if(pending&&pending.catch)pending.catch(function(){})}
   return channels.length===2
  }catch(e){return false}
 }
+function drawArm(k,target){
+ var prior=vuAngles[k],a=target===null?-51:prior+(target-prior)*(target>prior?0.58:0.21);
+ vuAngles[k]=a;
+ var r=a*Math.PI/180;
+ arms[k].setAttribute('d','M150 163L'+(150+115*Math.sin(r)).toFixed(1)+' '+(163-115*Math.cos(r)).toFixed(1))
+}
+function vuLabel(mode){
+ var label='VU • '+mode;
+ if($('levels').textContent!==label)$('levels').textContent=label
+}
 function moveArms(){
- if(!active||statusText!=='Live'||audio!==meterAudio||view||editing||document.hidden)return;
- channels.forEach(function(ch,k){
-  ch.meter.getByteTimeDomainData(ch.data);
-  var sum=0;
-  for(var j=0;j<ch.data.length;j++){var sample=(ch.data[j]-128)/128;sum+=sample*sample}
-  var db=10*Math.log(Math.max(sum/ch.data.length,0.000001))/Math.LN10;
-  arms[k].style.transform='rotate('+Math.max(-51,Math.min(51,21+(db+14)*3.6))+'deg)'
- })
+ if(!active||statusText!=='Live'||view||editing||document.hidden||!meterWanted)return;
+ var targets=[],sim=audio!==meterAudio;
+ if(!sim){
+  try{
+   channels.forEach(function(ch){
+    ch.meter.getByteTimeDomainData(ch.data);
+    var sum=0;
+    for(var j=0;j<ch.data.length;j++){var sample=(ch.data[j]-128)/128;sum+=sample*sample}
+    if(sum>0)vuSeen=true;
+    var db=10*Math.log(Math.max(sum/ch.data.length,0.000001))/Math.LN10;
+    targets.push(Math.max(-51,Math.min(51,21+(db+14)*3.6)))
+   });
+   sim=!vuSeen&&Date.now()-vuStart>4000
+  }catch(e){sim=true}
+ }
+ if(sim){
+  var base=-26+Math.random()*56;
+  targets=[base,base+Math.random()*18-9]
+ }
+ vuLabel(sim?'SIM':vuSeen?'LIVE':'CHECK');
+ for(var k=0;k<2;k++)drawArm(k,targets[k])
 }
 function updateMeters(){
  clearInterval(meterTimer);
- var engaged=audio===meterAudio&&active;
- $('levels').textContent=engaged?'VU • ON':meterWanted&&active?'VU • N/A':meterWanted?'VU • READY':'VU • OFF';
  $('levels').setAttribute('aria-pressed',String(meterWanted));
- if(engaged&&statusText==='Live'&&!view&&!editing)meterTimer=setInterval(moveArms,100);
- else arms[0].style.transform=arms[1].style.transform=''
+ if(meterWanted&&active&&statusText==='Live'&&!view&&!editing){
+  if(!vuStart)vuStart=Date.now();
+  moveArms();meterTimer=setInterval(moveArms,65)
+ }else{
+  vuLabel(!meterWanted?'OFF':active?'CHECK':'READY');
+  drawArm(0,null);drawArm(1,null)
+ }
 }
 $('levels').onclick=function(){
  meterWanted=!meterWanted;
- if(meterWanted&&!setupMeters()){meterWanted=false;$('levels').textContent='VU • N/A';return}
- if(active)play(i);else updateMeters()
+ try{localStorage.rfMeters=meterWanted?'on':'off'}catch(e){}
+ if(active&&meterWanted&&audio===plainAudio&&setupMeters())play(i);
+ else updateMeters()
 };
+$('leftMeter').onclick=$('rightMeter').onclick=function(){$('levels').click()};
 function namedSchedule(s){return !s.key&&Object.prototype.hasOwnProperty.call(schedules,s.name)?schedules[s.name]:null}
 function render(){
  var s=stations[i],pos=matches.indexOf(i),fraction=matches.length===1 ? 0.5:Math.max(pos,0)/(matches.length-1);
@@ -1123,7 +1154,7 @@ function render(){
  $('power').setAttribute('aria-label',active?'Stop radio':'Play radio');
  $('heart').setAttribute('aria-pressed',String(favs.indexOf(i)>=0));
  $('dial').setAttribute('aria-valuemin','0');
- if(statusText!=='Live')arms[0].style.transform=arms[1].style.transform='';
+
  $('keys').innerHTML='';
  for(var k=0;k<6;k++)preset(k);
  if(view)library()
@@ -1265,6 +1296,7 @@ function sampleStream(token){
 function stop(msg){scanOff();blockedVolume=false;version++;clearTrack();clearTimeout(timeout);active=false;audio.pause();audio.removeAttribute('src');audio.load();statusText=msg;render()}
 function play(n,backup,direct,fromScan){
  if(!fromScan)scanOff();
+ vuSeen=false;vuStart=0;
  var desired=(meterWanted||(hardwareOnly&&level<1&&level>0))&&!direct&&setupMeters()?meterAudio:plainAudio;
  if(desired!==audio){releasePlayer();audio=desired}
  blockedVolume=hardwareOnly&&audio===plainAudio&&level>0&&level<1;
