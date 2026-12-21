@@ -183,15 +183,122 @@ header{height:8%;min-height:54px}
 @media(max-height:810px){#station{font-size:35px}#station.medium,#station.long{font-size:28px}#state{font-size:11px}#track,#identity{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#keys button{min-height:39px}#levels,#saves,#random{min-height:26px}.controls{height:18%}.deck{height:20%}.tube{max-width:16vh}.rowhead{margin-bottom:1px}.brand b{font-size:29px}}
 @media(max-width:600px){.brand b{font-size:26px}.brand svg{width:41px;margin-left:5px}#station{font-size:34px}#station.medium,#station.long{font-size:24px}#state{font-size:10px}#track,#identity{font-size:13px}#links button,#links a{font-size:11px}.rowhead,#levels,#saves,#random{font-size:9px;letter-spacing:0;padding:0 2px}.meter{height:14vw;border-width:2px}.tube{width:32%}.deck{max-height:36vw}#volume,#dial{width:16vw;height:16vw;max-height:16vw;max-width:16vw}.transport button{height:47px}#power{height:51px}.transport svg,#power svg{width:19px;height:19px}.knob span,#volLabel{font-size:10px;letter-spacing:0}#keys button span{font-size:9px}#heart{font-size:26px}#keys button{font-size:15px;padding:2px}.controls{max-height:31vw}}
 @media(max-width:390px){.brand svg{display:none}#counter{display:none}.rowhead i:last-of-type{display:none}}
+/* Studio receiver. One colour for tuning, one for playback. */
+body.studio{
+ --ink:#242623;--sub:#515450;--shell:#e4e4dc;--paper:#f5f5ee;
+ --line:#b7bab1;--shade:#cccfc6;--light:#fffff9;--key:#252724;
+ --accent:#ae370f;--glow:#ff5a1d;--gold:#e5e6da;--screen:#242724;--well:#242724;
+ --green:#508838;--nav:#d7dad1;
+ background:#353732;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif
+}
+.studio article{border-radius:8px;background:linear-gradient(112deg,#efefe8,#dfdfd7);box-shadow:inset 1px 1px 2px #fff,inset -1px -2px 3px #0002}
+.studio .brand b{font-size:30px;letter-spacing:-1.55px}
+.studio .brand svg,.studio .model>span{display:none}
+.studio header:before{content:'';order:1;flex:1;background:radial-gradient(circle,#4b4d48 1.08px,transparent 1.36px) 0 0/6px 6px;margin:0 6%;height:30px}
+.studio .model{order:2}.studio #era{background-color:transparent;border:none;border-radius:0;font:500 15px Helvetica}
+.studio #display{height:28%;border-radius:5px;border:2px solid #191a18;background:#242724;box-shadow:0 1px 1px white,inset 0 2px 6px #0006;text-shadow:none}
+.studio .scene{padding:1% 4%}
+.studio #station{font-weight:500;letter-spacing:-.043em;color:#faf9ef;margin:3px 0 6px}
+.studio #track,.studio #identity{color:#d5d8ce;font-weight:400}
+.studio #state{font:500 13px/1.3 Helvetica;letter-spacing:.04em;color:#c7c9be}
+.studio #state:before{background:#82847b;width:8px;height:8px;box-shadow:none}
+.studio .live #state:before{background:#a1db6a}
+.studio #heart{color:#e9e9de;font-size:29px}
+.studio #scale{height:34%;border-top:1px solid #555852;background:#242724;touch-action:none}
+.studio #ticks{position:relative;margin:0 5%;height:100%;align-items:flex-start}
+.studio #ticks:before,.studio #ticks:after{display:none}
+.studio #ticks b{position:absolute;top:11%;font:500 14px/1.2 Helvetica;font-variant-numeric:tabular-nums}
+.studio #ticks i{position:absolute;bottom:15%;width:1px;height:15%;background:#c9ccc1}
+.studio #ticks .major{height:32%;background:#f9f8ee}
+.studio #needle{width:3px;background:var(--glow);box-shadow:none}
+.studio #needle:before{border-width:5px;left:-3.5px}
+.studio #links a,.studio #links button{font:500 14px/42px Helvetica;min-height:42px}
+.studio #links button{color:var(--ink)}
+.studio .deck,.studio .controls{justify-content:space-between;padding:0 1.5%;box-shadow:none;border-radius:0;background:transparent}
+.studio .deck{height:21%;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.studio .meter{width:29%;height:13vw;max-height:11vh;background:linear-gradient(#e7e4d4,#fcfae9);border:4px solid #353733;border-radius:4px;box-shadow:0 1px 1px #fff,inset 0 3px 5px #0002}
+.studio .tube{border-radius:13%;max-width:15vh;background:#363832;box-shadow:0 1px 2px white,inset 0 1px 3px #161815}
+.studio .phosphor:after{opacity:.68}
+.studio .controls{height:21%}
+.studio .knob{width:29%}
+.studio .dialbase{position:relative;background:#bdbfb6;padding:3px;box-shadow:0 1px 1px #fff,inset 0 2px 3px #0003}
+.controls .knob .dialbase .dialmarks{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;margin:0;padding:0}
+.graduations{display:none}
+.studio .graduations{display:block;position:absolute;left:-15%;top:-15%;width:130%;height:130%;pointer-events:none}
+.studio #dial,.studio #volume{box-shadow:0 3px 4px #0003,inset 0 1px 1px #fff4,inset 0 -3px 1px #0002;outline-offset:5px;background:linear-gradient(150deg,#474945,#272926);border:1px solid #191c18}
+.studio #dial{width:11.2vh;height:11.2vh;max-width:16vw;max-height:16vw}
+.studio #volume{width:9.5vh;height:9.5vh;max-width:14vw;max-height:14vw;background:linear-gradient(#fafaf5,#d3d5cc);border-color:#a6a99f}
+.studio #dial:before,.studio #volume:before{top:0;height:26%;width:4%;box-shadow:none;border-radius:0;background:var(--glow)}
+.studio #volume:before{background:#292c27}
+.studio .knob span,.studio #volLabel{font:500 13px/18px Helvetica;letter-spacing:.02em;text-transform:lowercase;margin-top:12px}
+.studio .transport{width:39%;justify-content:space-between}
+.studio .transport button,.studio #keys button,.studio #scan{
+ background:linear-gradient(#f6f7f0,#e6e7df);color:var(--ink);border:1px solid #aeb0a6;border-radius:4px;
+ box-shadow:inset 0 1px #fff,0 2px #acafa6,0 3px 3px #0002
+}
+.studio .transport button{width:29%;height:6.4vh;min-height:44px;max-height:60px}
+.studio #power{width:32%;color:white;background:#518639;border-color:#416832;box-shadow:inset 0 1px #ffffff38,0 2px #385d2a,0 3px 3px #0002}
+.studio #power svg,.studio .transport svg{width:21px;height:21px}
+.studio .rowhead,.studio #levels,.studio #random,.studio #saves{font:500 13px/1.2 Helvetica;text-transform:lowercase;letter-spacing:.01em;color:var(--ink)}
+.studio #levels,.studio #random,.studio #saves{min-height:40px;padding:0 12px}
+.studio #levels[aria-pressed=true]{color:#346320}
+.studio .rowhead{margin-bottom:3px}
+.studio #keys button{font:600 16px Helvetica;position:relative;height:6.1vh;min-height:44px}
+.studio #keys button span{font:400 12px Helvetica;margin-top:3px}
+.studio #keys .on{background:#2c2e2a;color:#fff;box-shadow:inset 0 2px 2px #0004,0 1px #fff}
+.studio #keys .on:before{position:absolute;content:'';width:5px;height:5px;border-radius:50%;background:var(--glow);left:9%;top:16%}
+.studio #scan{background:#cb430d;color:#fff;letter-spacing:.08em;font:600 14px Helvetica;border-color:#b73c0d;box-shadow:inset 0 1px #fff3,0 2px #9a350f}
+.studio #scan.on{background:#272925;color:white;box-shadow:none;border-color:#272925}
+.studio nav{background:var(--nav);border-top:1px solid var(--line);box-shadow:none}
+.studio nav button{color:#565951;border-top:0;font-weight:500}
+.studio nav button.on,.studio nav button[aria-expanded=true]{color:#181b17;font-weight:bold;background:#c9ccc3;box-shadow:inset 0 3px var(--ink)}
+.studio #browse,.studio #filters{border-top:1px solid var(--line);padding-top:1.6%}
+.studio .card.on{box-shadow:inset 3px 0 var(--green)}
+.studio .card.on .art{margin-left:10px}
+.studio .card button:first-of-type{font-weight:500}
+.studio .card small,.studio .micro{font:500 13px Helvetica;letter-spacing:.02em;text-transform:none}
+.studio .card button:last-child{color:var(--ink)}
+.studio #filters .inc{background:#356839;color:white}
+.studio #filters .exc{background:#a6320e;color:white}
+.studio #groups button{border-radius:5px}
+.studio input,.studio select,.studio #apply,.studio #shuffle,.studio .plain,.studio #cancel,.studio #reset{border-radius:4px}
+.studio .card .art svg{border-radius:2px}
+.studio #miniHeart{color:#fff}
+.studio footer{border-radius:4px}
+.studio #toggle{color:#b4e688}
+.studio #notice{color:#fff;background:#292c28;border-radius:4px}
+#scale{touch-action:none}
+#keys button{-webkit-touch-callout:none}
+#display.tuning #track{display:none}
+@media(max-width:600px){
+ .studio header:before{margin:0 3%;height:18px}
+ .studio .brand b{font-size:24px}
+ .studio .transport{width:45%}.studio .knob,.studio .meter{width:26%}
+ .studio .transport button{min-width:42px}.studio #power{min-width:44px}
+ .studio .meter{border-width:2px}.studio .tube{width:33%}
+ .studio #keys button span{font-size:10px}
+ .studio #state,.studio #levels,.studio #random,.studio #saves,.studio .rowhead,.studio #links button,.studio #links a{font-size:11px}
+ .studio #levels,.studio #random,.studio #saves{padding:0 4px}
+ .studio .rowhead i{margin:0 4px}
+ .studio #ticks b{font-size:11px}
+ .studio #volume{width:15vw;height:15vw;max-width:15vw;max-height:15vw}
+}
+@media(max-height:820px){
+ .studio #display{height:25%;min-height:144px}
+ .studio .deck{height:19%}.studio .tube{max-width:14vh}
+ .studio #links a,.studio #links button,.studio #levels,.studio #random,.studio #saves{line-height:32px;min-height:32px}
+ .studio .controls{height:20%}.studio #dial{width:10vh;height:10vh}
+ .studio .knob span,.studio #volLabel{margin-top:7px}
+}
 </style>
 <main><article>
-<header><div class="brand"><b>Reeperfunk</b><svg viewBox="0 0 74 36" aria-hidden="true"><path fill="currentColor" d="M1 34L18 2h16L17 34zm20 0L38 2h16L37 34zm20 0L58 2h16L57 34z"/></svg></div><div class="model"><span aria-hidden="true"></span><select id="era" aria-label="Receiver finish"><option value="valve">Walnut</option><option value="classic" selected>Ivory</option><option value="digital">Midnight</option></select></div></header>
+<header><div class="brand"><b>Reeperfunk</b><svg viewBox="0 0 74 36" aria-hidden="true"><path fill="currentColor" d="M1 34L18 2h16L17 34zm20 0L38 2h16L37 34zm20 0L58 2h16L57 34z"/></svg></div><div class="model"><span aria-hidden="true"></span><select id="era" aria-label="Receiver finish"><option value="studio" selected>Studio</option><option value="valve">Walnut</option><option value="classic">Ivory</option><option value="digital">Midnight</option></select></div></header>
 <section id="player">
 <div class="glass" id="display">
 <div class="scene"><div class="info" aria-live="polite">
 <div id="state"></div><div id="station"></div><div id="track" hidden></div><div id="identity"></div></div>
 <button id="heart" aria-label="Toggle favourite"></button></div>
-<div id="scale" aria-label="Station scale"><div id="ticks"></div><i id="needle"></i></div></div>
+<div id="scale" title="Slide to preview, release to play" aria-label="Station scale"><div id="ticks"></div><i id="needle"></i></div></div>
 <div id="links"><a id="site" rel="noopener noreferrer" target="_blank">Station website ↗</a>
 <a id="schedule" target="_blank" rel="noopener noreferrer" hidden>Schedule ↗</a><button id="bookmark" disabled>＋ Bookmark time</button></div>
 <div class="deck">
@@ -199,11 +306,11 @@ header{height:8%;min-height:54px}
 <button id="crt" class="tube" aria-label="Enlarge station artwork"><span class="phosphor"><span id="cover" aria-hidden="true"></span><img id="jacket" hidden alt="Album cover" referrerpolicy="no-referrer"></span></button>
 <div id="rightMeter" class="meter" aria-hidden="true"></div></div>
 <div class="controls">
-<div class="knob"><div class="dialbase"><div id="dial" tabindex="0" role="slider" aria-label="Tune station"></div></div><span>TUNING</span></div>
+<div class="knob"><div class="dialbase"><span class="dialmarks" aria-hidden="true"></span><div id="dial" title="Turn the rim or drag up and down to preview stations" tabindex="0" role="slider" aria-label="Tune station"></div></div><span>TUNING</span></div>
 <div class="transport"><button id="prev" aria-label="Previous station"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v14M19 5L8 12l11 7z"/></svg></button><button id="power" aria-label="Play or stop"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l13-8z"/></svg></button><button id="next" aria-label="Next station"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5v14M5 5l11 7-11 7z"/></svg></button></div>
-<div class="knob"><div class="dialbase"><div id="volume" role="slider" tabindex="0" aria-label="Stream volume" aria-valuemin="0" aria-valuemax="100"></div></div><button id="volLabel">VOL 100%</button></div></div>
-<div class="presets"><div class="rowhead">PRESETS<i></i><button id="random">MIX</button><button id="saves">SAVED</button><button id="levels" title="Toggle live audio meters. Restarts the stream when playing.">VU • OFF</button><i></i><span id="counter"></span></div>
-<div id="keys" aria-label="First six favourites"></div></div>
+<div class="knob"><div class="dialbase"><span class="dialmarks" aria-hidden="true"></span><div id="volume" role="slider" tabindex="0" aria-label="Stream volume" aria-valuemin="0" aria-valuemax="100"></div></div><button id="volLabel">VOL 100%</button></div></div>
+<div class="presets"><div class="rowhead"><span title="Hold a number to assign a station">PRESETS</span><i></i><button id="random">MIX</button><button id="saves">SAVED</button><button id="levels" title="Toggle live audio meters. Restarts the stream when playing.">VU • OFF</button><i></i><span id="counter"></span></div>
+<div id="keys" aria-label="Station presets. Hold a key to assign the current station."></div></div>
 <button id="scan" aria-pressed="false">SCAN</button>
 </section>
 <section id="browse" hidden><div class="topline"><h2 id="browseTitle">Stations</h2><button class="plain" id="toPlayer">Player ↗</button></div>
@@ -452,7 +559,7 @@ function extension(s){
 }
 readArray('rfOnline').forEach(extension);
 function keepOnline(){
- var ids=favs.concat([i]).map(stationName).concat(recent.concat(savedTracks).map(function(x){return x.key}));
+ var ids=favs.concat([i]).map(stationName).concat(assigned||[]).concat(recent.concat(savedTracks).map(function(x){return x.key}));
  writeArray('rfOnline',stations.slice(curatedCount).filter(function(s){return ids.indexOf(s.key)>=0}))
 }
 function worldSearch(){
@@ -609,6 +716,7 @@ $('bookmark').onclick=bookmark;$('shuffle').onclick=randomStation;
 
 function stationName(n){return keyOf(stations[n])}
 var names=stations.map(keyOf);
+var assigned=readArray("rfPresets").slice(0,6);
 try{
  var prefs=JSON.parse(localStorage.reeperfunkRadio || localStorage.barbarellaRadio);
  if(prefs){
@@ -619,11 +727,11 @@ try{
    [1,3,2,4,6].forEach(function(n){if(favs.length<6&&favs.indexOf(n)<0)favs.push(n)})
   }
   i=Math.max(0,names.indexOf(prefs.current));
-  $('era').value=prefs.era
+  $('era').value=prefs.studioReady&&['studio','classic','valve','digital'].indexOf(prefs.era)>=0?prefs.era:'studio'
  }
 }catch(e){}
-function save(){keepOnline();try{localStorage.reeperfunkRadio=JSON.stringify({current:stationName(i),names:favs.map(stationName),era:$('era').value})}catch(e){}}
-$('era').onchange=function(){document.body.className=this.value;save()};
+function save(){keepOnline();try{localStorage.reeperfunkRadio=JSON.stringify({current:stationName(i),names:favs.map(stationName),era:$('era').value,studioReady:true})}catch(e){}}
+$('era').onchange=function(){document.body.className=this.value;if(matches)drawScale();save()};
 $('era').onchange();
 // Station-level editorial tags, independent of the currently airing show.
 var groups=[
@@ -698,14 +806,7 @@ function refreshPool(){
  matches=candidates(rules);
  if(!matches.length){rules={};matches=candidates(rules)}
  $('filterText').textContent='Filters'+(Object.keys(rules).length?' • '+matches.length:'');
- $('ticks').innerHTML='';
- var steps=Math.min(11,matches.length);
- matches.slice(0,steps).forEach(function(n,k){
-  var b=document.createElement('b');
-  b.textContent=steps===1?'01':('0'+(1+Math.round(k*(matches.length-1)/(steps-1)))).slice(-2);
-  $('ticks').appendChild(b)
- });
- $('ticks').style.justifyContent=matches.length===1?'center':'space-between'
+ drawScale()
 }
 function loadWords(){['includeWords','omitWords'].forEach(function(id){$(id).value=draft[id]||''})}
 ['includeWords','omitWords'].forEach(function(id){$(id).oninput=function(){
@@ -797,6 +898,8 @@ function identify(n){
  var slot=matches.indexOf(n);
  $('counter').textContent=(slot<0?'OFF DIAL':('0'+(slot+1)).slice(-2))+' / '+matches.length+' STATIONS'
 }
+var rings=document.querySelectorAll('.dialmarks');
+for(var ring=0;ring<rings.length;ring++)rings[ring].innerHTML=marks();
 function meterSvg(side){
  var svg='<svg viewBox="0 0 300 152"><g fill="#382413" text-anchor="middle" font-family="Helvetica,Arial" font-weight="600">';
  for(var a=-51;a<=51;a+=3){
@@ -913,6 +1016,7 @@ function volMove(e){
  }else setLevel(volDrag.value+((volDrag.y-p.clientY)+(p.clientX-volDrag.x))/180)
 }
 function volStart(e){
+ if(dragging)return;
  e.preventDefault();var p=e.touches?e.touches[0]:e;
  var box=$('volume').parentNode.getBoundingClientRect();
  var cx=box.left+box.width/2,cy=box.top+box.height/2,dx=p.clientX-cx,dy=cy-p.clientY;
@@ -1015,17 +1119,49 @@ function render(){
  $('power').innerHTML=$('toggle').innerHTML;setLevel(level);
  $('miniHeart').textContent=$('heart').textContent;
  updateMeters();
- $('player').className=active?'live':'';
+ $('player').className=statusText==='Live'?'live':'';
+ $('power').setAttribute('aria-label',active?'Stop radio':'Play radio');
+ $('heart').setAttribute('aria-pressed',String(favs.indexOf(i)>=0));
+ $('dial').setAttribute('aria-valuemin','0');
  if(statusText!=='Live')arms[0].style.transform=arms[1].style.transform='';
  $('keys').innerHTML='';
  for(var k=0;k<6;k++)preset(k);
  if(view)library()
 }
+function presetNumber(k){
+ if(!assigned.length)return favs[k];
+ var n=names.indexOf(assigned[k]);return n<0?undefined:n
+}
+function assignPreset(k){
+ if(!assigned.length)assigned=favs.slice(0,6).map(stationName);
+ var name=stationName(i),old=assigned.indexOf(name);
+ if(old>=0)assigned[old]=assigned[k];
+ assigned[k]=name;
+ var stored=writeArray('rfPresets',assigned);
+ keepOnline();render();
+ notifyRadio(stations[i].name+' · Preset '+(k+1)+(stored?'':' (session only)'))
+}
 function preset(k){
- var b=document.createElement('button'),n=favs[k];b.textContent=n===undefined?'–':k+1;
+ var b=document.createElement('button'),n=presetNumber(k),timer,held=false;
+ b.textContent=n===undefined?'–':k+1;
  node(b,'span',n===undefined?'Add':stations[n].name);
- b.className=n===i?'on':'';b.title=n===undefined?'All stations':stations[n].name;
- b.onclick=function(){if(n===undefined)page(3);else play(n)};$('keys').appendChild(b)
+ b.className=n===i?'on':'';
+ b.title=(n===undefined?'All stations':stations[n].name)+' · Hold to assign current station';
+ function cancel(){clearTimeout(timer)}
+ function start(e){
+  if(e.button>0)return;
+  cancel();held=false;
+  timer=setTimeout(function(){
+   if(view||editing||b.parentNode!==$('keys'))return;
+   held=true;assignPreset(k)
+  },700)
+ }
+ b.onmousedown=b.ontouchstart=start;
+ b.onmouseup=b.onmouseleave=b.ontouchmove=b.ontouchcancel=cancel;
+ b.ontouchend=function(e){cancel();if(held)e.preventDefault()};
+ b.oncontextmenu=function(e){e.preventDefault()};
+ b.onclick=function(e){if(held)return;if(e&&e.shiftKey){assignPreset(k);return}if(n===undefined)page(3);else play(n)};
+ $('keys').appendChild(b)
 }
 // Poll only the active station. A failed metadata request never stops playback.
 var trackTimer,request;
@@ -1162,21 +1298,81 @@ function tune(n){
  play(matches[(pos+step+matches.length)%matches.length])
 }
 $('prev').onclick=function(){tune(i-1)};$('next').onclick=function(){tune(i+1)};
-$('scale').onclick=function(e){var r=this.getBoundingClientRect();play(matches[Math.max(0,Math.min(matches.length-1,Math.round(((e.clientX-r.left)/r.width-.05)/.9*(matches.length-1))))])};
 $('dial').onkeydown=function(e){if(/^Arrow/.test(e.key)){e.preventDefault();tune(i+(/Right|Up/.test(e.key)?1:-1))}};
-var dragging=false,target;
-function drag(e){
- if(!dragging)return;e.preventDefault();
- var p=e.touches?e.touches[0]:e,r=$('dial').getBoundingClientRect();
- var a=Math.max(-140,Math.min(140,Math.atan2(p.clientX-r.left-r.width/2,r.top+r.height/2-p.clientY)*180/Math.PI));
- var slot=Math.round((a+140)/280*(matches.length-1));
- target=matches[slot];$('display').className='glass tuning';$('needle').hidden=false;
- $('dial').style.transform='rotate('+a+'deg)';identify(target);$('state').textContent='RELEASE TO TUNE';$('needle').style.left=(5+90*(matches.length===1 ? 0.5 : slot/(matches.length-1)))+'%'
+function marks(){
+ var paths='';
+ for(var a=-140;a<=140;a+=10){
+  paths+='<path d="M65 3v'+(a%40===0||Math.abs(a)===140?'7':'3')+'" stroke="#62655d" stroke-width="1.15" transform="rotate('+a+' 65 65)"/>'
+ }
+ return '<svg class="graduations" aria-hidden="true" viewBox="0 0 130 130">'+paths+'</svg>'
 }
-function begin(e){dragging=true;drag(e)}
-function end(){if(dragging){dragging=false;$('display').className='glass';play(target)}}
-$('dial').addEventListener('touchstart',begin,{passive:false});$('dial').addEventListener('touchmove',drag,{passive:false});$('dial').ontouchend=end;$('dial').ontouchcancel=function(){dragging=false;$('display').className='glass';render()};
-$('dial').onmousedown=begin;window.onmousemove=function(e){if(volDrag)volMove(e);else drag(e)};window.onmouseup=function(){finishVolume();end()};
+function drawScale(){
+ var rail=$('ticks'),len=matches.length;
+ rail.innerHTML='';
+ var steps=Math.min(11,len),studio=$('era').value==='studio';
+ for(var k=0;k<steps;k++){
+  var slot=steps===1?0:Math.round(k*(len-1)/(steps-1));
+  var label=node(rail,'b',('0'+(slot+1)).slice(-2));
+  if(studio)label.style.left=(len===1?50:slot*100/(len-1))+'%'
+ }
+ if(studio){
+  for(var j=0;j<len;j++){
+   var tick=node(rail,'i','',len===1||Math.round(Math.round(j*(steps-1)/(len-1))*(len-1)/(steps-1))===j?'major':'');
+   tick.style.left=(len===1?50:j*100/(len-1))+'%'
+  }
+ }
+ rail.style.justifyContent=len===1?'center':'space-between';
+ $('scale').setAttribute('aria-label','Tune through '+len+' stations')
+}
+var dragging=false,target,gesture=null;
+function dragPoint(e){return e.touches?e.touches[0]:e}
+function begin(e){
+ if(volDrag||dragging||e.button>0)return;
+ e.preventDefault();scanOff();
+ var p=dragPoint(e),bar=e.currentTarget===$('scale');
+ var r=e.currentTarget.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+ var dx=p.clientX-x,dy=y-p.clientY;
+ gesture={bar:bar,box:r,x:x,y:y,px:p.clientX,py:p.clientY,angle:Math.atan2(dx,dy)*180/Math.PI,
+  rim:Math.sqrt(dx*dx+dy*dy)>r.width*.23,at:Math.max(0,matches.indexOf(i)),moved:false};
+ dragging=true;target=i;if(bar)drag(e)
+}
+function drag(e){
+ if(!dragging)return;
+ e.preventDefault();
+ var g=gesture,p=dragPoint(e),last=matches.length-1,delta;
+ if(g.bar){
+  g.at=((p.clientX-g.box.left)/g.box.width-.05)*last/.9;
+ }else{
+  if(!g.moved&&Math.abs(p.clientX-g.px)+Math.abs(p.clientY-g.py)<3)return;
+  var angle=Math.atan2(p.clientX-g.x,g.y-p.clientY)*180/Math.PI;
+  delta=g.rim?((angle-g.angle+540)%360-180)/12:((p.clientX-g.px)+(g.py-p.clientY))/14;
+  g.angle=angle;g.px=p.clientX;g.py=p.clientY;g.at+=delta
+ }
+ g.moved=true;g.at=Math.max(0,Math.min(last,g.at));
+ var slot=Math.round(g.at),fraction=last?slot/last:.5;
+ if(target!==matches[slot]||$('display').className!=='glass tuning'){
+  target=matches[slot];$('display').className='glass tuning';identify(target);
+  $('state').textContent=stations[target].city+' · Release to tune';
+  $('needle').hidden=false;$('needle').style.left=(5+90*fraction)+'%';
+  $('dial').style.transform='rotate('+(fraction*280-140)+'deg)'
+ }
+}
+function end(cancel){
+ if(!dragging)return;
+ var tuneNow=!cancel&&gesture.moved&&(target!==i||!active);
+ dragging=false;gesture=null;$('display').className='glass';
+ if(tuneNow)play(target);else render()
+}
+function bindTuning(el){
+ el.addEventListener('touchstart',begin,{passive:false});
+ el.addEventListener('touchmove',drag,{passive:false});
+ el.ontouchend=function(){end(false)};el.ontouchcancel=function(){end(true)};
+ el.onmousedown=begin
+}
+bindTuning($('scale'));bindTuning($('dial'));
+window.onmousemove=function(e){if(volDrag)volMove(e);else drag(e)};
+window.onmouseup=function(){finishVolume();end(false)};
+window.onblur=function(){end(true);finishVolume()};
 function favourite(n){var j=favs.indexOf(n);if(j<0)favs.unshift(n);else favs.splice(j,1);save();render()}
 $('heart').onclick=function(){favourite(i)};
 Object.keys(cities).sort().concat(['Online']).forEach(function(name){$('cityPick').add(new Option(name,name))});
