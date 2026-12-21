@@ -66,12 +66,19 @@ input{width:100%;background:#ffffff15;padding:10px;border-radius:6px;cursor:text
 #resultHead{display:flex;align-items:center;justify-content:space-between;color:#ffca66;flex:none}
 #browse.results #map,#browse.results #cityPick{display:none}
 @media(max-width:540px){nav button,#filterBtn{font-size:11px;letter-spacing:0;padding:2px}#groups button,#filters button{font-size:14px;padding:0 8px}#filters h2{font-size:21px}}
+#display{padding:7px 8px;flex-shrink:0}
+.tuning #track,.tuning #site{visibility:hidden}
+#track{font:600 19px/1.26 Helvetica,Arial,sans-serif;letter-spacing:0;color:#ffe1a0;overflow-wrap:break-word;max-height:3.78em;overflow:auto;margin:4px auto}
+#site{font:14px/32px Helvetica,Arial,sans-serif;display:inline-block;color:inherit;letter-spacing:.03em;text-decoration:underline}
+#scale{height:13%}.meters{height:19%}.digital #track{color:#d1fff1}
+.card button:first-child{min-width:0;font-size:19px;overflow-wrap:break-word}
+@media(max-width:540px){#track{font-size:15px}.card button:first-child{font-size:14px}.card{min-height:110px}#station{font-size:21px}}
 </style>
 <main><article>
 <header><select id="era" aria-label="Receiver style"><option value="valve">1950s</option><option value="classic" selected>1970s</option><option value="digital">1980s</option></select><div><strong>REEPERFUNK</strong><small>INTERNET RADIO</small></div><button id="heart" aria-label="Toggle favourite"></button></header>
 <section id="player">
 <div class="glass" id="scale" aria-label="Station scale"><div id="ticks"></div><i id="needle"></i></div>
-<div class="glass" id="display" aria-live="polite"><div id="station"></div><div id="state"></div></div>
+<div class="glass" id="display" aria-live="polite"><div id="station"></div><div id="track" hidden></div><div id="state"></div><a id="site" rel="noopener noreferrer" target="_blank">Station website ↗</a></div>
 <div class="meters" aria-hidden="true"></div>
 <div class="row"><div><button id="power" class="round" aria-label="Play or stop">⏻</button><label>POWER</label></div>
 <button class="step" id="prev" aria-label="Previous station">−</button>
@@ -79,7 +86,7 @@ input{width:100%;background:#ffffff15;padding:10px;border-radius:6px;cursor:text
 <button class="step" id="next" aria-label="Next station">+</button></div>
 <div id="keys" aria-label="First six favourites"></div>
 </section>
-<section id="browse" hidden><div id="resultHead" hidden><b id="total"></b><button onclick="page(2)">View map ↗</button></div><div id="map" hidden>Loading map…</div><select id="cityPick" aria-label="Choose a city" hidden style="background:#244544;color:white"><option value="">All cities</option></select><input type="search" id="search" placeholder="Search stations, cities or keywords" aria-label="Search stations"><div id="list"></div><footer><div id="now"></div><button id="toggle" aria-label="Play or stop"></button></footer></section>
+<section id="browse" hidden><div id="resultHead" hidden><b id="total"></b><button onclick="page(2)">View map ↗</button></div><div id="map" hidden>Loading map…</div><select id="cityPick" aria-label="Choose a city" hidden style="background:#244544;color:white"><option value="">All cities</option></select><input type="search" id="search" placeholder="Search 30 stations, cities or keywords" aria-label="Search stations"><div id="list"></div><footer><div id="now"></div><button id="toggle" aria-label="Play or stop"></button></footer></section>
 <section id="filters" hidden aria-label="Station filters">
 <div class="topline"><div><small>REEPERFUNK • SELECTOR</small><h2>Station filters</h2></div><button id="cancel">Cancel</button></div>
 <div id="scroll">
@@ -106,6 +113,61 @@ city('London',51.51,-.12,[['NTS 1','Eclectic','stream-relay-geo.ntslive.net/stre
 city('Seattle',47.61,-122.33,[['KEXP','Independent','kexp.streamguys1.com/kexp160.aac']]);
 city('San Francisco',37.77,-122.42,[['Groove Salad','Downtempo','ice5.somafm.com/groovesalad-128-mp3'],['Drone Zone','Ambient','ice5.somafm.com/dronezone-128-mp3'],['Secret Agent','Lounge','ice5.somafm.com/secretagent-128-mp3']]);
 city('Melbourne',-37.81,144.96,[['Triple R','Independent','ondemand.rrr.org.au/getstream?id=wsmq']]);
+city('Jersey City',40.72,-74.04,[['WFMU','Freeform','stream0.wfmu.org/freeform-128k.mp3']]);
+city('Paris',48.86,2.35,[['FIP','Eclectic','icecast.radiofrance.fr/fip-midfi.mp3?id=openapi']]);
+city('London',51.51,-.12,[['Worldwide FM','Jazz & soul','worldwide-fm.radiocult.fm/stream']]);
+city('Brussels',50.84,4.35,[['Kiosk Radio','Underground','kioskradiobxl.out.airtime.pro/kioskradiobxl_b']]);
+city('Los Angeles',34.05,-118.24,[['dublab','Eclectic','dublab.com/streams/dubstream']]);
+city('Dublin',53.35,-6.26,[['Dublin Digital Radio','Community','dublin-digital-radio.radiocult.fm/stream']]);
+city('Melbourne',-37.81,144.96,[['PBS FM','Specialists','playerservices.streamtheworld.com/api/livestream-redirect/3PBS_FMAAC_SC']]);
+city('Auckland',-36.85,174.76,[['95bFM','Independent','streams.95bfm.com/stream95']]);
+city('Los Angeles',34.05,-118.24,[['KCRW Eclectic24','Eclectic','kcrw.streamguys1.com/kcrw_192k_mp3_e24']]);
+city('Paradise',39.76,-121.62,[['Radio Paradise','Eclectic','stream.radioparadise.com/mp3-192']]);
+city('Basel',47.56,7.59,[['Radio Swiss Jazz','Jazz','stream.srg-ssr.ch/srgssr/rsj/mp3/128']]);
+city('La Clusaz',45.9,6.42,[['Radio Meuh','Groove','radiomeuh2.ice.infomaniak.ch/radiomeuh2-128.mp3']]);
+city('Bethlehem',31.7,35.2,[['Radio alHara','Global','stream.radioalhara.net/ra']]);
+city('Tokyo',35.68,139.69,[['Tsubaki FM','Selectors','edge.mixlr.com/channel/vgmet']]);
+city('Berlin',52.52,13.41,[['Cashmere Radio','Experimental','cashmereradio.out.airtime.pro/cashmereradio_b']]);
+city('Berlin',52.52,13.41,[['Refuge Worldwide','Community','streaming.radio.co/s3699c5e49/listen']]);
+city('Munich',48.14,11.58,[['Radio 80000','Independent','radio80k.out.airtime.pro/radio80k_a']]);
+city('Bristol',51.45,-2.59,[['Noods Radio','Underground','noods-radio.radiocult.fm/stream']]);
+city('Lisbon',38.72,-9.14,[['Rádio Quântica','Underground','libretime.radioquantica.com/main.mp3']]);
+city('Milan',45.46,9.19,[['Radio Raheem','Eclectic','radioraheem.out.airtime.pro/radioraheem_b']]);
+city('Rotterdam',51.92,4.48,[['Operator Radio','Independent','origin.streamnerd.nl/operator/operator/icecast.audio']]);
+city('San Francisco',37.77,-122.42,[['Seven Inch Soul','Vintage soul','ice5.somafm.com/7soul-128-mp3']]);
+var stationSites=[
+ "www.byte.fm/player/live/",
+ "www.nts.live/",
+ "www.nts.live/",
+ "www.kexp.org/playlist/",
+ "somafm.com/groovesalad/songhistory.html",
+ "somafm.com/dronezone/songhistory.html",
+ "somafm.com/secretagent/songhistory.html",
+ "www.rrr.org.au/",
+ "wfmu.org/",
+ "www.radiofrance.fr/fip",
+ "www.worldwidefm.net/",
+ "kioskradio.com/",
+ "www.dublab.com/",
+ "listen.dublindigitalradio.com/",
+ "www.pbsfm.org.au/",
+ "95bfm.com/",
+ "www.kcrw.com/live-now?channel=kcrwmusic",
+ "radioparadise.com/",
+ "www.radioswissjazz.ch/",
+ "www.radiomeuh.com/",
+ "radioalhara.net/",
+ "tsubakifm.com/",
+ "cashmereradio.com/",
+ "refugeworldwide.com/",
+ "www.radio80k.de/",
+ "noodsradio.com/",
+ "www.radioquantica.com/",
+ "www.radioraheem.it/",
+ "operator-radio.com/",
+ "somafm.com/7soul/"
+];
+stations.forEach(function(s,n){s.site="https://"+stationSites[n]});
 var audio=document.querySelector('audio'),i=0,favs=[0,1,3,2,4,6],view=0,statusText='Ready',active=false,version=0,timeout;
 // Original slots 0–3 were retired. Store names so future reordering is safe.
 var legacy=[null,null,null,null,'NTS 1','NTS 2','KEXP','Groove Salad','Drone Zone','Secret Agent','Triple R'];
@@ -132,9 +194,32 @@ var groups=[
  ['Discovery','Accessible','Balanced','Adventurous'],
  ['Broadcast format','Presenters','Specialist shows','DJ sets','Minimal talking','Continuous music'],
  ['Music','Indie','Post-punk','Electronic','Soul','Jazz','Ambient','Experimental','Hip-hop','Global'],
+ ['Advertising','No on-air ads'],
  ['Record selection','New releases','Deep cuts','Rare records']
 ];
 var profiles={
+ 'WFMU':'Adventurous|Presenters|Specialist shows|Indie|Post-punk|Experimental|Global|Deep cuts|Rare records',
+ 'FIP':'Balanced|Minimal talking|Jazz|Soul|Global|Electronic|Deep cuts|New releases',
+ 'Worldwide FM':'Balanced|Presenters|DJ sets|Specialist shows|Jazz|Soul|Global|Electronic|Rare records|New releases',
+ 'Kiosk Radio':'Adventurous|DJ sets|Electronic|Experimental|Global|Deep cuts',
+ 'dublab':'Adventurous|DJ sets|Specialist shows|Electronic|Ambient|Experimental|Jazz|Rare records',
+ 'Dublin Digital Radio':'Adventurous|DJ sets|Specialist shows|Electronic|Experimental|Indie|New releases',
+ 'PBS FM':'Balanced|Presenters|Specialist shows|Soul|Jazz|Global|Indie|Deep cuts',
+ '95bFM':'Balanced|Presenters|Specialist shows|Indie|Post-punk|Electronic|New releases',
+ 'KCRW Eclectic24':'Accessible|Continuous music|Minimal talking|Indie|Soul|Electronic|Global|New releases',
+ 'Radio Paradise':'Accessible|Minimal talking|Indie|Global|Deep cuts|New releases',
+ 'Radio Swiss Jazz':'Accessible|Minimal talking|Continuous music|Jazz|Soul|Deep cuts',
+ 'Radio Meuh':'Balanced|Minimal talking|Electronic|Soul|Global|Deep cuts',
+ 'Radio alHara':'Adventurous|Specialist shows|DJ sets|Global|Experimental|Electronic|Deep cuts',
+ 'Tsubaki FM':'Balanced|DJ sets|Specialist shows|Jazz|Soul|Electronic|Global|Rare records',
+ 'Cashmere Radio':'Adventurous|Specialist shows|DJ sets|Ambient|Experimental|Electronic|Rare records',
+ 'Refuge Worldwide':'Balanced|Presenters|DJ sets|Electronic|Hip-hop|Soul|Global|New releases',
+ 'Radio 80000':'Balanced|DJ sets|Specialist shows|Jazz|Hip-hop|Electronic|Soul|Deep cuts',
+ 'Noods Radio':'Adventurous|DJ sets|Specialist shows|Post-punk|Experimental|Electronic|Deep cuts',
+ 'Rádio Quântica':'Adventurous|DJ sets|Electronic|Experimental|Global|New releases',
+ 'Radio Raheem':'Balanced|DJ sets|Specialist shows|Electronic|Soul|Jazz|Global|Deep cuts',
+ 'Operator Radio':'Adventurous|DJ sets|Electronic|Experimental|Hip-hop|New releases',
+ 'Seven Inch Soul':'Accessible|Continuous music|Minimal talking|Soul|Rare records|Deep cuts',
  'ByteFM':'Balanced|Presenters|Specialist shows|Indie|Post-punk|Electronic|Soul|Jazz|Hip-hop|Global|New releases|Deep cuts|Rare records',
  'NTS 1':'Balanced|Presenters|Specialist shows|DJ sets|Indie|Post-punk|Electronic|Soul|Jazz|Hip-hop|Global|New releases|Deep cuts|Rare records',
  'NTS 2':'Adventurous|Specialist shows|DJ sets|Experimental|Electronic|Ambient|Global|Deep cuts|Rare records',
@@ -145,6 +230,9 @@ var profiles={
  'Triple R':'Adventurous|Presenters|Specialist shows|Indie|Post-punk|Experimental|Jazz|Global|New releases|Rare records'
 };
 stations.forEach(function(s){s.tags=(profiles[s.name]||'').split('|')});
+// Only tag stations with a published commercial-free policy. Missing = unknown.
+var adFree=['ByteFM','NTS 1','NTS 2','WFMU','Radio Paradise','Groove Salad','Drone Zone','Secret Agent','Seven Inch Soul'];
+stations.forEach(function(s){if(adFree.indexOf(s.name)>=0)s.tags.push('No on-air ads')});
 var rules={},draft={},mode=1,editing=false,buttons=[],matches=[];
 try{rules=JSON.parse(localStorage.reeperfunkFilters)||{}}catch(e){}
 delete rules.Classical;delete rules.Pop;
@@ -169,9 +257,10 @@ function refreshPool(){
  if(!matches.length){rules={};matches=candidates(rules)}
  $('filterBtn').textContent='Filters'+(Object.keys(rules).length?' • '+matches.length:'');
  $('ticks').innerHTML='';
- matches.forEach(function(n,k){
+ var steps=Math.min(11,matches.length);
+ matches.slice(0,steps).forEach(function(n,k){
   var b=document.createElement('b');
-  b.textContent=matches.length===1?98:Math.round(88+20*k/(matches.length-1));
+  b.textContent=matches.length===1?98:Math.round(88+20*k/(steps-1));
   $('ticks').appendChild(b)
  });
  $('ticks').style.justifyContent=matches.length===1?'center':'space-between'
@@ -229,6 +318,7 @@ setInterval(function(){if(statusText==='Live'){var angle=Math.random()*48-27;arm
 function render(){
  var s=stations[i],pos=matches.indexOf(i),fraction=matches.length===1 ? 0.5:Math.max(pos,0)/(matches.length-1);
  $('needle').hidden=pos<0;
+ $('site').href=s.site;$('site').textContent=i===0?'ByteFM player ↗':'Station website ↗';
  $('station').textContent=s.name;$('state').textContent=(s.city+'  •  '+statusText+(pos<0?' • Outside filters':'')).toUpperCase();
  $('now').textContent=s.name+' · '+statusText;
  $('heart').textContent=favs.indexOf(i)<0?'♡':'♥';
@@ -247,15 +337,102 @@ function preset(k){
  b.className=n===i?'on':'';b.title=n===undefined?'Explore stations':stations[n].name;
  b.onclick=function(){if(n===undefined)page(2);else play(n)};$('keys').appendChild(b)
 }
-function stop(msg){version++;clearTimeout(timeout);active=false;audio.pause();audio.removeAttribute('src');audio.load();statusText=msg;render()}
+// Poll only the active station. A failed metadata request never stops playback.
+var trackTimer,request;
+function splitTrack(line){
+ var parts=String(line||'').split(/\s+[-–—]\s+/);
+ if(parts.length>1)return [parts.shift(),parts.join(' - ')]
+}
+function soma(id){
+ return ['https://somafm.com/channels.json',function(data){
+  var channel=data.channels.filter(function(c){return c.id===id})[0];
+  return splitTrack(channel.lastPlaying)
+ }]
+}
+var sources={
+ 'Groove Salad':soma('groovesalad'),'Secret Agent':soma('secretagent'),
+ 'Drone Zone':soma('dronezone'),'Seven Inch Soul':soma('7soul'),
+ 'KEXP':['https://api.kexp.org/v2/plays/?limit=1&format=json',function(d){
+  var p=d.results[0];return [p.artist,p.song]
+ }],
+ 'Radio Paradise':['https://api.radioparadise.com/api/now_playing',function(d){return [d.artist,d.title]}],
+ 'FIP':['https://api.radiofrance.fr/livemeta/pull/7',function(d){
+  var level=d.levels[0],step=d.steps[level.items[level.position]];
+  return [step.authors||step.performers,step.title]
+ }]
+};
+function clearTrack(){
+ clearTimeout(trackTimer);
+ if(request){request.onload=request.onerror=request.ontimeout=null;request.abort();request=null}
+ $('track').textContent='';$('track').hidden=true
+}
+function showTrack(pair){
+ var valid=pair&&typeof pair[0]==='string'&&typeof pair[1]==='string'&&pair[0].trim()&&pair[1].trim();
+ $('track').textContent=valid?pair[0].trim()+' — '+pair[1].trim():'';
+ $('track').hidden=!valid
+}
+function pollTrack(token){
+ if(token!==version||!active)return;
+ var src=sources[stations[i].name];
+ if(!src)return sampleStream(token);
+ var xhr=request=new XMLHttpRequest();
+ function finish(){
+  if(token!==version||xhr!==request)return;
+  request=null;
+  var pair;
+  try{if(xhr.status===200)pair=src[1](JSON.parse(xhr.responseText))}catch(e){}
+  showTrack(pair);
+  trackTimer=setTimeout(function(){pollTrack(token)},30000)
+ }
+ xhr.onload=xhr.onerror=xhr.ontimeout=finish;
+ try{xhr.open('GET',src[0]);xhr.timeout=8500;xhr.send()}catch(e){finish()}
+}
+// Some stations embed ICY titles. Only sample a bounded first block if
+// the browser can cancel the request and the server exposes the interval.
+function icyTitle(bytes,interval){
+ if(bytes.length<=interval)return;
+ var end=interval+1+bytes[interval]*16;
+ if(bytes.length<end)return;
+ var block=new TextDecoder().decode(bytes.subarray(interval+1,end));
+ var match=/StreamTitle='(.*?)';/.exec(block);
+ return match?splitTrack(match[1])||null:null
+}
+function sampleStream(token){
+ if(!window.fetch||!window.AbortController||!window.TextDecoder||!window.ReadableStream)return;
+ var controller=request=new AbortController(),timer=setTimeout(function(){controller.abort()},8000);
+ var interval,reader,bytes=new Uint8Array(65536+4081),used=0;
+ function finish(pair){
+  clearTimeout(timer);controller.abort();
+  if(token!==version||request!==controller)return;
+  request=null;showTrack(pair);
+  if(pair)trackTimer=setTimeout(function(){pollTrack(token)},35000)
+ }
+ function read(){
+  return reader.read().then(function(part){
+   if(part.done||controller.signal.aborted)return finish();
+   var chunk=part.value.subarray(0,bytes.length-used);
+   bytes.set(chunk,used);used+=chunk.length;
+   var pair=icyTitle(bytes.subarray(0,used),interval);
+   if(pair===undefined&&used<bytes.length)return read();
+   finish(pair)
+  })
+ }
+ fetch(stations[i].url,{headers:{'Icy-MetaData':'1'},signal:controller.signal}).then(function(res){
+  interval=Number(res.headers.get('icy-metaint'));
+  if(!res.ok||!res.body||!(interval>0&&interval<=65536&&interval%1===0))return finish();
+  reader=res.body.getReader();return read()
+ }).catch(function(){finish()})
+}
+
+function stop(msg){version++;clearTrack();clearTimeout(timeout);active=false;audio.pause();audio.removeAttribute('src');audio.load();statusText=msg;render()}
 function play(n){
- var token=++version;i=n;save();active=true;statusText='Connecting…';render();
+ var token=++version;clearTrack();i=n;save();active=true;statusText='Connecting…';render();
  clearTimeout(timeout);
  function fail(){if(token===version)stop('Unavailable · retry')}
  timeout=setTimeout(fail,18000);
  audio.onerror=function(){if(audio.error)fail()};audio.onended=fail;
- audio.onplaying=function(){if(active&&!audio.paused){clearTimeout(timeout);statusText='Live';render()}};
- audio.onwaiting=function(){if(active){statusText='Buffering…';render();clearTimeout(timeout);timeout=setTimeout(fail,18000)}};
+ audio.onplaying=function(){if(token===version&&active&&!audio.paused){clearTimeout(timeout);statusText='Live';render();clearTrack();pollTrack(token)}};
+ audio.onwaiting=function(){if(active&&token===version){clearTrack();statusText='Buffering…';render();clearTimeout(timeout);timeout=setTimeout(fail,18000)}};
  audio.src=stations[n].url;
  var p=audio.play();if(p)p.catch(fail)
 }
@@ -276,12 +453,12 @@ function drag(e){
  var p=e.touches?e.touches[0]:e,r=$('dial').getBoundingClientRect();
  var a=Math.max(-140,Math.min(140,Math.atan2(p.clientX-r.left-r.width/2,r.top+r.height/2-p.clientY)*180/Math.PI));
  var slot=Math.round((a+140)/280*(matches.length-1));
- target=matches[slot];$('needle').hidden=false;
+ target=matches[slot];$('display').className='glass tuning';$('needle').hidden=false;
  $('dial').style.transform='rotate('+a+'deg)';$('station').textContent=stations[target].name;$('state').textContent='RELEASE TO TUNE';$('needle').style.left=(5+90*(matches.length===1 ? 0.5 : slot/(matches.length-1)))+'%'
 }
 function begin(e){dragging=true;drag(e)}
-function end(){if(dragging){dragging=false;play(target)}}
-$('dial').addEventListener('touchstart',begin,{passive:false});$('dial').addEventListener('touchmove',drag,{passive:false});$('dial').ontouchend=end;$('dial').ontouchcancel=function(){dragging=false;render()};
+function end(){if(dragging){dragging=false;$('display').className='glass';play(target)}}
+$('dial').addEventListener('touchstart',begin,{passive:false});$('dial').addEventListener('touchmove',drag,{passive:false});$('dial').ontouchend=end;$('dial').ontouchcancel=function(){dragging=false;$('display').className='glass';render()};
 $('dial').onmousedown=begin;window.onmousemove=drag;window.onmouseup=end;
 function favourite(n){var j=favs.indexOf(n);if(j<0)favs.unshift(n);else favs.splice(j,1);save();render()}
 $('heart').onclick=function(){favourite(i)};
