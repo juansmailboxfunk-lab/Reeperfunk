@@ -348,31 +348,127 @@ html.listen .deck .tube{max-width:26vh;max-height:26vh}
 #list .broadcast small{line-height:1.45}
 #list .broadcast button:first-of-type{overflow-wrap:anywhere;min-width:0}
 #list .broadcast .description{display:block}
+/* Atelier 02 · portrait faceplate */
+body.studio{--ink:#191a19;--accent:#a93405;--paper:#f7f6ef;--shade:#c7c7c3;--glow:#ff5707;background:#272826}
+.studio article{padding:0 4%;overflow:hidden;background:linear-gradient(112deg,#efefee,#d4d4d2 60%,#e6e5e2);border-radius:8px;box-shadow:inset 1px 1px 2px white,inset -2px -2px 3px #0002}
+.studio *{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+.studio header{height:9%;min-height:50px}
+.studio header:before{display:none}
+header strong{font-size:32px;letter-spacing:-1.6px}
+#settings{font-size:27px;font-weight:400;min-width:50px;text-align:right;padding:0}
+#settings:before{content:attr(data-timer);font-size:13px;margin-right:14px}
+.studio #player{padding:0;display:block;position:relative}
+#upper{height:56%;position:relative;--lamp:1;--glass:radial-gradient(ellipse at 50% 58%,#fff7dd 10%,#ffe8c8 80%,#ffc587)}
+#upper.amber{--glass:radial-gradient(ellipse at 45% 60%,#ffd697,#ffad61 80%,#dc7734)}
+#crt{position:absolute;left:-4.5%;width:32.6%;height:100%;top:0;padding:0;overflow:hidden;background:#21211f;border-radius:0 9px 9px 0;box-shadow:inset 0 2px 6px #0007,0 1px 1px #fff}
+#sleeveFrame{position:absolute;left:0;top:0;width:100%;height:0;padding-top:100%;background:#272625}
+#crt #cover,#crt #jacket{width:100%;height:100%;max-width:none;position:absolute;top:0;left:0}
+#slats{position:absolute;left:0;right:0;bottom:0;top:0;transition:transform .48s cubic-bezier(.22,.74,.19,1);background:linear-gradient(90deg,#2226,transparent 7%),repeating-linear-gradient(180deg,#f6f6f4 0,#e2e2e0 2px,#d8d8d6 10px,#aaa 11px,#161615 12px,#0005 14px,#0003 19px,#4445 20px)}
+#slats:after{content:'';position:absolute;right:0;top:0;width:6px;height:100%;border-radius:5px;background:#d7d7d5}
+#crt.open #slats{transform:translateY(var(--reveal,53%))}
+#crt:active{transform:none}
+.studio #upper #display,#pair .meter{overflow:hidden;position:absolute;border-radius:12px;border:1px solid #948f85;background:#c7c4b8;box-shadow:0 2px 1px #fff,inset 0 3px 6px #0005;text-shadow:none}
+#upper #display:before,#pair .meter:before{content:'';position:absolute;left:0;right:0;top:0;bottom:0;background:var(--glass);box-shadow:inset 0 4px 8px #69320c55,inset 0 -2px 3px #fff9;opacity:var(--lamp);transition:opacity .85s}
+.studio #upper #display{left:32%;right:0;top:0;height:65%;min-height:0;display:block;color:#181917}
+#pair{position:absolute;left:32%;right:0;bottom:0;height:30%}
+#pair .meter{width:49%;height:100%;max-height:none;top:0;padding:0;cursor:pointer}
+#rightMeter{right:0}
+#pair svg{position:relative;width:100%;height:100%;display:block}
+.readout{position:absolute;top:10%;left:6%;right:6%;height:50%}
+.studio #upper #station{font-weight:700;font-size:5.2vh;line-height:1.13;color:#181915;letter-spacing:-.05em;margin:0 42px 3px 0}
+.studio #upper #station.medium{font-size:3.65vh}
+.studio #upper #station.long{font-size:2.9vh}
+.studio #upper #state{font-size:14px;color:#444036;letter-spacing:0;padding:0;white-space:nowrap;overflow:hidden}
+.studio #upper #state:before{background:#807969}
+.studio .live #upper #state:before{background:#fa5205}
+.studio #upper #identity,.studio #upper #track{font-size:19px;color:#23221e;line-height:1.25;white-space:normal;max-height:2.5em;margin-top:6px}
+.studio #upper #heart{top:7%;right:3%;color:#191b17;font-size:32px}
+.studio #upper #heart[aria-pressed=true]{color:#cc4407}
+#tools{position:absolute;bottom:23%;left:6%;right:6%;display:flex;justify-content:space-between}
+#tools button{padding:0;font-size:15px;font-weight:500;min-height:40px}
+.studio #upper #scale{position:absolute;bottom:3%;height:21%;min-height:38px;left:2%;right:2%;background:none;border:0}
+.studio #upper #ticks{color:#191a15;height:82%;border-bottom:1px solid}
+.studio #upper #ticks i{bottom:0;background:#292722;height:19%}
+.studio #upper #ticks .major{height:37%}
+.studio #upper #ticks b{top:1%;font-size:13px}
+.studio #upper #needle{top:32%;bottom:0;background:#fa5000;transition:left .08s ease-out}
+#upper #needle:before{display:none}
+#switches{height:24%;display:flex;align-items:center;justify-content:space-between;padding-right:3%}
+#switches>button{width:7.6vh;height:7.6vh;max-width:14vw;max-height:14vw;min-height:0;border-radius:50%;background:linear-gradient(145deg,#f7efe0,#cdc0ac);box-shadow:inset 1px 2px 2px #fffc,inset -1px -2px 3px #0002,0 2px 1px #726554,1px 6px 7px #0004;display:flex;align-items:center;justify-content:center}
+#switches #master{width:6.4vh;height:6.4vh;background:linear-gradient(135deg,#ff7c15,#ef4500)}
+#switches #master[aria-pressed=false]{filter:saturate(.6)}
+#switches #power{width:8.6vh;height:8.6vh}
+#switches>button:active{transform:translateY(3px);box-shadow:inset 0 2px 5px #0005}
+#rotary{width:26%;height:100%;position:relative;display:flex;align-items:center;justify-content:center}
+#ring{position:relative;width:11.6vh;height:11.6vh;max-width:16vw;max-height:16vw}
+#ring i{position:absolute;font:500 12px Helvetica;transform:translate(-50%,-50%)}
+#ring .dialmarks{display:none}
+.studio #ring #volume{position:absolute;top:0;left:0;width:100%;height:100%;max-width:none;max-height:none;box-shadow:inset 2px 3px 2px #ffffff42,0 2px 2px #272827,0 8px 13px #0004;background:linear-gradient(150deg,#565653,#353632);border:1px solid #393934}
+.studio #ring #volume:before{background:#fff8e6;width:3px}
+#rotary #volLabel{position:absolute;bottom:0;left:0;width:100%;min-height:24px;font-size:11px;color:#333}
+.studio #keys{height:13%;display:flex;align-items:center;justify-content:space-around;padding:0 4%}
+.studio #keys button{width:5.5vh;height:5.5vh;min-height:0;max-width:11vw;max-height:11vw;border-radius:50%;position:relative;font-size:0;background:linear-gradient(140deg,#696963,#393936);box-shadow:inset 1px 1px 2px #fff9,0 2px 1px #222,0 5px 6px #0005}
+.studio #keys button span{display:none}
+.studio #keys button:after{content:attr(data-number);font-size:16px;position:absolute;left:0;right:0;top:-23px;color:#171714}
+.studio #keys button.on:before{left:8%;top:-17px;background:#ff5909;width:8px;height:8px;box-shadow:0 0 5px #ff670086}
+.studio #keys button:active{transform:translateY(2px)}
+#strip{display:flex;height:7%;justify-content:space-around;align-items:center}
+#strip button{font-size:14px;color:#333;letter-spacing:0}
+#strip .on{color:#ad3803}
+.studio nav{height:10%;margin:0 0 2%;padding:4px;background:#31312e;box-shadow:0 1px 2px white,inset 0 4px 6px black;border-radius:6px}
+.studio nav button{margin:0 1px 6px;border-radius:3px;background:linear-gradient(#faf7ee,#e5e1d7);color:#242521;box-shadow:inset 0 2px 1px white,0 5px 0 #9c998f,0 7px 3px #0007;font-size:18px;transition:transform .13s,box-shadow .13s}
+.studio nav button.on,.studio nav button:active{transform:translateY(5px);background:#d1cfc7;box-shadow:inset 0 6px 8px #0003,inset 0 1px 2px #0007;font-weight:600}
+.studio nav button.on:after{content:'';width:26px;height:3px;background:#f55c0e;margin-top:4px}
+html.listen header{display:flex}
+html.listen .presets{display:none}
+@media(max-height:810px),(max-width:560px){
+.studio #upper #identity,.studio #upper #track{font-size:14px;max-height:1.25em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tools button,.studio #upper #state,#strip button{font-size:12px}
+#tools button{min-height:31px}
+.studio #upper #station{font-size:32px}
+.studio #upper #ticks b{font-size:10px}
+.studio nav button{font-size:14px}
+#ring i{font-size:10px}
+#collections button{font-size:11px}
+}
+.studio #strip button,.studio #strip #scan{background:none;border:none;box-shadow:none;width:auto;height:auto;min-height:36px;font-size:14px;text-transform:none;font-weight:500;letter-spacing:0;padding:0 6px}
+.studio #strip #scan.on{color:#ae3808}
+.studio nav #saves{font:500 18px "Helvetica Neue",Helvetica,Arial,sans-serif;text-transform:none}
+.studio nav #saves.on{font-weight:bold}
+.studio #switches #power{color:#1f201f}
+.studio #switches button svg{width:24px;height:24px}
+.studio #keys button{overflow:visible}
+#upper #ticks b,.studio #strip button,.studio #keys button,.studio #rotary #volLabel,.studio #ring i{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+#player[data-power=off] #crt,#player[data-power=off] #display .readout{filter:grayscale(1);opacity:.65}
+#upper #display .readout,#crt{transition:opacity .8s,filter .8s}
+#player[data-power=off] #keys .on:before{background:#aaa;box-shadow:none}
+@media(max-width:550px){.studio nav #saves{font-size:14px}.studio #strip button,.studio #strip #scan{font-size:12px;padding:0 3px}}
 </style>
 <div id="shadeScreen"></div><div id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="heading"><div id="tray"><div class="topline"><h2 id="heading"></h2><button id="closeSheet">Close ×</button></div><div id="inside"></div></div></div><main><article>
-<header><div class="brand"><b>Reeperfunk</b><svg viewBox="0 0 74 36" aria-hidden="true"><path fill="currentColor" d="M1 34L18 2h16L17 34zm20 0L38 2h16L37 34zm20 0L58 2h16L57 34z"/></svg></div><div class="model"><span aria-hidden="true"></span><select id="era" aria-label="Receiver finish"><option value="studio" selected>Studio</option><option value="valve">Walnut</option><option value="classic">Ivory</option><option value="digital">Midnight</option></select></div></header>
+<header><strong>Reeperfunk</strong><button id="settings" aria-label="Receiver controls" title="Receiver controls">02</button></header>
 <section id="player">
-<div class="glass" id="display">
-<div class="scene"><div class="info" aria-live="polite">
-<div id="state"></div><div id="station"></div><div id="track" hidden></div><div id="identity"></div></div>
-<button id="heart" aria-label="Toggle favourite"></button></div>
-<div id="scale" title="Slide to preview, release to play" aria-label="Station scale"><div id="ticks"></div><i id="needle"></i></div></div>
-<div id="links"><a id="site" rel="noopener noreferrer" target="_blank">Station website ↗</a>
-<a id="schedule" target="_blank" rel="noopener noreferrer" hidden>Schedule ↗</a><button id="recognise">Identify</button><button id="bookmark" disabled>＋ Save track</button></div>
-<div class="deck">
-<div id="leftMeter" class="meter" aria-hidden="true"></div>
-<button id="crt" class="tube" aria-label="Enlarge station artwork"><span class="phosphor"><span id="cover" aria-hidden="true"></span><img id="jacket" hidden alt="Album cover" referrerpolicy="no-referrer"></span></button>
-<div id="rightMeter" class="meter" aria-hidden="true"></div></div>
-<div class="controls">
-<div class="knob"><div class="dialbase"><span class="dialmarks" aria-hidden="true"></span><div id="dial" title="Turn the rim or drag up and down to preview stations" tabindex="0" role="slider" aria-label="Tune station"></div></div><span>TUNING</span></div>
-<div class="transport"><button id="prev" aria-label="Previous station"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v14M19 5L8 12l11 7z"/></svg></button><button id="power" aria-label="Play or stop"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l13-8z"/></svg></button><button id="next" aria-label="Next station"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5v14M5 5l11 7-11 7z"/></svg></button></div>
-<div class="knob"><div class="dialbase"><span class="dialmarks" aria-hidden="true"></span><div id="volume" role="slider" tabindex="0" aria-label="Stream volume" aria-valuemin="0" aria-valuemax="100"></div></div><button id="volLabel">VOL 100%</button></div></div>
-<div class="presets"><div class="rowhead"><span title="Hold a number to assign a station">PRESETS</span><i></i><button id="random">MIX</button><button id="saves">CRATE</button><button id="levels" title="LIVE measures audio. SIM is animated when levels are unavailable. Tap to toggle.">VU • OFF</button><i></i><span id="counter"></span></div>
-<div id="keys" aria-label="Station presets. Hold a key to assign the current station."></div></div>
-<div id="rack"><button id="scan" aria-pressed="false">Scan</button><button id="discover">Discover</button><button id="air">On air</button><button id="settings">Controls</button></div>
+<div id="upper">
+<button id="crt" aria-expanded="false" aria-label="Reveal artwork"><span id="sleeveFrame"><span id="cover"></span><img hidden id="jacket" alt="Cover" referrerpolicy="no-referrer"></span><span id="slats"></span></button>
+<div id="display" class="glass">
+<div class="readout"><div id="station"></div><div id="state"></div><div id="track" hidden aria-live="polite"></div><div id="identity"></div></div>
+<button id="heart" aria-label="Toggle favourite"></button>
+<div id="tools"><button id="bookmark">＋ Save track</button><button id="recognise">Identify</button></div>
+<div id="scale" tabindex="0" role="slider" aria-label="Tune station"><div id="ticks"></div><i id="needle"></i></div></div>
+<div id="pair"><div id="leftMeter" class="meter"></div><div id="rightMeter" class="meter"></div></div>
+</div>
+<div id="switches">
+<button id="master" aria-label="Power" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v10 M7 5a9 9 0 1 0 10 0"/></svg></button>
+<button id="prev" aria-label="Previous station"><svg viewBox="0 0 24 24"><path d="M2 12L12 4v7L22 4v16l-10-7v7Z"/></svg></button>
+<button id="power" aria-label="Play"></button>
+<button id="next" aria-label="Next station"><svg viewBox="0 0 24 24"><path d="M22 12L12 4v7L2 4v16l10-7v7Z"/></svg></button>
+<div id="rotary"><div id="ring"><span class="dialmarks"></span><div id="volume" role="slider" tabindex="0" aria-label="Stream volume" aria-valuemin="0" aria-valuemax="100"></div></div><button id="volLabel"></button></div>
+</div>
+<div id="keys" aria-label="Hold a key to assign the current station"></div>
+<div id="strip"><button id="discover">Discover</button><button id="scan">Scan</button><button id="levels">VU</button><button id="filterBtn"><span id="filterText">Filters</span></button></div>
+<div hidden><select id="era"><option value="studio">Studio</option></select><div id="dial"></div><button id="air"></button><button id="random"></button><span id="counter"></span><a id="site"></a><a id="schedule"></a></div>
 </section>
 <section id="browse" hidden><div class="topline"><h2 id="browseTitle">Stations</h2><button class="plain" id="toPlayer">Player ↗</button></div>
-<div id="collections"><button id="allTab">Curated</button><button id="worldTab">Worldwide</button><button id="savedTab">Crate</button><button id="historyTab">Journal</button></div>
+<div id="collections"><button id="allTab">Curated</button><button id="favTab">Favourites</button><button id="worldTab">Worldwide</button><button id="savedTab">Crate</button><button id="historyTab">Journal</button></div>
 <div id="resultHead" hidden><b id="total" class="micro"></b><button aria-label="Play a random station matching your filters" id="shuffle">Surprise me</button></div>
 <div id="channels" hidden><div id="airTabs"><button id="liveTab">Live tracks</button><button id="picksTab">For you</button><button id="newTab">Unheard</button></div><div class="topline"><small id="airCount" role="status"></small><button id="reloadAir">Refresh ↻</button></div></div>
 <input type="search" id="search" placeholder="Search stations, cities or keywords" aria-label="Search stations">
@@ -393,7 +489,7 @@ html.listen .deck .tube{max-width:26vh;max-height:26vh}
 <div id="summary" aria-live="polite"></div>
 <div class="topline"><button id="reset">Reset all</button><button id="apply"></button></div>
 </section>
-<nav><button class="on"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v14H3zM4 6l14-4M7 10h10M7 14h2m5 1h3"/></svg><span>Player</span></button><button><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21C9 18 2 14 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 6-7 10-10 13z"/></svg><span>Favourites</span></button><button><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6M7 5v14M12 2v20M17 7v10M21 10v4"/></svg><span>On Air</span></button><button><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4m4-8v12m5-15v18m5-13v8m4-6v4"/></svg><span>All Stations</span></button><button id="filterBtn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h9m5 0h4M3 12h4m5 0h9M3 18h11m5 0h2M12 4h5v4h-5zM7 10h5v4H7zM14 16h5v4h-5z"/></svg><span id="filterText">Filters</span></button></nav>
+<nav aria-label="Radio"><button>Player</button><button>On Air</button><button>Stations</button><button id="saves">Crate</button></nav>
 </article></main>
 <div id="lightbox" role="dialog" aria-modal="true" aria-label="Artwork" hidden><div id="largeArt"></div><div id="caption"></div><button class="plain" id="dismiss">Close</button></div>
 <div id="notice" role="status" hidden></div><audio preload="none"></audio>
@@ -738,9 +834,9 @@ function library(){
   label=saving?'saved':'plays';
   if(!q)empty=saving?'Save a track or bookmark a time from the player.':'Your last 100 plays will appear here.'
  }else{
-  var pool=view===1?favs:view===2?matches:mode==='world'?online:names.slice(0,curatedCount).map(function(_,n){return n});
+  var pool=view===1||mode==='fav'?favs:view===2?matches:mode==='world'?online:names.slice(0,curatedCount).map(function(_,n){return n});
   if(mode==='world'){empty=message||'Search the Radio Browser directory.';label='worldwide results'}
-  if(view===1&&!q)empty='Tap a heart to add a favourite.';
+  if((view===1||mode==='fav')&&!q)empty='Tap a heart to add a favourite.';
   if(mode==='all')pool.sort(function(a,b){return stations[a].name.localeCompare(stations[b].name)});
   pool.forEach(function(n){
    var s=stations[n];if(!s)return;
@@ -758,19 +854,20 @@ function library(){
 }
 function setMode(mode){
  if(directoryRequest){directoryRequest.abort();directoryRequest=null}
- directoryMode=mode;online=[];message='';
+ $('browseTitle').textContent=mode==='saved'?'Record Crate':mode==='history'?'Journal':mode==='fav'?'Favourites':'All Stations';directoryMode=mode;online=[];message='';
  markCollection(mode);
  $('worldTools').hidden=mode!=='world';$('search').value='';
- $('search').placeholder={all:'Search descriptions, stations, genres or cities',world:'Enter a search and tap Find',history:'Search listening history',saved:'Search tracks and bookmarks'}[mode];
+ $('search').placeholder={all:'Search descriptions, stations, genres or cities',fav:'Search favourites',world:'Enter a search and tap Find',history:'Search listening history',saved:'Search tracks and bookmarks'}[mode];
  $('list').scrollTop=0;library()
 }
 function markCollection(mode){
- ['all','world','saved','history'].forEach(function(k){
+ latch(mode==='saved'||mode==='history'?3:2);
+ ['all','fav','world','saved','history'].forEach(function(k){
   $(k+'Tab').className=mode===k?'chosen':'';
   $(k+'Tab').setAttribute('aria-pressed',String(mode===k))
  })
 }
-;['all','world','saved','history'].forEach(function(k){$(k+'Tab').onclick=function(){setMode(k)}});
+;['all','fav','world','saved','history'].forEach(function(k){$(k+'Tab').onclick=function(){setMode(k)}});
 $('now').onclick=$('toPlayer').onclick=function(){page(0)};
 $('random').onclick=randomStation;
 $('saves').onclick=function(){page(3);setMode('saved')};
@@ -798,7 +895,7 @@ try{
    [1,3,2,4,6].forEach(function(n){if(favs.length<6&&favs.indexOf(n)<0)favs.push(n)})
   }
   i=Math.max(0,names.indexOf(prefs.current));
-  $('era').value=prefs.studioReady&&['studio','classic','valve','digital'].indexOf(prefs.era)>=0?prefs.era:'studio'
+  $('era').value='studio'
  }
 }catch(e){}
 function save(){keepOnline();try{localStorage.reeperfunkRadio=JSON.stringify({current:stationName(i),names:favs.map(stationName),era:$('era').value,studioReady:true})}catch(e){}}
@@ -988,7 +1085,7 @@ var artKey='',artVersion=0,artTimer,artQuery,artStart=0,artUrl='',artCache=Objec
 function paintTube(){
  var visible=artUrl&&!dragging;
  $('jacket').hidden=!visible;
- $('crt').setAttribute('aria-label',visible?'Enlarge album cover':'Enlarge station artwork');
+ $('crt').setAttribute('aria-label',$('crt').classList.contains('open')?'Close grille':'Reveal artwork');
  if(!$('lightbox').hidden){
   $('largeArt').innerHTML=visible?'':sleeve(i);
   if(visible){var el=node($('largeArt'),'img','');el.src=artUrl;el.alt='Album artwork'}
@@ -1048,7 +1145,7 @@ function album(pair,direct){
  var first=artCache[key]||allowedURL(direct);
  if(first)load([first],lookup);else lookup()
 }
-$('crt').onclick=function(){$('lightbox').hidden=false;paintTube();$('dismiss').focus()};
+function enlarge(){$('lightbox').hidden=false;paintTube();$('dismiss').focus()};
 $('lightbox').onclick=function(){$('lightbox').hidden=true;$('crt').focus()};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('lightbox').hidden)$('lightbox').onclick()});
 var noticeTimer;
@@ -1192,7 +1289,21 @@ function moveArms(){
  vuLabel(sim?'SIM':vuSeen?'LIVE':'CHECK');
  for(var k=0;k<2;k++)drawArm(k,targets[k])
 }
+var returnTimer;
+function parkArms(){
+ clearInterval(returnTimer);
+ if(view||editing||document.hidden||vuAngles[0]===-51&&vuAngles[1]===-51){drawArm(0,null);drawArm(1,null);return}
+ var start=Date.now(),from=vuAngles.slice();
+ returnTimer=setInterval(function(){
+  var f=Math.pow(1-Math.min(1,(Date.now()-start)/610),3);
+  for(var k=0;k<2;k++){
+   vuAngles[k]=-51+(from[k]+51)*f;drawArm(k,vuAngles[k])
+  }
+  if(!f)clearInterval(returnTimer)
+ },32)
+}
 function updateMeters(){
+ clearInterval(returnTimer);
  clearInterval(meterTimer);
  $('levels').setAttribute('aria-pressed',String(meterWanted));
  if(meterWanted&&active&&statusText==='Live'&&!view&&!editing){
@@ -1200,7 +1311,7 @@ function updateMeters(){
   moveArms();meterTimer=setInterval(moveArms,65)
  }else{
   vuLabel(!meterWanted?'OFF':active?'CHECK':'READY');
-  drawArm(0,null);drawArm(1,null)
+  parkArms()
  }
 }
 $('levels').onclick=function(){
@@ -1212,9 +1323,10 @@ $('levels').onclick=function(){
 $('leftMeter').onclick=$('rightMeter').onclick=function(){$('levels').click()};
 function namedSchedule(s){return !s.key&&Object.prototype.hasOwnProperty.call(schedules,s.name)?schedules[s.name]:null}
 function render(){
+ if(active)lit=true;paintPower();if(!view)sizeGrille();
  syncMedia();
  var s=stations[i],pos=matches.indexOf(i),fraction=matches.length===1 ? 0.5:Math.max(pos,0)/(matches.length-1);
- $('needle').hidden=pos<0;
+ $('needle').hidden=pos<0; $('scale').setAttribute('aria-valuenow',Math.max(1,pos+1));$('scale').setAttribute('aria-valuemin','1');$('scale').setAttribute('aria-valuemax',matches.length);$('scale').setAttribute('aria-valuetext',s.name);
  var program=namedSchedule(s);
  $('schedule').hidden=!program;
  if(program)$('schedule').href='https://'+program;
@@ -1231,7 +1343,7 @@ function render(){
  $('miniHeart').textContent=$('heart').textContent;
  updateMeters();
  $('player').className=statusText==='Live'?'live':'';
- $('power').setAttribute('aria-label',active?'Stop radio':'Play radio');
+ $('power').setAttribute('aria-label',active?'Pause radio':'Play radio');
  $('heart').setAttribute('aria-pressed',String(favs.indexOf(i)>=0));
  $('dial').setAttribute('aria-valuemin','0');
 
@@ -1254,7 +1366,7 @@ function assignPreset(k){
 }
 function preset(k){
  var b=document.createElement('button'),n=presetNumber(k),timer,held=false;
- b.textContent=n===undefined?'–':k+1;
+ b.textContent=k+1;b.dataset.number=k+1;b.setAttribute('aria-label','Preset '+(k+1)+(n===undefined?' empty':' '+stations[n].name));b.setAttribute('aria-pressed',String(n===i));
  node(b,'span',n===undefined?'Add':stations[n].name);
  b.className=n===i?'on':'';
  b.title=(n===undefined?'All stations':stations[n].name)+' · Hold to assign current station';
@@ -1436,7 +1548,7 @@ function marks(){
 function drawScale(){
  var rail=$('ticks'),len=matches.length;
  rail.innerHTML='';
- var steps=Math.min(11,len),studio=$('era').value==='studio';
+ var steps=Math.min(window.innerWidth<520?5:9,len),studio=$('era').value==='studio';
  for(var k=0;k<steps;k++){
   var slot=steps===1?0:Math.round(k*(len-1)/(steps-1));
   var label=node(rail,'b',('0'+(slot+1)).slice(-2));
@@ -1476,7 +1588,8 @@ function drag(e){
   g.angle=angle;g.px=p.clientX;g.py=p.clientY;g.at+=delta*(Math.abs(delta)<0.6?0.76:1)
  }
  g.moved=true;g.at=Math.max(0,Math.min(last,g.at));
- var slot=Math.round(g.at),fraction=last?slot/last:.5;
+ var old=matches.indexOf(target);
+ var slot=old>=0&&Math.abs(g.at-old)<.64?old:Math.round(g.at),fraction=last?slot/last:.5;
  if(target!==matches[slot]||$('display').className!=='glass tuning'){
   clickSound(false);target=matches[slot];$('display').className='glass tuning';identify(target);
   $('state').textContent=stations[target].city+' · Release to tune';
@@ -1516,11 +1629,14 @@ function page(n,results){
  $('browse').className=results?'results':'';
 
  view=n;$('player').hidden=!!n;$('browse').hidden=!n;$('search').value='';$('list').scrollTop=0;
- for(var j=0;j<4;j++)tabs[j].className=j===n?'on':'';
+ latch(n===0?0:n===2&&!results?1:2);
  if(n===3){directoryMode='all';markCollection('all')}
  render();if(n===2&&!results)openAir('live')
 }
-[0,1,2,3].forEach(function(n){tabs[n].onclick=function(){page(n)}});
+[0,2,3].forEach(function(n,k){tabs[k].onclick=function(){page(n)}});
+function latch(k){
+ for(var j=0;j<4;j++){tabs[j].className=j===k?'on':'';tabs[j].setAttribute('aria-pressed',String(j===k))}
+}
 // Receiver panels
 var tray=$('inside'),cleanup,returnFocus,signalSource,tourEnd=0,sleepEnd=0,fx=false,brightness=100;
 function closeTray(){
@@ -1741,7 +1857,7 @@ function clock(){
  if(sleepEnd&&Date.now()>=sleepEnd){sleepEnd=0;stop('Sleep timer ended')}
  if(tourEnd&&Date.now()>=tourEnd){tourEnd=0;visit()}
  var label=sleepEnd?'Sleep '+Math.ceil((sleepEnd-Date.now())/60000)+'m':tourEnd?'Tour '+Math.ceil((tourEnd-Date.now())/60000)+'m':'Controls';
- if($('settings').textContent!==label)$('settings').textContent=label
+ $('settings').title=label;$('settings').setAttribute('data-timer',label==='Controls'?'':label)
 }
 setInterval(clock,1000);document.addEventListener('visibilitychange',clock);
 function clickSound(longer){
@@ -1791,21 +1907,21 @@ function settings(){
   sheet('Sleep timer');note('Keep Reeperfunk open. If Safari suspends the page, the timer resumes when you return.');
   [15,30,45,60,90,0].forEach(function(m){action(m?m+' minutes':'Cancel timer',function(){sleepEnd=m?Date.now()+60000*m:0;clock();closeTray()})})
  },'',!!sleepEnd);
+ action('Enlarge artwork',function(){closeTray();enlarge()});
  action('Spectrum analyser',spectrum,'Live stereo levels where the stream allows analysis.');
  var html=document.documentElement;
  action(html.classList.contains('listen')?'Exit listening view':'Full-screen listening',function(){
-  html.classList.toggle('listen');closeTray();
+  html.classList.toggle('listen');sizeGrille();closeTray();
   try{
    var op=html.classList.contains('listen')&&html.requestFullscreen?html.requestFullscreen():document.fullscreenElement?document.exitFullscreen():null;
    if(op&&op.catch)op.catch(function(){})
   }catch(e){}
  },'Tap Controls again to return.');
- action('Night mode · '+(html.classList.contains('night')?'On':'Off'),function(){html.classList.toggle('night');settings()});
+ lightControls();
  if(!nativePlayback)action('Tuning clicks & static · '+(fx?'On':'Off'),function(){fx=!fx&&setupMeters();clickSound(false);settings()});
- var label=note('Display brightness · '+brightness+'%'),slider=node(tray,'input','');
- slider.type='range';slider.min=25;slider.max=100;slider.value=brightness;slider.setAttribute('aria-label','Display brightness');
- slider.oninput=function(){brightness=+slider.value;$('shadeScreen').style.opacity=1-brightness/100;label.textContent='Display brightness · '+brightness+'%'};
- note('VU LIVE measures the stream. SIM is decorative. Tap the CRT to enlarge the artwork.')
+ link(tray,'Station website ↗',$('site').href);
+ if(!$('schedule').hidden)link(tray,'Programme schedule ↗',$('schedule').href);
+ note('Tap the grille to reveal the artwork. Hold a preset to store a station. VU LIVE measures audio. SIM is decorative.')
 }
 $('settings').onclick=settings;
 // No microphone. Only encode a fresh sample after the explicit button press.
@@ -1873,5 +1989,49 @@ $('recognise').onclick=function(){
  var msg=note('');msg.setAttribute('role','status')
 };
 
-wireMedia();render();
+// Atelier 02
+var lit=true,lighting='auto';
+try{
+ lighting=localStorage.rfLighting||'auto';
+ brightness=Math.max(15,Math.min(100,+localStorage.rfLamp||94))
+}catch(e){}
+function paintPower(){
+ var hour=new Date().getHours();
+ var amber=lighting==='night'||lighting==='auto'&&(hour<7||hour>=19);
+ $('upper').className=amber?'amber':'';
+ $('upper').style.setProperty('--lamp',lit?brightness/100:0);
+ $('master').setAttribute('aria-pressed',String(lit));
+ $('player').setAttribute('data-power',lit?'on':'off')
+}
+function lightControls(){
+ var label=note('Backlight · '+brightness+'%'),slider=node(tray,'input','');
+ slider.type='range';slider.min=15;slider.max=100;slider.value=brightness;
+ slider.setAttribute('aria-label','Backlight brightness');
+ slider.oninput=function(){
+  brightness=+this.value;label.textContent='Backlight · '+brightness+'%';paintPower();
+  try{localStorage.rfLamp=brightness}catch(e){}
+ };
+ action('Lighting · '+({auto:'Automatic',day:'Day',night:'Night'}[lighting]),function(){
+  lighting=lighting==='auto'?'day':lighting==='day'?'night':'auto';
+  try{localStorage.rfLighting=lighting}catch(e){}
+  paintPower();settings()
+ },'Tap to cycle. Automatic uses amber from 19:00 until 07:00.',true)
+}
+setInterval(paintPower,60000);
+$('master').onclick=function(){
+ if(lit){lit=false;sleepEnd=0;stop('Off')}else{lit=true;play(i)}
+};
+$('crt').onclick=function(){
+ var open=this.classList.toggle('open');this.setAttribute('aria-expanded',String(open));paintTube()
+};
+$('scale').onkeydown=$('dial').onkeydown;
+for(var j=0;j<=10;j++){
+ var r=(j*28-140)*Math.PI/180;
+ var mark=node($('ring'),'i',j);
+ mark.style.left=(50+62*Math.sin(r))+'%';mark.style.top=(50-62*Math.cos(r))+'%'
+}
+function sizeGrille(){if($('crt').offsetWidth)$('crt').style.setProperty('--reveal',$('crt').offsetWidth+'px')}
+window.addEventListener('resize',sizeGrille);sizeGrille();
+
+wireMedia();latch(0);render();
 </script></html>
