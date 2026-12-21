@@ -613,6 +613,27 @@ html[data-wear="2"] #switches>button:not(#master),html[data-wear="2"] nav button
 #crt,#crt *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .studio #rotary #volLabel{min-height:32px;bottom:-4px}
 .studio #strip button,.studio #strip #scan{letter-spacing:0}
+
+/* Centre the transport and memory bank on the same axis. */
+.studio #switches{width:80%;max-width:64vh;margin:auto;padding:0}
+.studio #switches #master{width:5.5vh;height:5.5vh;max-width:12vw;max-height:12vw;position:relative;top:-1.6vh}
+.studio #keys{width:88%;max-width:60vh;margin:auto;padding:0;justify-content:space-between}
+.studio #keys button{width:4.7vh;height:4.7vh;max-width:6.5vw;max-height:6.5vw;padding:0;flex:none}
+.studio #keys button.custom:after{font-size:10px;left:-12%;right:-12%;overflow:hidden;text-overflow:ellipsis}
+.studio #keys button.custom.on:before{left:calc(50% - 3px);top:-30px}
+.studio #strip{width:80%;margin:auto}
+@media(max-width:650px){
+ .studio #switches,.studio #strip{width:98%}
+ .studio #keys{width:96%}
+}
+@media(max-width:520px) and (orientation:portrait){
+ .studio #upper{height:51%}
+ .studio #keys{height:18%;display:grid;grid-template-columns:repeat(5,1fr);justify-items:center;width:84%;padding-top:1vh}
+ .studio #keys button{max-width:9vw;max-height:9vw;width:4.5vh;height:4.5vh;margin:0}
+ .studio #keys button:after{top:-16px;font-size:12px}
+ .studio #keys button.on:before{top:-12px;left:-2px}
+ .studio #keys button.custom.on:before{top:-11px;left:-7px}
+}
 </style>
 <div id="shadeScreen"></div><div id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="heading"><div id="tray"><div class="topline"><h2 id="heading"></h2><button id="closeSheet">Close ×</button></div><div id="inside"></div></div></div><main><article>
 <header><strong>Reeperfunk</strong><button id="settings" aria-label="Receiver controls" title="Receiver controls">02</button></header>
@@ -1061,7 +1082,7 @@ $('bookmark').onclick=bookmark;$('shuffle').onclick=randomStation;
 
 function stationName(n){return keyOf(stations[n])}
 var names=stations.map(keyOf);
-var assigned=readArray("rfPresets").slice(0,6);
+var presetCount=10,assigned=readArray("rfPresets").slice(0,presetCount);
 try{
  var prefs=JSON.parse(localStorage.reeperfunkRadio || localStorage.barbarellaRadio);
  if(prefs){
@@ -1543,15 +1564,22 @@ function render(){
  $('dial').setAttribute('aria-valuemin','0');
 
  $('keys').innerHTML='';
- for(var k=0;k<6;k++)preset(k);
+ for(var k=0;k<presetCount;k++)preset(k);
  if(view)library()
 }
+function presetNames(){
+ var list=assigned.length?assigned.slice():favs.slice(0,presetCount).map(stationName);
+ var choices=favs.map(stationName).concat(['WFMU','dublab','Kiosk Radio','Worldwide FM','ByteFM','NTS 1','KEXP','NTS 2','Groove Salad','Secret Agent']);
+ choices.forEach(function(name){
+  if(list.length<presetCount&&names.indexOf(name)>=0&&list.indexOf(name)<0)list.push(name)
+ });
+ return list
+}
 function presetNumber(k){
- if(!assigned.length)return favs[k];
- var n=names.indexOf(assigned[k]);return n<0?undefined:n
+ var n=names.indexOf(presetNames()[k]);return n<0?undefined:n
 }
 function assignPreset(k){
- if(!assigned.length)assigned=favs.slice(0,6).map(stationName);
+ assigned=presetNames();
  var name=stationName(i),old=assigned.indexOf(name);
  if(old>=0)assigned[old]=assigned[k];
  assigned[k]=name;
@@ -2409,7 +2437,7 @@ function personalise(){
 function presetEditor(){
  sheet('Preset labels');note('Leave a label blank to use its number.');
  var fields=[];
- for(var k=0;k<6;k++){
+ for(var k=0;k<presetCount;k++){
   var n=presetNumber(k),label=(k+1)+' · '+(stations[n]?stations[n].name:'Unassigned');
   node(tray,'small',label);var input=node(tray,'input','');input.setAttribute('aria-label',label);
   input.value=prefs03.labels[k]||'';input.maxLength=6;input.placeholder=String(k+1);fields.push(input)
