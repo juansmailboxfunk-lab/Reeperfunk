@@ -290,8 +290,55 @@ body.studio{
  .studio .controls{height:20%}.studio #dial{width:10vh;height:10vh}
  .studio .knob span,.studio #volLabel{margin-top:7px}
 }
+#rack{display:flex;flex:none;margin:0 -3px}
+#rack button,#rack #scan{flex:1;margin:0 3px;width:auto;min-width:0;background:var(--shade);font:bold 14px Helvetica;border-radius:4px;box-shadow:0 2px 0 #0003;letter-spacing:0}
+#rack #discover,#links #bookmark{background:#bd420e;color:white;border-radius:4px}
+#links #bookmark{padding:0 12px;opacity:1;margin-left:5px}
+#links #bookmark:disabled{background:#686963}
+#links #recognise{padding:0 6px}
+#sheet{position:fixed;inset:0;top:0;bottom:0;left:0;right:0;background:#14161194;display:flex;align-items:center;justify-content:center;z-index:1900}
+#tray{width:93%;max-width:620px;max-height:88%;display:flex;flex-direction:column;background:#eeeee9;color:#242621;border-radius:12px;padding:0 5%;padding:0 min(5vw,28px);box-shadow:0 18px 80px #0005}
+#tray .topline{padding:16px 0;border-bottom:1px solid #bbb;flex:none}
+#tray h2{font:bold 25px Helvetica;margin:0;letter-spacing:-.7px;color:inherit}
+#inside{overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 0 24px;line-height:1.45}
+#tray button,#tray a{display:block;text-align:left;width:100%;padding:12px 4px;border-bottom:1px solid #cccdc7;font-weight:600;color:#232420;text-decoration:none}
+#tray button:hover{background:#00000008}
+#tray small{display:block;font-weight:400;color:#565951;margin-top:3px}
+#tray #closeSheet,#tray .selected{color:#ab3505}
+#tray #closeSheet{width:auto;border:none}
+#tray input{width:100%;border:1px solid #999;padding:8px;background:white}
+#tray input[type=range]{appearance:auto;-webkit-appearance:slider-horizontal;accent-color:#ba3e0c}
+#tray canvas{width:100%;background:#181b17;border-radius:6px}
+#shadeScreen{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;background:black;opacity:0;z-index:2500}
+html.night main{filter:sepia(.4) brightness(.78)}
+html.listen nav,html.listen header,html.listen .presets{display:none}
+html.listen main{max-width:none}
+html.listen #player{padding:4vh 5vw}
+html.listen .deck{height:32%}
+html.listen .deck .tube{max-width:26vh;max-height:26vh}
+#keys button.on{box-shadow:inset 0 3px 4px #0005,0 0 10px #ff80297a}
+#keys button.on:before{content:'● ';color:#ff7522}
+#dial{transition:transform .16s ease-out}
+.entry{overflow:hidden}
+.entry .record{float:left;width:22%;max-width:115px;margin:0 22px 10px 0;box-shadow:4px 4px 9px #0003}
+.record img,.record svg{width:100%;height:auto;display:block}
+.entry .song{display:block;line-height:1.35;text-align:left;font-size:14px;padding:8px 0}
+.beacon{filter:drop-shadow(0 0 5px #ff8a28)}
+@media(max-width:550px){#rack button,#rack #scan{font-size:12px}#links #site,#links #schedule,#links #recognise,#links #bookmark{font-size:10px;padding:0 3px}#links #site{max-width:25%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}}
+#list.crate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:18px;align-content:start}
+#list.crate .entry{padding:8px 0;overflow-wrap:break-word}
+#list.crate .record{float:none;width:95%;max-width:none;margin:0 0 16px}
+#list.crate .entry p{font-size:13px;opacity:.8}
+#list.crate .entry button,#list.crate .entry a{font-size:13px;line-height:36px;padding:0 10px 0 0}
+#rack #scan{background:var(--shade);color:var(--ink);border:0}
+#rack #scan.on{background:#272925;color:white}
+#rack button{min-height:44px}
+#inside{min-height:0}
+#tray .topline{flex-shrink:0}
+#tray input[type=password]{cursor:text}
+@media(max-width:600px){#list.crate{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<main><article>
+<div id="shadeScreen"></div><div id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="heading"><div id="tray"><div class="topline"><h2 id="heading"></h2><button id="closeSheet">Close ×</button></div><div id="inside"></div></div></div><main><article>
 <header><div class="brand"><b>Reeperfunk</b><svg viewBox="0 0 74 36" aria-hidden="true"><path fill="currentColor" d="M1 34L18 2h16L17 34zm20 0L38 2h16L37 34zm20 0L58 2h16L57 34z"/></svg></div><div class="model"><span aria-hidden="true"></span><select id="era" aria-label="Receiver finish"><option value="studio" selected>Studio</option><option value="valve">Walnut</option><option value="classic">Ivory</option><option value="digital">Midnight</option></select></div></header>
 <section id="player">
 <div class="glass" id="display">
@@ -300,7 +347,7 @@ body.studio{
 <button id="heart" aria-label="Toggle favourite"></button></div>
 <div id="scale" title="Slide to preview, release to play" aria-label="Station scale"><div id="ticks"></div><i id="needle"></i></div></div>
 <div id="links"><a id="site" rel="noopener noreferrer" target="_blank">Station website ↗</a>
-<a id="schedule" target="_blank" rel="noopener noreferrer" hidden>Schedule ↗</a><button id="bookmark" disabled>＋ Bookmark time</button></div>
+<a id="schedule" target="_blank" rel="noopener noreferrer" hidden>Schedule ↗</a><button id="recognise">Identify</button><button id="bookmark" disabled>＋ Save track</button></div>
 <div class="deck">
 <div id="leftMeter" class="meter" aria-hidden="true"></div>
 <button id="crt" class="tube" aria-label="Enlarge station artwork"><span class="phosphor"><span id="cover" aria-hidden="true"></span><img id="jacket" hidden alt="Album cover" referrerpolicy="no-referrer"></span></button>
@@ -309,12 +356,12 @@ body.studio{
 <div class="knob"><div class="dialbase"><span class="dialmarks" aria-hidden="true"></span><div id="dial" title="Turn the rim or drag up and down to preview stations" tabindex="0" role="slider" aria-label="Tune station"></div></div><span>TUNING</span></div>
 <div class="transport"><button id="prev" aria-label="Previous station"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v14M19 5L8 12l11 7z"/></svg></button><button id="power" aria-label="Play or stop"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l13-8z"/></svg></button><button id="next" aria-label="Next station"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5v14M5 5l11 7-11 7z"/></svg></button></div>
 <div class="knob"><div class="dialbase"><span class="dialmarks" aria-hidden="true"></span><div id="volume" role="slider" tabindex="0" aria-label="Stream volume" aria-valuemin="0" aria-valuemax="100"></div></div><button id="volLabel">VOL 100%</button></div></div>
-<div class="presets"><div class="rowhead"><span title="Hold a number to assign a station">PRESETS</span><i></i><button id="random">MIX</button><button id="saves">SAVED</button><button id="levels" title="LIVE measures audio. SIM is animated when levels are unavailable. Tap to toggle.">VU • OFF</button><i></i><span id="counter"></span></div>
+<div class="presets"><div class="rowhead"><span title="Hold a number to assign a station">PRESETS</span><i></i><button id="random">MIX</button><button id="saves">CRATE</button><button id="levels" title="LIVE measures audio. SIM is animated when levels are unavailable. Tap to toggle.">VU • OFF</button><i></i><span id="counter"></span></div>
 <div id="keys" aria-label="Station presets. Hold a key to assign the current station."></div></div>
-<button id="scan" aria-pressed="false">SCAN</button>
+<div id="rack"><button id="scan" aria-pressed="false">Scan</button><button id="discover">Discover</button><button id="air">On air</button><button id="settings">Controls</button></div>
 </section>
 <section id="browse" hidden><div class="topline"><h2 id="browseTitle">Stations</h2><button class="plain" id="toPlayer">Player ↗</button></div>
-<div id="collections"><button id="allTab">Curated</button><button id="worldTab">Worldwide</button><button id="savedTab">Saved tracks</button><button id="historyTab">History</button></div>
+<div id="collections"><button id="allTab">Curated</button><button id="worldTab">Worldwide</button><button id="savedTab">Crate</button><button id="historyTab">Journal</button></div>
 <div id="resultHead" hidden><b id="total" class="micro"></b><button aria-label="Play a random station matching your filters" id="shuffle">Surprise me</button></div>
 <div id="map" hidden>Loading map…</div><select id="cityPick" aria-label="Choose a city" hidden><option value="">All cities</option></select>
 <input type="search" id="search" placeholder="Search stations, cities or keywords" aria-label="Search stations">
@@ -607,24 +654,27 @@ function recordPlay(token){
 }
 function updateBookmark(){
  $('bookmark').disabled=!active||statusText!=='Live';
- $('bookmark').textContent=currentPair?'＋ Save track':'＋ Bookmark time'
+ $('bookmark').textContent='＋ Save track'
 }
 function bookmark(){
  if(!active||statusText!=='Live')return;
  var text=currentPair?currentPair.join(' — '):'Track unknown';
  var prior=savedTracks[0],now=Date.now();
  if(!prior||prior.key!==stationName(i)||prior.text!==text||now-prior.time>30000){
-  savedTracks.unshift({key:stationName(i),text:text,time:now});
+  savedTracks.unshift({key:stationName(i),text:text,time:now,art:artUrl,artist:currentPair&&currentPair[0]});
  }
- $('bookmark').textContent=writeArray('rfTracks',savedTracks)?'✓ Saved':'Session only';
+ var stored=writeArray('rfTracks',savedTracks);
+ notifyRadio(!stored?'Saved for this session only':currentPair?'Saved to Record Crate':'Saved station and time. Add a title in Record Crate.');
+
  keepOnline()
 }
 function randomStation(){
- var pool=matches.filter(function(n){return n!==i});
- var last=recent.slice(0,6).map(function(r){return r.key});
+ if(!modePool().length){mood='';notifyRadio('Mix reset to match your filters.')}
+ var pool=modePool().filter(function(n){return n!==i});
+ var last=recent.slice(0,100).map(function(r){return r.key});
  var fresh=pool.filter(function(n){return last.indexOf(stationName(n))<0});
  if(fresh.length)pool=fresh;
- if(!pool.length)pool=matches;
+ if(!pool.length)pool=modePool();
  play(pool[Math.floor(Math.random()*pool.length)]);page(0)
 }
 function node(parent,tag,text,cls){
@@ -646,12 +696,20 @@ function entries(list,items,q){
  items.forEach(function(row,k){
   var n=names.indexOf(row.key);if(n<0)return;
   var s=stations[n],when=new Date(row.time).toLocaleString();
-  if(norm(s.name+' '+(row.text||'')+' '+when).indexOf(q)<0)return;
+  if(norm(s.name+' '+(row.text||'')+' '+when+' '+JSON.stringify(row.tracks||[])).indexOf(q)<0)return;
   var tile=node(list,'div','','entry');
+  if(items===savedTracks)crateCover(tile,row,n);
   node(tile,'b',row.text||s.name);node(tile,'p',(row.text?s.name+' · ':'')+when);
+  if(row.tracks)row.tracks.forEach(function(t){var b=node(tile,'button',new Date(t.time).toLocaleTimeString()+' · '+t.text+'  ＋','song');b.onclick=function(){saveSong(row.key,t)}});
   node(tile,'button','Play live').onclick=function(){play(n)};
   if(namedSchedule(s))link(tile,'Programme ↗','https://'+schedules[s.name]);
   if(row.text&&row.text!=='Track unknown')link(tile,'Discogs ↗','https://www.discogs.com/search/?q='+encodeURIComponent(row.text));
+  if(row.text)node(tile,'button','Edit title').onclick=function(){
+   var v=prompt('Artist — Track',row.text==='Track unknown'?'':row.text);
+   if(v&&v.trim()){row.text=v.trim();row.artist=(splitTrack(v)||[])[0];row.art='';writeArray('rfTracks',items);library()}
+  };
+  var performer=row.artist||(splitTrack(row.text)||[])[0];
+  if(performer)node(tile,'button','Dig deeper').onclick=function(){deeper(performer,row.text)};
   node(tile,'button','Remove').onclick=function(){items.splice(k,1);writeArray(items===recent?'rfHistory':'rfTracks',items);keepOnline();library()}
  })
 }
@@ -661,6 +719,7 @@ function link(parent,label,url){
 function library(){
  var list=$('list'),q=norm($('search').value),scroll=list.scrollTop,mode=view===3?directoryMode:'local';
  list.innerHTML='';
+ list.className=mode==='saved'&&savedTracks.length?'crate':'';
  var empty='No matches. Try another station, style or city.',label='stations';
  if(mode==='saved'||mode==='history'){
   var saving=mode==='saved';entries(list,saving?savedTracks:recent,q);
@@ -682,7 +741,7 @@ function library(){
  $('shuffle').hidden=mode==='world'||mode==='history'||mode==='saved';
  $('shuffle').title='Random station from '+matches.length+' filter matches';
  if(view===3)$('total').textContent=mode==='all'?(q?count+' of ':'All ')+curatedCount+' stations':count+' '+label;
- if(!count)list.textContent=empty;
+ if(!count){list.className='';list.textContent=empty}
  list.scrollTop=scroll
 }
 function setMode(mode){
@@ -952,7 +1011,10 @@ function album(pair,direct){
   image.onload=function(){
    if(seq!==artVersion)return;
    if(image.naturalWidth<50){load(urls,otherwise);return}
-   $('jacket').src=url;artUrl=url;artCache[key]=url;paintTube()
+   $('jacket').src=url;artUrl=url;
+   var saved=savedTracks[0];
+   if(saved&&!saved.art&&currentPair&&saved.key===stationName(i)&&saved.text===currentPair.join(' — ')){saved.art=url;writeArray('rfTracks',savedTracks)}
+   artCache[key]=url;paintTube()
   };
   image.onerror=function(){load(urls,otherwise)};image.src=url
  }
@@ -1067,7 +1129,7 @@ function setupMeters(){
   if(!context){
    context=new (window.AudioContext||window.webkitAudioContext)();
    meterAudio=document.createElement('audio');meterAudio.crossOrigin='anonymous';document.body.appendChild(meterAudio);
-   var source=context.createMediaElementSource(meterAudio),split=context.createChannelSplitter(2);
+   var source=signalSource=context.createMediaElementSource(meterAudio),split=context.createChannelSplitter(2);
    gainNode=context.createGain();gainNode.gain.value=level;
    source.connect(gainNode);gainNode.connect(context.destination);source.connect(split);
    var silent=context.createGain();silent.gain.value=0;silent.connect(context.destination);
@@ -1237,7 +1299,7 @@ function clearTrack(){
 function showTrack(pair){
  var valid=pair&&typeof pair[0]==='string'&&typeof pair[1]==='string'&&pair[0].trim()&&pair[1].trim();
  $('track').textContent=valid?pair[0].trim()+' — '+pair[1].trim():'';
- currentPair=valid?[pair[0].trim(),pair[1].trim()]:null;album(currentPair,valid&&pair[2]);updateBookmark();$('track').hidden=!valid
+ currentPair=valid?[pair[0].trim(),pair[1].trim()]:null;album(currentPair,valid&&pair[2]);updateBookmark();$('track').hidden=!valid;if(valid)journal()
 }
 function pollTrack(token){
  if(token!==version||!active)return;
@@ -1293,9 +1355,10 @@ function sampleStream(token){
  }).catch(function(){finish()})
 }
 
-function stop(msg){scanOff();blockedVolume=false;version++;clearTrack();clearTimeout(timeout);active=false;audio.pause();audio.removeAttribute('src');audio.load();statusText=msg;render()}
+function stop(msg){tourEnd=0;scanOff();blockedVolume=false;version++;clearTrack();clearTimeout(timeout);active=false;audio.pause();audio.removeAttribute('src');audio.load();statusText=msg;render()}
 function play(n,backup,direct,fromScan){
  if(!fromScan)scanOff();
+ if(active&&n!==i)clickSound(true);
  vuSeen=false;vuStart=0;
  var desired=(meterWanted||(hardwareOnly&&level<1&&level>0))&&!direct&&setupMeters()?meterAudio:plainAudio;
  if(desired!==audio){releasePlayer();audio=desired}
@@ -1378,12 +1441,12 @@ function drag(e){
   if(!g.moved&&Math.abs(p.clientX-g.px)+Math.abs(p.clientY-g.py)<3)return;
   var angle=Math.atan2(p.clientX-g.x,g.y-p.clientY)*180/Math.PI;
   delta=g.rim?((angle-g.angle+540)%360-180)/12:((p.clientX-g.px)+(g.py-p.clientY))/14;
-  g.angle=angle;g.px=p.clientX;g.py=p.clientY;g.at+=delta
+  g.angle=angle;g.px=p.clientX;g.py=p.clientY;g.at+=delta*(Math.abs(delta)<0.6?0.76:1)
  }
  g.moved=true;g.at=Math.max(0,Math.min(last,g.at));
  var slot=Math.round(g.at),fraction=last?slot/last:.5;
  if(target!==matches[slot]||$('display').className!=='glass tuning'){
-  target=matches[slot];$('display').className='glass tuning';identify(target);
+  clickSound(false);target=matches[slot];$('display').className='glass tuning';identify(target);
   $('state').textContent=stations[target].city+' · Release to tune';
   $('needle').hidden=false;$('needle').style.left=(5+90*fraction)+'%';
   $('dial').style.transform='rotate('+(fraction*280-140)+'deg)'
@@ -1409,7 +1472,7 @@ function favourite(n){var j=favs.indexOf(n);if(j<0)favs.unshift(n);else favs.spl
 $('heart').onclick=function(){favourite(i)};
 Object.keys(cities).sort().concat(['Online']).forEach(function(name){$('cityPick').add(new Option(name,name))});
 function chooseCity(name){
- $('cityPick').value=name;$('search').value='';library();$('list').scrollTop=0;
+ if(name)notifyRadio(cityTime(name));$('cityPick').value=name;$('search').value='';library();$('list').scrollTop=0;
  if(map)map.setView(cities[name]||[20,5],cities[name]?6:1)
 }
 $('cityPick').onchange=function(){chooseCity(this.value)};
@@ -1438,7 +1501,7 @@ function page(n,results){
 }
 [0,1,2,3].forEach(function(n){tabs[n].onclick=function(){page(n)}});
 function explore(){
- if(map){map.invalidateSize();showCities();return}if(loading)return;loading=true;
+ updateCities();if(map){map.invalidateSize();showCities();shade();return}if(loading)return;loading=true;
  var css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(css);
  var script=document.createElement('script');script.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
  script.onerror=function(){loading=false;$('map').textContent='Map offline. Browse stations below.'};
@@ -1447,12 +1510,278 @@ function explore(){
  map=L.map('map',{minZoom:1,maxZoom:12,worldCopyJump:true}).setView([20,5],1);
  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors © CARTO'}).addTo(map);
  Object.keys(cities).forEach(function(name){
- markers[name]=L.circleMarker(cities[name],{radius:9,color:'#ffd986',weight:2,fillColor:'#ff6800',fillOpacity:1}).addTo(map).bindTooltip(name).on('click',function(){
+ markers[name]=L.circleMarker(cities[name],{className:'beacon',radius:8,color:'#ffd986',weight:2,fillColor:'#ff6800',fillOpacity:1}).addTo(map).bindTooltip(cityTime(name)).on('click',function(){
  chooseCity(name)
  })
  });
- showCities();map.on('click',function(){chooseCity('')})
+ shade();showCities();map.on('click',function(){chooseCity('')})
  };document.head.appendChild(script)
 }
+// Receiver panels
+var tray=$('inside'),cleanup,returnFocus,signalSource,tourEnd=0,sleepEnd=0,fx=false,brightness=100;
+function closeTray(){
+ if(cleanup)cleanup();cleanup=null;$('sheet').hidden=true;tray.innerHTML='';
+ if(returnFocus)returnFocus.focus()
+}
+function sheet(title){
+ if($('sheet').hidden)returnFocus=document.activeElement;
+ if(cleanup)cleanup();cleanup=null;tray.innerHTML='';tray.scrollTop=0;
+ $('heading').textContent=title;$('sheet').hidden=false;$('closeSheet').focus()
+}
+$('closeSheet').onclick=closeTray;
+$('sheet').onclick=function(e){if(e.target===this)closeTray()};
+document.addEventListener('keydown',function(e){if(!$('sheet').hidden&&e.key==='Escape')closeTray()});
+function action(title,fn,hint,on){
+ var b=node(tray,'button',title,on?'selected':'');b.onclick=fn;
+ if(hint)node(b,'small',hint);return b
+}
+function note(msg){return node(tray,'p',msg)}
+function journal(){
+ var r=recent[0];if(!r||r.key!==stationName(i)||!currentPair)return;
+ var tracks=r.tracks||(r.tracks=[]),text=currentPair.join(' — ');
+ if(tracks.length&&tracks[0].text===text)return;
+ tracks.unshift({time:Date.now(),text:text,artist:currentPair[0]});
+ tracks.length=Math.min(50,tracks.length);writeArray('rfHistory',recent)
+}
+function saveSong(key,t){
+ savedTracks.unshift({key:key,time:t.time,text:t.text,artist:t.artist,art:t.art});
+ notifyRadio(writeArray('rfTracks',savedTracks)?'Saved to Record Crate':'Session only')
+}
+function crateCover(tile,row,n){
+ var box=node(tile,'div','','record');
+ function fallback(){box.innerHTML=sleeve(n)}
+ if(row.art&&/^https:\/\//.test(row.art)){
+  var img=node(box,'img','');img.loading='lazy';img.alt='';img.onerror=fallback;img.referrerPolicy='no-referrer';img.src=row.art
+ }else fallback()
+}
+function deeper(artist,title){
+ sheet('Dig deeper');note(title);
+ link(tray,'Similar artists ↗','https://www.last.fm/music/'+encodeURIComponent(artist)+'/+similar');
+ link(tray,'Albums & labels · Discogs ↗','https://www.discogs.com/search/?type=release&q='+encodeURIComponent(artist));
+ link(tray,'Find the recording · MusicBrainz ↗','https://musicbrainz.org/search?type=recording&query='+encodeURIComponent(title));
+ link(tray,'Bandcamp ↗','https://bandcamp.com/search?q='+encodeURIComponent(artist))
+}
+var moods={
+ 'Morning':['Soul','Jazz','Indie'],
+ 'Deep Focus':['Ambient','Soundtracks'],
+ 'Record Shop':['Rare records','Deep cuts'],
+ 'After Hours':['Reggae & dub','House','Experimental'],
+ 'New Releases':['New releases'],
+ 'Uncharted':['Adventurous','Experimental'],
+ 'No Talking':['Minimal talking','Continuous music']
+},mood='';
+function modePool(name){
+ var keys=moods[name===undefined?mood:name];
+ if(!keys)return matches;
+ return matches.filter(function(n){return keys.some(function(k){return stations[n].tags.indexOf(k)>=0})})
+}
+function discover(){
+ sheet('Discover');
+ action('Surprise me',function(){closeTray();randomStation()},'Prioritise stations outside your recent history');
+ action('Record Crate',function(){closeTray();page(3);setMode('saved')},savedTracks.length+' saved');
+ action('Listening Journal',function(){closeTray();page(3);setMode('history')},'Tap a song to save it');
+ if(currentPair)action('Dig deeper',function(){deeper(currentPair[0],currentPair.join(' — '))},currentPair.join(' — '));
+ note('Choose a mix for Surprise Me and MIX. Your filters still apply. Shows vary, including on low-talk stations.');
+ [''].concat(Object.keys(moods)).forEach(function(name){
+  var pool=modePool(name);
+  action((name||'All styles')+'  ·  '+pool.length,function(){
+   mood=name;closeTray();randomStation()
+  },name?moods[name].join(' · '):'Use current filters',name===mood).disabled=!pool.length
+ })
+}
+$('discover').onclick=discover;
+$('air').onclick=function(){
+ sheet('On air now');
+ var info=note('Checking station feeds…'),groupsByUrl={},pending=0,count=0;
+ var requests=[],closed=false;
+ cleanup=function(){closed=true;requests.forEach(function(x){x.abort()})};
+ matches.forEach(function(n){
+  var src=sources[stations[n].name];if(!src)return;
+  (groupsByUrl[src[0]]||(groupsByUrl[src[0]]=[])).push(n)
+ });
+ function status(){info.textContent=count+' tracks · '+new Date().toLocaleTimeString()+(pending?' · Checking…':' · Station feeds may lag. Only matching feeds are shown.')}
+ pending=Object.keys(groupsByUrl).length;status();
+ action('Refresh',$('air').onclick);
+ Object.keys(groupsByUrl).forEach(function(url){
+  var x=new XMLHttpRequest();requests.push(x);x.open('GET',url);x.timeout=9500;
+  x.onloadend=function(){
+   if(closed)return;
+   var d;try{d=JSON.parse(x.responseText)}catch(e){}
+   groupsByUrl[url].forEach(function(n){
+    var p;try{p=sources[stations[n].name][1](d)}catch(e){}
+    if(!p||!p[0]||!p[1])return;
+    count++;action(p[0]+' — '+p[1],function(){closeTray();play(n)},stations[n].name+' · '+stations[n].city+'   ▶')
+   });pending--;status()
+  };x.send()
+ })
+};
+// Time zones for catalogue cities
+var zones={};
+function region(zone,names){names.split('|').forEach(function(name){zones[name]=zone})}
+region('Europe/Berlin','Hamburg|Berlin|Munich|Basel|Paris|La Clusaz|Brussels|Milan|Madrid|Rotterdam|Warsaw');
+region('Europe/London','London|Glasgow|Bristol|Dublin|Lisbon|Edinburgh');
+region('America/Los_Angeles','Los Angeles|San Francisco|Seattle|Paradise|Portland');
+region('America/New_York','New York|Jersey City|Newark|Princeton|Montreal');
+region('America/Chicago','Chicago|New Orleans');
+region('Australia/Melbourne','Melbourne');region('Pacific/Auckland','Auckland');
+region('Asia/Tokyo','Tokyo');region('Asia/Hebron','Bethlehem');region('Africa/Abidjan','Abidjan');region('Europe/Athens','Athens');
+function cityTime(name){
+ try{if(zones[name])return name+' · '+new Intl.DateTimeFormat('en-GB',{timeZone:zones[name],hour:'2-digit',minute:'2-digit'}).format(new Date())}catch(e){}
+ return name
+}
+var darkLayer;
+function updateCities(){
+ var opts=$('cityPick').options;
+ for(var j=1;j<opts.length;j++)opts[j].textContent=cityTime(opts[j].value)
+}
+function shade(){
+ updateCities();
+ if(!map)return;
+ var now=new Date(),rad=Math.PI/180,day=(now-Date.UTC(now.getUTCFullYear(),0,0))/86400000;
+ var dec=23.44*Math.sin((day-81)*2*Math.PI/365.25)*rad;
+ var noon=180-(now.getUTCHours()*60+now.getUTCMinutes())/4;
+ var pole=dec>=0?-85:85,points=[[pole,-180]];
+ for(var lon=-180;lon<=180;lon+=2){
+  var lat=Math.atan(-Math.cos((lon-noon)*rad)/(Math.tan(dec)||0.00001))/rad;
+  points.push([Math.min(85,Math.max(-85,lat)),lon])
+ }
+ points.push([pole,180]);
+ if(darkLayer)darkLayer.remove();
+ darkLayer=L.polygon(points,{interactive:false,stroke:false,fillColor:'#020820',fillOpacity:0.62}).addTo(map).bringToBack();
+ Object.keys(markers).forEach(function(c){markers[c].setTooltipContent(cityTime(c))})
+}
+setInterval(function(){if(view===2)shade()},60000);
+function visit(){
+ var pool=matches.filter(function(n){return stations[n].city!==stations[i].city&&cities[stations[n].city]});
+ if(!pool.length){tourEnd=0;notifyRadio('Include more cities in Filters to tour.');return}
+ var fresh=pool.filter(function(n){return !recent.slice(0,8).some(function(r){return r.key===stationName(n)})});
+ if(fresh.length)pool=fresh;
+ var n=pool[Math.floor(Math.random()*pool.length)];
+ tourEnd=Date.now()+900000;play(n);notifyRadio(cityTime(stations[n].city)+' · '+stations[n].name)
+}
+function clock(){
+ if(sleepEnd&&Date.now()>=sleepEnd){sleepEnd=0;stop('Sleep timer ended')}
+ if(tourEnd&&Date.now()>=tourEnd){tourEnd=0;visit()}
+ var label=sleepEnd?'Sleep '+Math.ceil((sleepEnd-Date.now())/60000)+'m':tourEnd?'Tour '+Math.ceil((tourEnd-Date.now())/60000)+'m':'Controls';
+ if($('settings').textContent!==label)$('settings').textContent=label
+}
+setInterval(clock,1000);document.addEventListener('visibilitychange',clock);
+function clickSound(longer){
+ if(!fx||!context||!gainNode||audio.muted)return;
+ try{
+  var buf=context.createBuffer(1,Math.floor(context.sampleRate*(longer?0.12:0.012)),context.sampleRate),d=buf.getChannelData(0);
+  for(var j=0;j<d.length;j++)d[j]=(Math.random()*2-1)*(1-j/d.length)*0.07;
+  var src=context.createBufferSource();src.buffer=buf;src.connect(gainNode);src.start()
+ }catch(e){}
+}
+function spectrum(){
+ sheet('Spectrum');
+ var caption=note('Live frequency levels · Left and right');
+ var canvas=node(tray,'canvas','');canvas.width=540;canvas.height=196;
+ var g=canvas.getContext('2d'),data=new Uint8Array(512);
+ function paint(){
+  g.clearRect(0,0,540,196);
+  if(!active||statusText!=='Live'||audio!==meterAudio||!vuSeen){caption.textContent='Live signal unavailable. Enable VU and try another station.';return}
+  caption.textContent='Live frequency levels · Bass to treble';
+  channels.forEach(function(ch,k){
+   ch.meter.getByteFrequencyData(data);g.fillStyle=k?'#ef743e':'#c6da87';
+   for(var j=0;j<30;j++){
+    var start=Math.floor(Math.pow(512,j/30)),end=Math.ceil(Math.pow(512,(j+1)/30)),peak=0;
+    for(var a=start;a<end;a++)peak=Math.max(peak,data[a]);
+    g.fillRect(j*18+2+7*k,186,6,-peak*0.68)
+   }
+  })
+ }
+ paint();var timer=setInterval(paint,90);cleanup=function(){clearInterval(timer)}
+}
+function settings(){
+ sheet('Receiver controls');
+ action(tourEnd?'Stop World Tour':'Start World Tour',function(){closeTray();if(tourEnd)tourEnd=0;else visit();clock()},'Visit a different city every 15 minutes within your filters.',!!tourEnd);
+ action(sleepEnd?'Sleep timer · '+Math.ceil((sleepEnd-Date.now())/60000)+' min':'Sleep timer',function(){
+  sheet('Sleep timer');note('Keep Reeperfunk open. If Safari suspends the page, the timer resumes when you return.');
+  [15,30,45,60,90,0].forEach(function(m){action(m?m+' minutes':'Cancel timer',function(){sleepEnd=m?Date.now()+60000*m:0;clock();closeTray()})})
+ },'',!!sleepEnd);
+ action('Spectrum analyser',spectrum,'Live stereo levels where the stream allows analysis.');
+ var html=document.documentElement;
+ action(html.classList.contains('listen')?'Exit listening view':'Full-screen listening',function(){
+  html.classList.toggle('listen');closeTray();
+  try{
+   var op=html.classList.contains('listen')&&html.requestFullscreen?html.requestFullscreen():document.fullscreenElement?document.exitFullscreen():null;
+   if(op&&op.catch)op.catch(function(){})
+  }catch(e){}
+ },'Tap Controls again to return.');
+ action('Night mode · '+(html.classList.contains('night')?'On':'Off'),function(){html.classList.toggle('night');settings()});
+ action('Tuning clicks & static · '+(fx?'On':'Off'),function(){fx=!fx&&setupMeters();clickSound(false);settings()});
+ var label=note('Display brightness · '+brightness+'%'),slider=node(tray,'input','');
+ slider.type='range';slider.min=25;slider.max=100;slider.value=brightness;slider.setAttribute('aria-label','Display brightness');
+ slider.oninput=function(){brightness=+slider.value;$('shadeScreen').style.opacity=1-brightness/100;label.textContent='Display brightness · '+brightness+'%'};
+ note('VU LIVE measures the stream. SIM is decorative. Tap the CRT to enlarge the artwork.')
+}
+$('settings').onclick=settings;
+// No microphone. Only encode a fresh sample after the explicit button press.
+function wav(samples,rate){
+ var buffer=new ArrayBuffer(44+samples.length*2),v=new DataView(buffer);
+ function tag(at,str){for(var j=0;j<str.length;j++)v.setUint8(at+j,str.charCodeAt(j))}
+ tag(0,'RIFF');v.setUint32(4,buffer.byteLength-8,true);tag(8,'WAVEfmt ');
+ v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+ v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);
+ tag(36,'data');v.setUint32(40,samples.length*2,true);
+ for(var j=0;j<samples.length;j++)v.setInt16(44+j*2,Math.max(-1,Math.min(1,samples[j]))*32767,true);
+ return new Blob([buffer],{type:'audio/wav'})
+}
+$('recognise').onclick=function(){
+ sheet('Identify a song');
+ if(!active||statusText!=='Live'){note('Start a station first.');return}
+ var token=version,stationKey=stationName(i);
+ if(currentPair){
+  var shown={time:Date.now(),artist:currentPair[0],text:currentPair.join(' — '),art:artUrl};
+  action('Save '+shown.text,function(){saveSong(stationKey,shown);closeTray()})
+ }
+ else action('Save station & time',function(){if(token===version)bookmark();closeTray()},'You can add the artist and title in Crate later.');
+ if(namedSchedule(stations[i]))link(tray,'Programme schedule ↗','https://'+schedules[stations[i].name]);
+ if(audio!==meterAudio||!signalSource||!context.createScriptProcessor){note('Audio sampling unavailable for this stream. Try VU LIVE or check the schedule.');return}
+ note('Optional recognition sends eight seconds of radio audio to AudD. No microphone. Your token is used once and never saved here. Your AudD plan may charge for a match request.');
+ link(tray,'Get an AudD token ↗','https://dashboard.audd.io/');
+ var key=node(tray,'input','');key.type='password';key.autocomplete='off';key.placeholder='AudD API token';key.setAttribute('aria-label',key.placeholder);
+ var start=action('Sample & send to AudD',function(){
+  if(!key.value.trim()){key.focus();return}
+  if(token!==version){msg.textContent='Station changed. Reopen Identify.';return}
+  var secret=key.value.trim();key.value='';start.disabled=true;
+  var proc,x,timeoutId,samples=new Float32Array(context.sampleRate*8),pos=0,peak=0;
+  function detach(){clearTimeout(timeoutId);if(proc){proc.onaudioprocess=null;try{signalSource.disconnect(proc)}catch(e){}proc.disconnect();proc=null}}
+  function fail(text){detach();msg.textContent=text;start.disabled=false}
+  cleanup=function(){detach();if(x)x.abort()};
+  function send(){
+   detach();
+   if(peak<0.0001||token!==version)return fail('No usable sample. Nothing sent.');
+   msg.textContent='Checking AudD…';
+   var form=new FormData();form.append('api_token',secret);form.append('file',wav(samples,context.sampleRate),'radio.wav');
+   x=new XMLHttpRequest();x.open('POST','https://api.audd.io/');x.timeout=20000;
+   x.onerror=x.ontimeout=function(){fail('Recognition service unavailable.')};
+   x.onload=function(){
+    if(token!==version)return fail('Station changed.');
+    var d;try{d=JSON.parse(x.responseText)}catch(e){}
+    if(!d||d.status!=='success')return fail('Check your token and AudD account.');
+    if(!d.result||!d.result.artist||!d.result.title)return fail('No match. Try again during music.');
+    var t={artist:d.result.artist,text:d.result.artist+' — '+d.result.title,time:Date.now()};
+    msg.textContent=t.text;action('Save this match',function(){saveSong(stationNameAtStart,t);closeTray()})
+   };x.send(form)
+  }
+  var stationNameAtStart=stationName(i);
+  try{
+   proc=context.createScriptProcessor(4096,1,1);
+   proc.onaudioprocess=function(e){
+    if(token!==version||statusText!=='Live')return fail('Playback changed. Nothing sent.');
+    var data=e.inputBuffer.getChannelData(0);
+    for(var j=0;j<data.length&&pos<samples.length;j++){samples[pos++]=data[j];peak=Math.max(peak,Math.abs(data[j]))}
+    if(pos===samples.length)send()
+   };
+   signalSource.connect(proc);proc.connect(context.destination);msg.textContent='Listening for eight seconds…';
+   timeoutId=setTimeout(function(){fail('Audio unavailable. Nothing sent.')},13000)
+  }catch(e){fail('Sampling unavailable on this device.')}
+ });
+ var msg=note('');msg.setAttribute('role','status')
+};
+
 render();
 </script></html>
