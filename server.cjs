@@ -10,6 +10,10 @@ const url = 'http://' + host + ':8733/'
 const html = fs.readFileSync(__dirname + '/index.html')
 const server = http.createServer((req, res) => {
   const path = req.url.split('?')[0]
+  if(path==='/reeperfunk.png'){
+    res.writeHead(200,{'Content-Type':'image/png'})
+    return res.end(fs.readFileSync(__dirname+'/reeperfunk.png'))
+  }
   if (!['/', '/index.html', '/check'].includes(path)) return res.writeHead(404).end()
   console.log(new Date().toLocaleTimeString(), req.socket.remoteAddress, path)
   res.writeHead(200, {'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'})
