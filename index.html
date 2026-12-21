@@ -101,29 +101,41 @@ function city(name,lat,lon,entries){
  cities[name]=[lat,lon];
  entries.forEach(function(e){stations.push({name:e[0],genre:e[1],url:'https://'+e[2],city:name})})
 }
-function ndr(path){return 'icecast.ndr.de/ndr/'+path+'/mp3/128/stream.mp3'}
-city('Hamburg',53.55,10,[['NDR 90,3','Local',ndr('ndr903/hamburg')],['NDR 2','Pop',ndr('ndr2/hamburg')],['NDR Kultur','Classical',ndr('ndrkultur/live')],['N-JOY','Hits',ndr('njoy/live')]]);
+city('Hamburg',53.55,10,[['ByteFM','Eclectic','www.byte.fm/live/mp3-128/']]);
 city('London',51.51,-.12,[['NTS 1','Eclectic','stream-relay-geo.ntslive.net/stream'],['NTS 2','Eclectic','stream-relay-geo.ntslive.net/stream2']]);
 city('Seattle',47.61,-122.33,[['KEXP','Independent','kexp.streamguys1.com/kexp160.aac']]);
 city('San Francisco',37.77,-122.42,[['Groove Salad','Downtempo','ice5.somafm.com/groovesalad-128-mp3'],['Drone Zone','Ambient','ice5.somafm.com/dronezone-128-mp3'],['Secret Agent','Lounge','ice5.somafm.com/secretagent-128-mp3']]);
 city('Melbourne',-37.81,144.96,[['Triple R','Independent','ondemand.rrr.org.au/getstream?id=wsmq']]);
-var audio=document.querySelector('audio'),i=2,favs=[4,6,2,0,7,9],view=0,statusText='Ready',active=false,version=0,timeout;
-try{var prefs=JSON.parse(localStorage.reeperfunkRadio || localStorage.barbarellaRadio);if(prefs){i=prefs.i;favs=prefs.favs;$('era').value=prefs.era}}catch(e){}
-function save(){try{localStorage.reeperfunkRadio=JSON.stringify({i:i,favs:favs,era:$('era').value})}catch(e){}}
+var audio=document.querySelector('audio'),i=0,favs=[0,1,3,2,4,6],view=0,statusText='Ready',active=false,version=0,timeout;
+// Original slots 0–3 were retired. Store names so future reordering is safe.
+var legacy=[null,null,null,null,'NTS 1','NTS 2','KEXP','Groove Salad','Drone Zone','Secret Agent','Triple R'];
+function stationName(n){return stations[n].name}
+var names=stations.map(function(s){return s.name});
+try{
+ var prefs=JSON.parse(localStorage.reeperfunkRadio || localStorage.barbarellaRadio);
+ if(prefs){
+  var saved=prefs.names || prefs.favs.map(function(n){return legacy[n]});
+  favs=saved.map(function(name){return names.indexOf(name)}).filter(function(n){return n>=0});
+  if(!prefs.names){
+   favs.unshift(0);
+   [1,3,2,4,6].forEach(function(n){if(favs.length<6&&favs.indexOf(n)<0)favs.push(n)})
+  }
+  i=Math.max(0,names.indexOf(prefs.current));
+  $('era').value=prefs.era
+ }
+}catch(e){}
+function save(){try{localStorage.reeperfunkRadio=JSON.stringify({current:stationName(i),names:favs.map(stationName),era:$('era').value})}catch(e){}}
 $('era').onchange=function(){document.body.className=this.value;save()};
 $('era').onchange();
 // Station-level editorial tags, independent of the currently airing show.
 var groups=[
  ['Discovery','Accessible','Balanced','Adventurous'],
  ['Broadcast format','Presenters','Specialist shows','DJ sets','Minimal talking','Continuous music'],
- ['Music','Indie','Post-punk','Electronic','Soul','Jazz','Ambient','Experimental','Hip-hop','Global','Classical','Pop'],
+ ['Music','Indie','Post-punk','Electronic','Soul','Jazz','Ambient','Experimental','Hip-hop','Global'],
  ['Record selection','New releases','Deep cuts','Rare records']
 ];
 var profiles={
- 'NDR 90,3':'Accessible|Presenters|Pop|Deep cuts',
- 'NDR 2':'Accessible|Presenters|Pop|New releases',
- 'NDR Kultur':'Balanced|Presenters|Specialist shows|Classical|Jazz|Deep cuts',
- 'N-JOY':'Accessible|Presenters|Pop|Hip-hop|New releases',
+ 'ByteFM':'Balanced|Presenters|Specialist shows|Indie|Post-punk|Electronic|Soul|Jazz|Hip-hop|Global|New releases|Deep cuts|Rare records',
  'NTS 1':'Balanced|Presenters|Specialist shows|DJ sets|Indie|Post-punk|Electronic|Soul|Jazz|Hip-hop|Global|New releases|Deep cuts|Rare records',
  'NTS 2':'Adventurous|Specialist shows|DJ sets|Experimental|Electronic|Ambient|Global|Deep cuts|Rare records',
  'KEXP':'Balanced|Presenters|Specialist shows|Indie|Post-punk|Soul|Hip-hop|New releases|Deep cuts',
@@ -135,6 +147,7 @@ var profiles={
 stations.forEach(function(s){s.tags=(profiles[s.name]||'').split('|')});
 var rules={},draft={},mode=1,editing=false,buttons=[],matches=[];
 try{rules=JSON.parse(localStorage.reeperfunkFilters)||{}}catch(e){}
+delete rules.Classical;delete rules.Pop;
 function candidates(set){
  var out=[];
  stations.forEach(function(s,n){
