@@ -634,9 +634,69 @@ html[data-wear="2"] #switches>button:not(#master),html[data-wear="2"] nav button
  .studio #keys button.on:before{top:-12px;left:-2px}
  .studio #keys button.custom.on:before{top:-11px;left:-7px}
 }
+/* Receiver 01 */
+main{position:relative}
+.studio main article{background:var(--grain),radial-gradient(ellipse at 18% 6%,#eee5d6,transparent 70%),linear-gradient(112deg,#d9cebb,#c6bba9 95%);border-radius:8px;box-shadow:inset 1px 2px 2px #fff9,inset -2px -2px 4px #574c3c75}
+.studio header{height:8%;padding:0 3%}
+.studio header strong{font-size:26px;letter-spacing:-1px}
+.rivet{position:absolute;width:13px;height:13px;border-radius:50%;background:linear-gradient(45deg,transparent 43%,#372e24 44% 56%,transparent 57%),linear-gradient(-45deg,transparent 43%,#372e24 44% 56%,transparent 57%),linear-gradient(125deg,#a39480,#e1d7c6);box-shadow:0 1px 1px #fff9,0 -1px 1px #46392c,inset 0 0 2px #382819;pointer-events:none}
+#player #upper{height:62%}
+#upper #crt{left:0;width:27%;border-radius:6px;box-shadow:none}
+#crt #slats{background:var(--grain),repeating-linear-gradient(#eee5d6 0,#d8cbb8 2px,#d2c4b1 12px,#8d8171 14px,#15100c 15px,#100b0766 19px,#130d0999 23px,#211912 24px)}
+#crt #slats:after{display:none}
+.studio #player #upper #display{background:transparent;box-shadow:none;border:0;height:68%}
+#player #upper #display:before{top:68%;border-radius:6px;background:linear-gradient(150deg,#fff3,transparent 60%),#bcaa94;box-shadow:inset 1px 3px 6px #49351e88,0 1px #fff9}
+#upper .readout{top:3%;left:2%}
+#upper #tools{bottom:32%;left:2%}
+.studio #player #upper #scale{height:26%;bottom:3%;left:5%;right:5%}
+#upper #scale #ticks{border:0;height:64%}
+#upper #scale:before,.rails{content:'';position:absolute;left:0;right:0;bottom:32%;background:#fff2c9;height:6px;box-shadow:0 0 10px 2px #ffbd6f,inset 0 1px #fff;opacity:var(--lamp);transition:opacity .8s}
+.rails{bottom:5%;height:3px}
+#upper #scale #needle{bottom:0;width:2px}
+#player #pair{height:28%}
+#player #switches{height:16%;width:61%;max-width:380px}
+.studio #switches #master{top:0;width:44px;height:44px}
+.studio #switches>button,.studio #switches button#power{width:6vh;height:6vh}
+.studio #player #keys{height:15%;padding-top:2vh}
+#player #strip{height:7%}
+.console{height:21%;flex:none;display:flex;align-items:center;justify-content:space-between}
+.studio .console nav{width:45%;height:100%;padding:0;background:none;box-shadow:none;overflow:visible;display:flex;flex-direction:column;justify-content:center;align-items:flex-end}
+.studio .console nav button.mode{all:unset;box-sizing:border-box;cursor:pointer;width:60%;height:23%;max-height:46px;position:relative;font:500 16px "Helvetica Neue",Arial;color:#251f18;display:flex;align-items:center}
+.studio .console nav button.mode:before{content:'';position:absolute;left:-32%;width:27%;height:1px;background:currentColor;top:50%;transform-origin:right}
+.studio .console nav button.mode:nth-child(1):before{transform:rotate(-30deg)}
+.studio .console nav button.mode:nth-child(2):before{transform:rotate(-10deg)}
+.studio .console nav button.mode:nth-child(3):before{transform:rotate(10deg)}
+.studio .console nav button.mode:nth-child(4):before{transform:rotate(30deg)}
+.studio .console nav button.mode.on{font-weight:bold;color:#9c360b}
+.mode:focus,.lever:focus-visible,#tuner:focus-visible{outline:2px solid #e64f0d!important}
+.lever{position:absolute;left:1%;width:26%;top:50%;transform:translateY(-50%);touch-action:none;cursor:grab;filter:drop-shadow(3px 6px 4px #321e1080)}
+.lever svg{width:100%;display:block;transition:transform .36s cubic-bezier(.2,1.42,.4,1)}
+.console #rotary,.tuneGroup{width:26%;height:92%;display:flex;align-items:center;justify-content:center;position:relative}
+.console #ring,#tuner{width:10vh;height:10vh;max-height:15vw;max-width:15vw}
+#tuner,.studio .console #ring #volume{border-radius:50%;background:var(--grain),linear-gradient(135deg,#45403a,#181714 80%);box-shadow:inset 1px 2px 2px #fff5,1px 3px #201d19,4px 8px 9px #30201066,0 -2px 1px #efe3cd;touch-action:none;cursor:grab}
+#tuner:before{content:'';display:block;margin:auto;width:3px;height:32%;background:#f8eedc}
+#tuner{transition:transform .18s ease-out}
+.tuneGroup small,.console #rotary #volLabel{position:absolute;bottom:0;height:24px;font:500 14px Helvetica;color:#261f16;display:flex;justify-content:center;align-items:center}
+.tuneGroup:before{content:'';position:absolute;width:13vh;height:13vh;max-width:20vw;max-height:20vw;border:3px dotted #443827;border-radius:50%}
+main.turn{perspective:1600px;overflow:hidden;background:#211e19;pointer-events:none}
+.turn article{position:absolute;top:0;left:0;width:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform}
+.turn article:after{content:'';position:absolute;top:0;bottom:0;left:0;right:0;background:#231a12;opacity:var(--dim,0);pointer-events:none}
+@media(max-width:520px){.studio .console nav button.mode,.tuneGroup small,.console #rotary #volLabel{font-size:12px}#player #upper{height:57%}.studio #player #keys{height:20%;padding-top:1vh}#player #switches{width:85%}.studio #upper #station{font-size:7vw}.studio #upper #identity,.studio #upper #track,#tools button{font-size:12px}.studio #upper #state{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.lever svg{transition:none}}
+.console .lever svg{height:auto;width:100%;margin:0;overflow:visible}
+.console .lever{width:29%;left:-1%}
+.studio .console nav button.mode:focus{outline:none!important}
+.studio .console nav button.mode:focus-visible{outline:1px dotted #ac511f!important}
+.console #ring:after{display:none}
+.console #ring #volume{box-sizing:border-box}
+.studio .console #ring #volume{min-height:0;min-width:0;width:100%;height:100%;margin:0}
+#upper #display.glass:after{display:none}
+.studio #player #upper #display{border-radius:0}
+.console .lever,.console .tuneGroup,.console nav{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media(max-width:520px){.studio .console #ring i{font-size:9px}}
 </style>
 <div id="shadeScreen"></div><div id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="heading"><div id="tray"><div class="topline"><h2 id="heading"></h2><button id="closeSheet">Close ×</button></div><div id="inside"></div></div></div><main><article>
-<header><strong>Reeperfunk</strong><button id="settings" aria-label="Receiver controls" title="Receiver controls">02</button></header>
+<header><strong>Reeperfunk</strong><button id="settings" aria-label="Receiver controls" title="Receiver controls">01</button></header>
 <section id="player">
 <div id="upper">
 <button id="crt" aria-expanded="false" aria-label="Reveal artwork"><span id="sleeveFrame"><span id="cover"></span><img hidden id="jacket" alt="Cover" referrerpolicy="no-referrer"><canvas id="scope" width="240" height="240" hidden></canvas></span><span id="slats"></span></button>
@@ -644,7 +704,7 @@ html[data-wear="2"] #switches>button:not(#master),html[data-wear="2"] nav button
 <div id="standby" hidden><time id="timeFace"></time><small id="wakeLabel"></small></div><div id="buffer" role="img" aria-label="Stream buffer"><i></i><i></i><i></i><i></i></div><div class="readout"><div id="station"></div><div id="state"></div><div id="track" hidden aria-live="polite"></div><div id="identity"></div></div>
 <button id="heart" aria-label="Toggle favourite"></button>
 <div id="tools"><button id="bookmark">＋ Save track</button><button id="recognise">Identify</button></div>
-<div id="scale" tabindex="0" role="slider" aria-label="Tune station"><div id="ticks"></div><i id="needle"></i></div></div>
+<div id="scale" tabindex="0" role="slider" aria-label="Tune station"><div class="rails"></div><div id="ticks"></div><i id="needle"></i></div></div>
 <div id="pair"><div id="leftMeter" class="meter"></div><div id="rightMeter" class="meter"></div></div>
 </div>
 <div id="switches">
@@ -652,7 +712,7 @@ html[data-wear="2"] #switches>button:not(#master),html[data-wear="2"] nav button
 <button id="prev" aria-label="Previous station"><svg viewBox="0 0 24 24"><path d="M2 12L12 4v7L22 4v16l-10-7v7Z"/></svg></button>
 <button id="power" aria-label="Play"></button>
 <button id="next" aria-label="Next station"><svg viewBox="0 0 24 24"><path d="M22 12L12 4v7L2 4v16l10-7v7Z"/></svg></button>
-<div id="rotary"><div id="ring"><span class="dialmarks"></span><div id="volume" role="slider" tabindex="0" aria-label="Stream volume" aria-valuemin="0" aria-valuemax="100"></div></div><button id="volLabel"></button></div>
+
 </div>
 <div id="keys" aria-label="Hold a key to assign the current station"></div>
 <div id="strip"><button id="discover">Discover</button><button id="scan">Scan</button><button id="levels">VU</button><button id="filterBtn"><span id="filterText">Filters</span></button></div>
@@ -680,7 +740,11 @@ html[data-wear="2"] #switches>button:not(#master),html[data-wear="2"] nav button
 <div id="summary" aria-live="polite"></div>
 <div class="topline"><button id="reset">Reset all</button><button id="apply"></button></div>
 </section>
-<nav aria-label="Radio"><button><b><span>Player</span></b></button><button><b><span>On Air</span></b></button><button><b><span>Stations</span></b></button><button id="saves"><b><span>Crate</span></b></button></nav>
+<div class="console"><nav aria-label="Radio"><button>Player</button><button>On Air</button><button>Stations</button><button id="saves">Crate</button>
+<div class="lever" id="selector" tabindex="0" role="slider" aria-label="Panel" aria-valuemin="1" aria-valuemax="4">
+<svg viewBox="0 0 100 100"><defs><linearGradient id="alloy" x2=".7" y2="1"><stop stop-color="#faf0db"/><stop offset=".14" stop-color="#bcae9c"/><stop offset=".6" stop-color="#887e70"/><stop offset="1" stop-color="#594f43"/></linearGradient></defs>
+<circle cx="50" cy="50" r="32" fill="#65584b"/><path d="M19 50a31 31 0 1 1 57 17Q60 84 54 97Q50 102 46 97Q40 83 24 67Q19 60 19 50" fill="url(#alloy)" stroke="#695e50"/><path d="M21 47A29 29 0 0 1 79 48" stroke="#fff4dd" stroke-width="2" fill="none"/></svg></div></nav>
+<div class="tuneGroup"><div id="tuner" tabindex="0" role="button" aria-label="Tune station"></div><small>Tuning</small></div><div id="rotary"><div id="ring"><span class="dialmarks"></span><div id="volume" role="slider" tabindex="0" aria-label="Stream volume" aria-valuemin="0" aria-valuemax="100"></div></div><button id="volLabel"></button></div></div>
 </article></main>
 <div id="lightbox" role="dialog" aria-modal="true" aria-label="Artwork" hidden><div id="largeArt"></div><div id="caption"></div><button class="plain" id="dismiss">Close</button></div>
 <div id="notice" role="status" hidden></div><audio preload="none"></audio>
@@ -1878,7 +1942,8 @@ function page(n,results){
 }
 [0,2,3].forEach(function(n,k){tabs[k].onclick=function(){page(n)}});
 function latch(k){
- for(var j=0;j<4;j++){tabs[j].className=j===k?'on':'';tabs[j].setAttribute('aria-pressed',String(j===k))}
+ var knob=$('selector');knob.firstElementChild.style.transform='rotate('+(-146+k*37)+'deg)';knob.setAttribute('aria-valuenow',k+1);knob.setAttribute('aria-valuetext',tabs[k].textContent);
+ for(var j=0;j<4;j++){tabs[j].className=j===k?'mode on':'mode';tabs[j].setAttribute('aria-pressed',String(j===k))}
 }
 // Receiver panels
 var tray=$('inside'),cleanup,returnFocus,signalSource,tourEnd=0,sleepEnd=0,fx=false,brightness=100;
@@ -2105,7 +2170,7 @@ function clock(){
  $('settings').title=label;$('settings').setAttribute('data-timer',label==='Controls'?'':label)
 }
 setInterval(clock,1000);document.addEventListener('visibilitychange',clock);
-function clickSound(longer){if(longer?prefs03.noise:prefs03.clicks)mechanism(longer?'static':'tick')}
+function clickSound(){}
 function spectrum(){
  sheet('Spectrum');
  var caption=note('Live frequency levels · Left and right');
@@ -2135,7 +2200,7 @@ function settings(){
   notifyRadio(nativePlayback?'Using system playback. Try locking your screen.':'Standard playback restored.')
  },'Uses direct playback for older iPads. Switching restarts the station. Use device volume. VU is simulated and audio analysis is unavailable. System controls depend on Safari.',nativePlayback);
  action('Alarm · '+(prefs03.wake?prefs03.wake.time:'Off'),alarmPanel,'Wake to a station in this tab');
- action('Personalise receiver',personalise,'CRT, aluminium, tuning sounds and preset labels');
+ action('Personalise receiver',personalise,'CRT, aluminium and preset labels');
  action('Radio Passport',function(){passport()},'Listening time, discoveries and monthly summaries');
  var directURL=allowedURL((active&&audio.src)||stations[i].url);
  if(directURL){
@@ -2282,7 +2347,7 @@ $('scale').onkeydown=$('dial').onkeydown;
 for(var j=0;j<=10;j++){
  var r=(j*28-140)*Math.PI/180;
  var mark=node($('ring'),'i',j);
- mark.style.left=(50+62*Math.sin(r))+'%';mark.style.top=(50-62*Math.cos(r))+'%'
+ mark.style.left=(50+69*Math.sin(r))+'%';mark.style.top=(50-69*Math.cos(r))+'%'
 }
 function sizeGrille(){
  var el=$('crt'),w=el.offsetWidth,h=el.offsetHeight;
@@ -2396,42 +2461,19 @@ function warmUp(){
  setTimeout(function(){$('upper').classList.remove('starting')},950)
 }
 document.addEventListener('visibilitychange',refreshScreen);
-function mechanism(kind){
- if(nativePlayback||!prefs03.volume||!level||audio.muted)return;
- try{
-  if(!context&&!setupMeters())return;
-  if(context.state==='suspended')context.resume();
-  var heavy=kind==='key',noise=kind==='static',rate=context.sampleRate;
-  var b=context.createBuffer(1,Math.floor(rate*(noise ? .13 : heavy ? .12 : .045)),rate),d=b.getChannelData(0);
-  for(var k=0;k<d.length;k++){
-   var t=k/rate,hiss=Math.random()*2-1;
-   var hit=(Math.sin(t*(heavy?1340:4300))*.48+hiss*.52)*Math.exp(-t*(heavy?56:164));
-   if(heavy&&t>.043)hit+=Math.sin((t-.043)*2340)*Math.exp(-(t-.043)*83)*.45;
-   d[k]=(noise?hiss*(1-k/d.length)*.16:hit*.4)*prefs03.volume/100
-  }
-  var src=context.createBufferSource();src.buffer=b;src.connect(gainNode);src.start()
- }catch(e){}
-}
-document.addEventListener('click',function(e){
- var b=e.target.closest('button');
- if(b&&prefs03.clicks&&b.closest('article'))mechanism(b.closest('nav')?'key':'tick')
-},true);
 function sliderControl(title,key,test){
  var caption=note(title+' · '+prefs03[key]+'%'),input=node(tray,'input','');
  input.type='range';input.min=0;input.max=100;input.value=prefs03[key];input.setAttribute('aria-label',title);
  input.oninput=function(){prefs03[key]=+input.value;caption.textContent=title+' · '+input.value+'%';appearance()};
- input.onchange=function(){storePanel();if(test)mechanism('key')}
+ input.onchange=function(){storePanel();}
 }
 function personalise(){
  sheet('Personalise receiver');
  action('CRT · '+modes[prefs03.screen],function(){closeTray();page(0);changeScreen(prefs03.screen+1)},'Cycle modes here or swipe the grille. On a keyboard use the arrow keys.');
- function cycle(key){storePanel();appearance();personalise();if(key==='clicks'&&prefs03.clicks)mechanism('key')}
+ function cycle(key){storePanel();appearance();personalise();}
  action('Finish · '+finishes[prefs03.finish],function(){prefs03.finish=(prefs03.finish+1)%3;cycle()});
  action('Preset labels',presetEditor,'Up to six characters per key');
- action('Mechanical sounds · '+(prefs03.clicks?'On':'Off'),function(){prefs03.clicks=!prefs03.clicks;cycle('clicks')});
- action('Tuning static · '+(prefs03.noise?'On':'Off'),function(){prefs03.noise=!prefs03.noise;cycle()});
- if(nativePlayback)note('Lock screen audio disables sound effects and live analysis.');
- sliderControl('Sound effects','volume',true);sliderControl('Scanlines','lines');sliderControl('CRT distortion','distortion');sliderControl('Backlight warmth','tone');
+ sliderControl('Scanlines','lines');sliderControl('CRT distortion','distortion');sliderControl('Backlight warmth','tone');
  action('Done',closeTray)
 }
 function presetEditor(){
@@ -2553,4 +2595,64 @@ function passport(period){
 $('passport').onclick=function(){passport()};
 
 wireMedia();latch(0);render();
+// Four sides share one live audio element. Retain the departing view only while turning.
+(function(){
+ var stage=document.querySelector('main'),face=stage.querySelector('article'),nav=face.querySelector('nav'),lever=$('selector'),busy=false,swipe;
+ function selected(){for(var n=0;n<4;n++)if(tabs[n].classList.contains('on'))return n;return 0}
+ function show(n){page([0,2,3,3][n]);if(n===3)setMode('saved')}
+ function rotate(target){
+  if(busy)return;
+  var start=selected(),to=(target+4)%4,d=(to-start+4)%4;
+  if(!d)return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){show(to);return}
+  busy=true;
+  function turn(from,dir,more){
+   var copy=face.cloneNode(true),list=copy.querySelector('#list'),scroll=$('list').scrollTop;
+   copy.setAttribute('aria-hidden','true');copy.setAttribute('inert','');
+   var next=(from+dir+4)%4;
+   show(next);
+   stage.classList.add('turn');stage.appendChild(copy);list.scrollTop=scroll;
+   var depth=stage.clientWidth/2,begin=performance.now(),duration=more?300:550;
+   function pose(el,a,z){
+    el.style.transform='translateZ('+(-depth-z)+'px) rotateY('+a+'deg) translateZ('+depth+'px)';
+    el.style.setProperty('--dim',Math.min(.44,Math.abs(a)/205))
+   }
+   function frame(now){
+    var t=Math.max(0,Math.min(1,(now-begin)/duration)),u=Math.min(1,t/(more?1:.8));
+    var p=more?u*u*(2-u):1-Math.pow(1-u,3)*(1+1.6*u);
+    if(!more&&t>.68)p+=.013*Math.sin((t-.68)*Math.PI*2/.32)*(1-t)/.32*2;
+    var z=depth*.51*Math.sin(Math.PI*Math.min(1,Math.max(0,p)));
+    pose(copy,-dir*90*p,z);pose(face,dir*90*(1-p),z);
+    if(t<1){requestAnimationFrame(frame);return}
+    stage.removeChild(copy);stage.classList.remove('turn');face.style.transform='';face.style.removeProperty('--dim');
+    if(more)turn(next,dir,false);else busy=false
+   }
+   frame(begin)
+  }
+  turn(start,d===3?-1:1,d===2)
+ }
+ Array.prototype.forEach.call(tabs,function(b,k){b.onclick=function(){rotate(k)}});
+ function drag(el,done){
+  var g;
+  function start(e){if(busy)return;e.preventDefault();var p=e.touches?e.touches[0]:e;g=[p.clientX,p.clientY]}
+  function end(e){if(!g)return;var p=e.changedTouches?e.changedTouches[0]:e,x=p.clientX-g[0],y=p.clientY-g[1];g=null;done(x,y)}
+  el.addEventListener('touchstart',start,{passive:false});el.addEventListener('touchend',end);el.ontouchcancel=function(){g=null};
+  el.onmousedown=start;window.addEventListener('mouseup',end);
+  el.onkeydown=function(e){if(/^Arrow/.test(e.key)){e.preventDefault();done(/Right|Down/.test(e.key)?30:-30,0)}else if(e.key==='Enter'||e.key===' '){e.preventDefault();done(0,0)}}
+ }
+ drag(lever,function(x,y){var delta=Math.abs(y)>Math.abs(x)?y:x;rotate(selected()+(Math.abs(delta)<10?1:Math.max(-3,Math.min(3,Math.round(delta/40)||Math.sign(delta)))))});
+ var angle=0;
+ drag($('tuner'),function(x,y){var step=(Math.abs(x)>Math.abs(y)?x:-y)<0?-1:1;angle+=step*32;$('tuner').style.transform='rotate('+angle+'deg)';tune(i+step)});
+ face.addEventListener('touchstart',function(e){
+  swipe=null;if(busy||e.touches.length!==1||e.target.closest('#crt,#scale,#volume,#selector,#tuner,input,select,#filters,#keys,#collections,#channels'))return;
+  var p=e.touches[0];swipe=[p.clientX,p.clientY]
+ },true);
+ face.addEventListener('touchend',function(e){
+  if(!swipe)return;var p=e.changedTouches[0],dx=p.clientX-swipe[0],dy=p.clientY-swipe[1];swipe=null;
+  if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.6){e.preventDefault();e.stopPropagation();rotate(selected()+(dx<0?1:-1))}
+ },{capture:true,passive:false});
+ face.addEventListener('touchcancel',function(){swipe=null});
+ ['top','bottom'].forEach(function(y){['left','right'].forEach(function(x){var pin=document.createElement('i');pin.className='rivet';pin.style[x]=pin.style[y]='10px';face.appendChild(pin)})})
+})();
+
 </script></html>
