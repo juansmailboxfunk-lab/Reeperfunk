@@ -1,0 +1,100 @@
+
+.s01 .layout {
+ display:flex;
+ justify-content:space-between;
+ align-items:flex-start;
+}
+.s01 .catalogue {width:70%;min-width:0}
+.s01 .controls {width:25%;min-width:0}
+.s01 .optical {
+ padding:5px;
+ background:#a6aa9d;
+ border-radius:3px;
+ box-shadow:inset 0 3px 6px #0004,0 1px 0 #fff;
+}
+.s01 canvas {
+ display:block;width:100%;height:auto;
+ border-radius:2px;
+}
+.s01 .count {
+ display:flex;
+ justify-content:center;
+ background:#a2a89a;
+ padding:4px;
+ border-radius:2px;
+ max-width:110px;
+}
+.s01 .digit {
+ flex:1;
+ margin:0 1px;
+ padding:5px 0;
+ background:#f1ecdb;
+ text-align:center;
+ font-size:26px;
+ box-shadow:inset 0 2px 3px #0002;
+}
+.s01 .modes {margin-top:24px}
+.s01 .mode {
+ display:flex;
+ align-items:center;
+ margin:14px 0;
+ font-size:10px;
+ letter-spacing:1px;
+ cursor:pointer;
+}
+.s01 .mode button {
+ width:23px;height:23px;
+ flex:0 0 23px;
+ margin-right:12px;
+ border-radius:50%;
+ border:1px solid #b8bbae;
+ background:#efede2;
+ box-shadow:0 2px 2px #0003;
+}
+.s01 .mode button[aria-pressed="true"] {
+ background:#c65b32;
+ border-color:#a44e2e;
+ box-shadow:inset 0 2px 3px #0003;
+}
+.s01 #wheel {width:65px;margin:20px auto}
+.s01 #wheel .rf16-study,
+.s01 #wheel .rf16-face {
+ width:100%;min-width:0;
+ margin:0;padding:0;
+ background:transparent;
+ box-shadow:none;border:0;
+}
+.s01 #wheel .rf16-wheel {
+ max-width:100%;margin:auto;
+}
+.s01 .actions {display:flex;margin-top:24px}
+.s01 .actions button {
+ flex:1;min-width:0;
+ margin:0 3px;
+ padding:10px 3px;
+ background:#ede9dd;
+ border:1px solid #b8b5a7;
+ border-radius:2px;
+ box-shadow:0 3px 0 #b5b1a3;
+ font:9px Helvetica,Arial,sans-serif;
+ color:#41443b;
+}
+.s01 .rf05-shutter.open {height:90px}
+.s01 .rf05-secondary input {
+ width:100%;padding:10px;
+ background:#f1eddf;
+ border:1px solid #b8b5a7;
+ font:12px Helvetica,Arial,sans-serif;
+}
+.s01 .message {
+ font-size:9px;
+ letter-spacing:1px;
+ margin-top:18px;
+}
+@media(max-width:700px){
+ .s01 .layout {display:block}
+ .s01 .catalogue {width:100%}
+ .s01 .controls {width:100%;margin-top:24px}
+ .s01 .modes {display:flex;flex-wrap:wrap}
+ .s01 .mode {margin-right:16px}
+}

@@ -1,8 +1,9 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Reeperfunk"><title>Reeperfunk</title>
-<link rel="apple-touch-icon" sizes="180x180" href="./reeperfunk.png">
-<link rel="icon" type="image/png" href="./reeperfunk.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Reeperfunk"><title>Reeperfunk RF06</title>
+<link rel="apple-touch-icon" sizes="180x180" href="assets/rf02/RF02-preview.png">
+<link rel="icon" type="image/png" href="assets/rf02/RF02-preview.png">
+<link rel="stylesheet" href="rf06/radio.css">
 <style>
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -5260,11 +5261,11 @@ body.studio{
 
 /* Confirmation overlay */
 
-#night #memoryConfirm[hidden]{
+#memoryConfirm[hidden]{
  display:none!important;
 }
 
-#night #memoryConfirm{
+#memoryConfirm{
  position:absolute;
 
  top:0;
@@ -5281,7 +5282,7 @@ body.studio{
  background:#17181577;
 }
 
-#night #memoryDialog{
+#memoryDialog{
 
  width:78%;
  max-width:400px;
@@ -5303,24 +5304,24 @@ body.studio{
  color:#30312d;
 }
 
-#night #memoryDialog strong{
+#memoryDialog strong{
  display:block;
  font-size:20px;
  letter-spacing:-.4px;
 }
 
-#night #memoryWarning{
+#memoryWarning{
  font-size:15px;
  line-height:1.5;
  margin:14px 0 20px;
 }
 
-#night #memoryDialogActions{
+#memoryDialogActions{
  display:flex;
  justify-content:space-between;
 }
 
-#night #memoryDialogActions button{
+#memoryDialogActions button{
 
  width:47%;
 
@@ -5344,29 +5345,29 @@ body.studio{
  -webkit-text-fill-color:#30312d;
 }
 
-#night #memoryDialogActions #memoryAccept{
+#memoryDialogActions #memoryAccept{
  color:#8d3c09;
  -webkit-text-fill-color:#8d3c09;
 }
 
-#night #memoryDialogActions button:active{
+#memoryDialogActions button:active{
  transform:translateY(2px);
  box-shadow:inset 0 2px 4px #0003;
 }
 
 @media(max-width:520px){
 
- #night #memoryHeading{
+ #memoryHeading{
   font-size:9px;
   letter-spacing:.5px;
  }
 
- #night #memoryHandle{
+ #memoryHandle{
   width:52px;
   margin-left:-26px;
  }
 
- #night #memorySave{
+ #memorySave{
   font-size:11px;
  }
 
@@ -17017,7 +17018,7 @@ html[data-rf-lighting="night"] #rfVfdHousing #rfVfdCanvas{
 
 </style>
 
-<div id="shadeScreen"></div><div id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="heading"><div id="tray"><div class="topline"><h2 id="heading"></h2><button id="closeSheet" aria-label="Close dialog" title="Close dialog">×</button></div><div id="inside"></div></div></div><main id=night><article>
+<div id="shadeScreen"></div><div id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="heading"><div id="tray"><div class="topline"><h2 id="heading"></h2><button id="closeSheet" aria-label="Close dialog" title="Close dialog">×</button></div><div id="inside"></div></div></div><div id="rf06"></div><main id=night><article>
 
 
 <header id="deckTop">
@@ -17663,6 +17664,7 @@ function readArray(key){
  return []
 }
 function writeArray(key,data){
+ if(window.rf06Library&&key==='rfTracks')setTimeout(rf06Library,0);
  try{localStorage[key]=JSON.stringify(data);return true}catch(e){return false}
 }
 function norm(str){return String(str||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()}
@@ -17799,11 +17801,12 @@ function rfRecordInfo(row,n){
  var artist=row.artist||
   (pair?pair[0]:'');
 
- var title=pair?pair[1]:
-  row.text||'Station bookmark';
+ var title=row.title||row.text||'Station bookmark';
+ if(!row.title&&artist&&title.indexOf(artist)===0&&/^\s*[-–—]\s+/.test(title.slice(artist.length))){
+  title=title.slice(artist.length).replace(/^\s*[-–—]\s+/, '');
+ }else if(pair&&!row.title&&!row.artist)title=pair[1];
 
- var missing=!row.text||
-  row.text==='Track unknown';
+ var missing=!row.title&&(!row.text||row.text==='Track unknown');
 
  return {
   artist:missing?stations[n].name:
@@ -17902,7 +17905,7 @@ function rfOpenRecord(row,n){
 
    if(!value||!value.trim())return;
 
-   row.text=value.trim();
+   row.text=value.trim();delete row.title;
    row.artist=(splitTrack(row.text)||[])[0]||'';
    row.art='';
 
@@ -18075,7 +18078,7 @@ $('rfCrateSort').onchange=function(){
 };
 
 
-function entries(list,items,q){
+function entries(list,items,q,afterRemove){
  items.forEach(function(row,k){
   var n=names.indexOf(row.key);if(n<0)return;
   var s=stations[n],when=new Date(row.time).toLocaleString();
@@ -18093,7 +18096,7 @@ function entries(list,items,q){
   };
   var performer=row.artist||(splitTrack(row.text)||[])[0];
   if(performer)node(tile,'button','Dig deeper').onclick=function(){deeper(performer,row.text)};
-  node(tile,'button','Remove').onclick=function(){items.splice(k,1);writeArray(items===recent?'rfHistory':'rfTracks',items);keepOnline();library()}
+  node(tile,'button','Remove').onclick=function(){items.splice(k,1);writeArray(items===recent?'rfHistory':'rfTracks',items);keepOnline();(afterRemove||library)()}
  })
 }
 function link(parent,label,url){
@@ -18550,7 +18553,7 @@ function releaseImages(data,artist,title){
 }
 function album(pair,direct){
  var key=pair?JSON.stringify([i,pair[0],pair[1]]):'';
- if(key===artKey){paintTube();return}
+ if(key===artKey&&(artUrl||!direct)){paintTube();return}
  artKey=key;artUrl='';var seq=++artVersion;
  clearTimeout(artTimer);
  if(artQuery){artQuery.onload=null;artQuery.abort();artQuery=null}
@@ -18566,7 +18569,7 @@ function album(pair,direct){
    $('jacket').src=url;artUrl=url;syncMedia();
    var saved=savedTracks[0];
    if(saved&&!saved.art&&currentPair&&saved.key===stationName(i)&&saved.text===currentPair.join(' — ')){saved.art=url;writeArray('rfTracks',savedTracks)}
-   artCache[key]=url;paintTube()
+   artCache[key]=url;paintTube();if(onAirPage())drawAir()
   };
   image.onerror=function(){load(urls,otherwise)};image.src=url
  }
@@ -18586,7 +18589,14 @@ function album(pair,direct){
   },Math.max(900,1500-(Date.now()-artStart)))
  }
  var first=artCache[key]||allowedURL(direct);
- if(first)load([first],lookup);else lookup()
+ function resolveCover(){
+  if(!window.rf06Art)return lookup();
+  rf06Art(pair[0],pair[1]).then(function(url){
+   if(seq!==artVersion)return;
+   if(url)load([url],lookup);else lookup();
+  });
+ }
+ if(first)load([first],resolveCover);else resolveCover()
 }
 function enlarge(){$('lightbox').hidden=false;paintTube();$('dismiss').focus()};
 $('lightbox').onclick=function(){$('lightbox').hidden=true;$('crt').focus()};
@@ -18604,9 +18614,11 @@ function deviceVolume(){return hardwareOnly&&audio===plainAudio&&(active||native
 
 var radioMuted=false;
 
+function toggleMute(){radioMuted=!radioMuted;applyRadioMute()}
 function applyRadioMute(){
 
  var key=$('muteKey');
+ if(window.rf06Volume)rf06Volume(level,radioMuted);
 
  if(!key)return;
 
@@ -18758,6 +18770,7 @@ function setupMeters(){
 function drawArm(k,target){
  var prior=vuAngles[k],a=target===null?-51:prior+(target-prior)*(target>prior?0.58:0.21);
  vuAngles[k]=a;
+ if(window.rf06Meter)rf06Meter(k,a);
  var r=a*Math.PI/180;
  arms[k].setAttribute('d','M150 163L'+(150+115*Math.sin(r)).toFixed(1)+' '+(163-115*Math.cos(r)).toFixed(1))
 }
@@ -18813,7 +18826,8 @@ function updateMeters(){
   parkArms()
  }
 }
-$('levels').onclick=function(){
+$('levels').onclick=toggleMeters;
+function toggleMeters(){
  meterWanted=!meterWanted;
  try{localStorage.rfMeters=meterWanted?'on':'off'}catch(e){}
  if(!nativePlayback&&active&&meterWanted&&audio===plainAudio&&setupMeters())play(i);
@@ -18845,7 +18859,8 @@ function render(){
 
  $('keys').innerHTML='';
  for(var k=0;k<presetCount;k++)preset(k);
- if(view)library()
+ if(view)library();
+ if(window.rf06Render)rf06Render()
 }
 function presetNames(){
  var list=assigned.length?assigned.slice():favs.slice(0,presetCount).map(stationName);
@@ -18932,7 +18947,8 @@ function clearTrack(){
 function showTrack(pair){
  var valid=pair&&typeof pair[0]==='string'&&typeof pair[1]==='string'&&pair[0].trim()&&pair[1].trim();
  $('track').textContent=valid?pair[0].trim()+' — '+pair[1].trim():'';
- currentPair=valid?[pair[0].trim(),pair[1].trim()]:null;album(currentPair,valid&&pair[2]);updateBookmark();$('track').hidden=!valid;if(valid)journal();syncMedia();if(onAirPage())drawAir()
+ currentPair=valid?[pair[0].trim(),pair[1].trim()]:null;album(currentPair,valid&&pair[2]);updateBookmark();$('track').hidden=!valid;if(valid)journal();syncMedia();if(onAirPage())drawAir();
+ if(window.rf06Render)rf06Render()
 }
 function pollTrack(token){
  if(token!==version||!active)return;
@@ -19106,7 +19122,7 @@ bindTuning($('scale'));
 window.onmousemove=function(e){if(volDrag)volMove(e);else drag(e)};
 window.onmouseup=function(e){finishVolume(e);end(false)};
 window.onblur=function(){end(true);finishVolume()};
-function favourite(n){var j=favs.indexOf(n);if(j<0)favs.unshift(n);else favs.splice(j,1);save();render()}
+function favourite(n){var j=favs.indexOf(n);if(j<0)favs.unshift(n);else favs.splice(j,1);save();render();if(window.rf06Library)rf06Library()}
 $('heart').onclick=function(){favourite(i)};
 var tabs=document.querySelectorAll('nav button');
 function page(n,results){
@@ -19254,7 +19270,7 @@ function discover(){
 $('discover').onclick=discover;
 // A feed is fetched once per refresh, even when it serves many stations.
 var airMode='live',airJobs=[],airTimer,airEpoch=0,airData={},airBusy=false,airTime=0;
-function onAirPage(){return view===2&&!$('channels').hidden}
+function onAirPage(){return document.documentElement.classList.contains('rf')||view===2&&!$('channels').hidden}
 function leaveAir(){
  airEpoch++;clearTimeout(airTimer);airBusy=false;
  airJobs.forEach(function(x){x.onloadend=null;x.abort()});airJobs=[]
@@ -19461,6 +19477,7 @@ function drawAir(){
  list.className='rfAirList';
 
  var available=[];
+ window.broadcastRows=available;
 
  if(airMode==='schedule'){
 
@@ -19477,6 +19494,7 @@ function drawAir(){
    if(q&&norm(station.name+' '+station.city)
     .indexOf(q)<0)return;
 
+   available.push({n:n,pair:null});
    var tile=node(list,'div','','card rfSchedule');
 
    var art=node(tile,'div','','art');
@@ -19684,7 +19702,7 @@ function syncMedia(){
  try{ms.playbackState=active&&statusText==='Live'?'playing':remotePaused?'paused':'none'}catch(e){}
  if(remotePaused)return;
  if(!active){try{ms.metadata=null}catch(e){}mediaKey='';return}
- var src=artUrl||new URL('reeperfunk.png',location.href).href;
+ var src=artUrl||new URL('assets/rf02/RF02-preview.png',location.href).href;
  var key=JSON.stringify([s.name,currentPair,src]);if(key===mediaKey)return;
  try{
   ms.metadata=new MediaMetadata({title:currentPair?currentPair[1]:s.name,artist:currentPair?currentPair[0]:s.city,album:'Reeperfunk · '+s.name,artwork:[{src:src}]});
@@ -19748,6 +19766,10 @@ function spectrum(){
  }
  paint();var timer=setInterval(paint,90);cleanup=function(){clearInterval(timer)}
 }
+function sleepTimer(){
+ sheet('Sleep timer');note('Keep Reeperfunk open. If Safari suspends the page, the timer resumes when you return.');
+ [15,30,45,60,90,0].forEach(function(m){action(m?m+' minutes':'Cancel timer',function(){sleepEnd=m?Date.now()+60000*m:0;clock();closeTray()})})
+}
 function settings(){
  sheet('Receiver controls');
  action('Lock screen audio · '+(nativePlayback?'On':'Off'),function(){
@@ -19767,10 +19789,7 @@ function settings(){
   node(tray,'small','Plays '+stations[i].name+' in a separate tab using device volume. Reeperfunk controls and sleep timer do not control that tab.')
  }
  action(tourEnd?'Stop World Tour':'Start World Tour',function(){if(tourEnd)tourEnd=0;else visit();clock();settings()},'Visit a different city every 15 minutes within your filters.',!!tourEnd);
- action(sleepEnd?'Sleep timer · '+Math.ceil((sleepEnd-Date.now())/60000)+' min':'Sleep timer',function(){
-  sheet('Sleep timer');note('Keep Reeperfunk open. If Safari suspends the page, the timer resumes when you return.');
-  [15,30,45,60,90,0].forEach(function(m){action(m?m+' minutes':'Cancel timer',function(){sleepEnd=m?Date.now()+60000*m:0;clock();closeTray()})})
- },'',!!sleepEnd);
+ action(sleepEnd?'Sleep timer · '+Math.ceil((sleepEnd-Date.now())/60000)+' min':'Sleep timer',sleepTimer,'',!!sleepEnd);
  action('Enlarge artwork',function(){rf29cSettingsSession=false;closeTray();enlarge()});
  action('Spectrum analyser',spectrum,'Live stereo levels where the stream allows analysis.');
  var html=document.documentElement;
@@ -19785,7 +19804,9 @@ function settings(){
 
  link(tray,'Station website ↗',$('site').href);
  if(!$('schedule').hidden)link(tray,'Programme schedule ↗',$('schedule').href);
- note('Tap the artwork to enlarge it. Tap a heart to change your favourites. Drag the amber scale to tune.');
+ if(document.documentElement.classList.contains('rf')){
+  action('Advanced receiver tools',window.rf06Advanced,'Original controls, filters and extended views for this panel');
+ }else note('Tap the artwork to enlarge it. Tap a heart to change your favourites. Drag the amber scale to tune.');
 }
 $('settings').onclick=settings;
 // Atelier 02
@@ -19835,7 +19856,8 @@ function lightControls(){
  ?'Night':'Day')+' lighting.',true)
 }
 setInterval(paintPower,60000);
-$('master').onclick=function(){
+$('master').onclick=togglePower;
+function togglePower(){
  if(lit){lit=false;sleepEnd=0;stop('Off')}else play(i)
 };
 var grille=$('crt');
@@ -20619,7 +20641,7 @@ var lastWheel=0,amount=0,wheelHold=false;
  ['top','bottom'].forEach(function(y){['left','right'].forEach(function(x){var pin=document.createElement('i');pin.className='rivet';pin.style[x]=pin.style[y]='10px';face.appendChild(pin)})})
 })();
 
-</script></html>
+</script>
 
 <script>
 (function(){
@@ -20807,9 +20829,7 @@ var lastWheel=0,amount=0,wheelHold=false;
   e.preventDefault();
   e.stopPropagation();
 
-  radioMuted=!radioMuted;
-
-  applyRadioMute();
+  toggleMute();
 
  });
 
@@ -21844,7 +21864,7 @@ dialog.innerHTML=`
 </div>
 `;
 
-host.appendChild(dialog);
+document.body.appendChild(dialog);
 
 function el(id){
  return document.getElementById(id);
@@ -22260,6 +22280,7 @@ el('memoryAccept').onclick=function(){
  if(!record)return;
 
  slots[pending]=record;
+ setTimeout(function(){if(window.rf06Library)rf06Library()},0);
 
  if(!persist()){
 
@@ -22575,6 +22596,10 @@ window.addEventListener('load',function(){
 load();
 build();
 refresh();
+window.receiverMemory = {
+ list: function(){return slots.map(resolve)},
+ assign: function(slot){selectedStation=i;ask(slot)}
+};
 
 })();
 </script>
@@ -25147,3 +25172,297 @@ refresh();
     update();
 })();
 </script>
+
+<template id="face0">
+<link rel="stylesheet" href="rf06/laboratory.css">
+<link rel="stylesheet" href="rf06/sector.css">
+<link rel="stylesheet" href="rf06/architectural.css">
+<link rel="stylesheet" href="rf06/receiver.css">
+<link rel="stylesheet" href="rf06/controls.css">
+
+<main class="receiver">
+<header>
+ <div class="brand">reeperfunk <span class="model">RF 06</span></div>
+ <div class="edition">STEREO NETWORK RECEIVER</div>
+</header>
+<div class="front">
+ <div class="grille"></div>
+ <section class="instruments">
+  <div class="display host" id="display"></div>
+  <div class="row">
+   <div class="secondary">
+    <div class="meters">
+     <div><div class="host" id="left"></div><div class="label">LEFT</div></div>
+     <div><div class="host" id="right"></div><div class="label">RIGHT</div></div>
+    </div>
+    <div class="memory">
+     <div class="counter">
+      <div class="host" id="counter"></div>
+      <div class="label">MEMORY</div>
+     </div>
+     <div class="keys">
+      <button>-</button><button>+</button><button>SET</button>
+     </div>
+    </div>
+   </div>
+   <div class="tuning">
+    <div class="host" id="tuner"></div>
+    <div class="label">TUNING</div>
+   </div>
+  </div>
+  <div class="bottom">
+   <div class="transport host" id="transport"></div>
+   <div class="volume">
+    <div class="host" id="volume"></div>
+    <div class="label">VOLUME</div>
+   </div>
+  </div>
+ </section>
+</div>
+</main>
+
+</template>
+
+<template id="face1">
+<link rel="stylesheet" href="rf06/laboratory.css">
+<link rel="stylesheet" href="rf06/sector.css">
+<link rel="stylesheet" href="rf06/architectural.css">
+<link rel="stylesheet" href="rf06/receiver.css">
+<link rel="stylesheet" href="rf06/on-air-03.css">
+<link rel="stylesheet" href="rf06/controls.css">
+
+<main class="receiver oa03">
+<header>
+ <div class="brand">reeperfunk
+ <span class="model">RF 06</span></div>
+ <div class="edition">BROADCAST MONITOR</div>
+</header>
+
+<div class="layout">
+ <section class="featured">
+  <div class="sleeve">
+   <svg viewBox="0 0 200 200">
+    <circle cx="100" cy="100" r="77" fill="#adb3a1"/>
+    <circle cx="100" cy="100" r="57" fill="#354138"/>
+    <rect x="83" width="13" height="200" fill="#b96242"/>
+   </svg>
+  </div>
+  <div class="optical">
+   <canvas id="featured" width="640" height="200"></canvas>
+  </div>
+  <div class="control-row">
+   <button id="listen">LISTEN</button>
+   <button id="save">SAVE</button>
+  </div>
+ </section>
+
+ <section class="broadcasts">
+  <div class="optical">
+   <canvas id="monitor" width="1000" height="670"
+    tabindex="0" aria-label="Broadcast selection"></canvas>
+  </div>
+  <div class="control-row" id="modes">
+   <button aria-pressed="true">LIVE NOW</button>
+   <button aria-pressed="false">FOR YOU</button>
+   <button aria-pressed="false">UNHEARD</button>
+   <button aria-pressed="false">SCHEDULES</button>
+   <div id="wheel"></div>
+  </div>
+  <div class="rf05-shutter" id="drawer">
+   <button class="rf05-door" id="door"
+    aria-label="Search" aria-expanded="false">
+    <span class="rf05-handle"></span>
+   </button>
+   <div class="rf05-secondary">
+    <input id="search" placeholder="Artist, track or station">
+   </div>
+  </div>
+  <div class="message" id="message"></div>
+ </section>
+</div>
+</main>
+</template>
+
+<template id="face2">
+<link rel="stylesheet" href="rf06/laboratory.css">
+<link rel="stylesheet" href="rf06/sector.css">
+<link rel="stylesheet" href="rf06/architectural.css">
+<link rel="stylesheet" href="rf06/receiver.css">
+<link rel="stylesheet" href="rf06/discover-01.css">
+<link rel="stylesheet" href="rf06/controls.css">
+
+<main class="receiver d01">
+<header>
+ <div class="brand">reeperfunk
+ <span class="model">RF 06</span></div>
+ <div class="edition">GEOGRAPHICAL TUNER</div>
+</header>
+<div class="layout">
+ <section class="world">
+  <div class="host" id="globe"></div>
+  <div class="label">WORLD SERVICE</div>
+  <div id="wheel"></div>
+  <div class="label">BROWSE</div>
+ </section>
+ <section class="directory">
+  <div class="host" id="display"></div>
+  <div class="index">
+   <div class="index-label" id="number">
+    STATION INDEX / 001
+   </div>
+   <div class="station-name" id="name"></div>
+   <div class="description" id="description"></div>
+  </div>
+  <div class="controls">
+   <button id="prev">PREV</button>
+   <button id="listen">LISTEN</button>
+   <button id="next">NEXT</button>
+   <button class="random" id="random"
+    aria-label="Random station">R</button>
+  </div>
+  <div class="rf05-shutter" id="drawer">
+   <button class="rf05-door" id="door"
+    aria-expanded="false" aria-label="Filters">
+    <span class="rf05-handle"></span>
+   </button>
+   <div class="rf05-secondary">
+    <select id="country">
+     <option value="">All countries</option>
+     <option>Germany</option>
+     <option>United Kingdom</option>
+     <option>France</option>
+     <option>USA</option>
+    </select>
+    <select id="genre">
+     <option value="">All genres</option>
+     <option>Eclectic</option>
+     <option>Electronic</option>
+     <option>Alternative</option>
+    </select>
+   </div>
+  </div>
+  <div class="message" id="message"></div>
+ </section>
+</div>
+</main>
+</template>
+
+<template id="face3">
+<link rel="stylesheet" href="rf06/laboratory.css">
+<link rel="stylesheet" href="rf06/sector.css">
+<link rel="stylesheet" href="rf06/architectural.css">
+<link rel="stylesheet" href="rf06/receiver.css">
+<link rel="stylesheet" href="rf06/stations-01.css">
+<link rel="stylesheet" href="rf06/controls.css">
+
+<main class="receiver s01">
+<header>
+ <div class="brand">reeperfunk
+ <span class="model">RF 06</span></div>
+ <div class="edition">STATION CATALOGUE</div>
+</header>
+<div class="layout">
+ <section class="catalogue">
+  <div class="optical">
+   <canvas id="screen" width="1000" height="700"
+    tabindex="0" aria-label="Station catalogue"></canvas>
+  </div>
+  <div class="rf05-shutter" id="drawer">
+   <button class="rf05-door" id="door"
+    aria-expanded="false" aria-label="Search">
+    <span class="rf05-handle"></span>
+   </button>
+   <div class="rf05-secondary">
+    <input id="search" placeholder="Search stations or locations">
+   </div>
+  </div>
+  <div class="message" id="message"></div>
+ </section>
+ <aside class="controls">
+  <div class="count" id="count"></div>
+  <div class="label">STATIONS</div>
+  <div class="modes">
+   <div class="mode" data-mode="all">
+    <button aria-pressed="true" aria-label="All"></button>ALL
+   </div>
+   <div class="mode" data-mode="favourites">
+    <button aria-pressed="false" aria-label="Favourites"></button>FAVOURITES
+   </div>
+   <div class="mode" data-mode="memory">
+    <button aria-pressed="false" aria-label="Memory"></button>MEMORY
+   </div>
+  </div>
+  <div id="wheel"></div>
+  <div class="label">INDEX</div>
+  <div class="actions">
+   <button id="listen">LISTEN</button>
+   <button id="favourite">FAVOURITE</button>
+  </div>
+ </aside>
+</div>
+</main>
+</template>
+
+<template id="face4">
+<link rel="stylesheet" href="rf06/laboratory.css">
+<link rel="stylesheet" href="rf06/sector.css">
+<link rel="stylesheet" href="rf06/architectural.css">
+<link rel="stylesheet" href="rf06/receiver.css">
+<link rel="stylesheet" href="rf06/crate-02.css">
+<link rel="stylesheet" href="rf06/controls.css">
+
+<main class="receiver c01">
+<header>
+ <div class="brand">reeperfunk
+ <span class="model">RF 06</span></div>
+ <div class="edition">RECORD ARCHIVE</div>
+</header>
+<div class="layout">
+ <section class="collection">
+  <div class="crate" id="crate"></div>
+  <div class="label" id="count">RECORD COLLECTION</div>
+  
+  <div class="controls">
+   <button id="prev">PREV</button>
+   <button id="next">NEXT</button>
+  </div>
+  <div class="rf05-shutter" id="drawer">
+   <button class="rf05-door" id="door"
+    aria-expanded="false" aria-label="Archive controls">
+    <span class="rf05-handle"></span>
+   </button>
+   <div class="rf05-secondary">
+    <input id="search" placeholder="Search collection">
+    <button id="journal">JOURNAL</button>
+    <button id="history">HISTORY</button>
+    <button id="sort">A-Z</button>
+   </div>
+  </div>
+ </section>
+ <section class="record">
+  <div class="artwork" id="artwork"
+   role="button" tabindex="0"
+   aria-label="Enlarge illustrative artwork"></div>
+  <div class="optical">
+   <canvas id="screen" width="640" height="200"></canvas>
+  </div>
+  <div class="controls">
+   <button id="open">OPEN TRACK</button>
+   <button id="remove">REMOVE</button>
+  </div>
+  <div class="message" id="message"></div>
+ </section>
+</div>
+</main>
+<div id="enlarged" role="dialog"
+ aria-label="Artwork preview"></div>
+</template>
+<script src="rf06/classic.js"></script>
+<script src="rf06/optics.js"></script>
+<script src="rf06/meters.js"></script>
+<script src="rf06/sector.js"></script>
+<script src="rf06/instruments.js"></script>
+<script src="rf06/architectural.js"></script>
+<script src="rf06/navigation.js"></script>
+<script src="rf06/radio.js"></script>
+</body></html>

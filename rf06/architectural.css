@@ -1,0 +1,156 @@
+
+.rf16-study{
+ --shell:#e7e2d3;
+ --edge:#bdb7a6;
+ --ink:#34362f;
+ --sage:#a6ad95;
+ --well:#c9c4b5;
+ --key:#ebe6d9;
+ color:var(--ink);
+ font-family:Helvetica,Arial,sans-serif;
+ max-width:100%;
+}
+.rf16-study[data-finish="sage"]{
+ --shell:#a6ad95;--edge:#838b75;--well:#8d957e;
+}
+.rf16-study[data-finish="grey"]{
+ --shell:#c4c7c2;--edge:#989e98;--well:#aeb3ae;
+}
+.rf16-study[data-finish="charcoal"]{
+ --shell:#414540;--edge:#272a26;--well:#292d28;
+ --ink:#e7e5d9;--sage:#555b50;
+}
+.rf16-study[data-finish="orange"]{
+ --shell:#c65b32;--edge:#934326;--well:#ac4c29;
+ --ink:#fff1dc;--sage:#b24c2b;
+}
+.rf16-face{
+ background:var(--shell);
+ border-radius:5px;
+ padding:12px;
+ box-shadow:inset 0 1px 2px #ffffff90,
+  0 4px 0 var(--edge),0 8px 12px #00000020;
+ box-sizing:border-box;
+}
+.rf16-wheel{
+ position:relative;width:68px;height:176px;
+ background:var(--sage);border-radius:3px;
+ cursor:ns-resize;touch-action:none;
+}
+.rf16-wheel-slot{
+ position:absolute;left:8px;top:15px;bottom:15px;
+ width:40px;border-radius:7px;
+ background:#44483e;
+ box-shadow:inset 2px 3px 6px #0008;
+ overflow:hidden;
+}
+.rf16-roller{
+ position:absolute;left:4px;right:5px;
+ top:9px;bottom:9px;border-radius:45%;
+ background:repeating-linear-gradient(
+  0deg,#c1baa7 0px,#c1baa7 2px,
+  #eee9dc 3px,#eee9dc 6px);
+ box-shadow:inset 5px 0 7px #fff8,
+  inset -5px 0 8px #0004,2px 2px 5px #0007;
+}
+.rf16-wheel-index{
+ position:absolute;left:0;top:50%;
+ width:8px;height:2px;background:#33372f;
+}
+.rf16-dial{
+ position:relative;width:120px;height:120px;
+ cursor:ns-resize;touch-action:none;
+ flex-shrink:0;
+}
+.rf16-dial svg{width:100%;height:100%;display:block;}
+.rf16-dial-recess{
+ position:absolute;left:22%;top:22%;
+ width:56%;height:56%;border-radius:50%;
+ background:var(--well);
+ box-shadow:inset 2px 3px 6px #0003,
+  0 1px 1px #fff9;
+}
+.rf16-knob{
+ position:absolute;inset:8%;
+ top:8%;bottom:8%;left:8%;right:8%;
+ border-radius:50%;background:var(--key);
+ box-shadow:inset 0 1px 2px #fff,
+  0 3px 0 #b5af9e,0 5px 7px #0004;
+}
+.rf16-pointer{
+ position:absolute;top:8%;left:49%;
+ width:2px;height:21%;background:#34362f;
+}
+.rf16-scale{
+ width:360px;max-width:100%;
+ padding:7px;background:var(--shell);
+ border-radius:4px;box-sizing:border-box;
+ cursor:ew-resize;touch-action:none;
+}
+.rf16-scale-glass{
+ background:var(--well);border-radius:2px;
+ box-shadow:inset 0 3px 7px #0003,
+  0 1px 1px #fff9;
+}
+.rf16-scale svg{display:block;width:100%;height:auto;}
+.rf16-keys{display:flex;padding:5px;}
+.rf16-study button.rf16-key{
+ flex:1;min-width:0;height:35px;
+ margin:0;padding:0 6px;
+ color:#34362f;background:var(--key);
+ border:1px solid #969183;border-radius:2px;
+ font-size:12px;
+ box-shadow:0 3px 0 #b2ac9b,0 4px 4px #0003;
+}
+.rf16-study button.rf16-key:first-child{color:#c65b32;}
+.rf16-study button.rf16-key:active,
+.rf16-study button.rf16-key.rf16-on{
+ transform:translateY(2px);
+ box-shadow:inset 0 2px 4px #0003;
+ background:#d8d2c2;
+}
+.rf16-grille{
+ min-width:90px;min-height:110px;
+ background-image:radial-gradient(
+ circle at center,#353830 0px,#353830 2.4px,
+ transparent 2.8px);
+ background-size:12px 12px;
+ background-position:0 0;
+}
+.rf16-ASM-18{width:260px;}
+.rf16-ASM-18 .rf16-face{
+ display:flex;padding:0;overflow:hidden;
+}
+.rf16-ASM-18 .rf16-grille{flex:1;margin:14px;}
+.rf16-side{
+ width:92px;background:var(--sage);
+ padding:8px 0;
+}
+.rf16-side .rf16-dial{
+ width:84px;height:84px;margin:auto;
+}
+.rf16-ASM-19{width:640px;}
+.rf16-ASM-19 .rf16-face{
+ display:flex;align-items:center;
+ padding:14px;
+}
+.rf16-ASM-19 .rf16-grille{width:130px;}
+.rf16-centre{flex:1;min-width:0;margin:0 12px;}
+.rf16-centre .rf16-scale{width:100%;}
+.rf16-ASM-19 .rf16-dial{width:100px;height:100px;}
+.rf16-ARC-17{width:220px;}
+.rf16-joint{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:5px;background:#a5aaa4;
+ padding:3px;
+}
+.rf16-tile{
+ height:75px;border-radius:3px;
+ background:var(--shell);
+ box-shadow:inset 0 1px 2px #fff9,
+  0 2px 0 var(--edge),1px 2px 3px #0005;
+}
+.rf16-DIA-22{width:92px;}
+.rf16-DIA-23{width:144px;}
+.rf16-SCL-16{width:390px;}
+.rf16-REC-17{width:310px;}

@@ -1,0 +1,71 @@
+:host{display:block;font:14px Helvetica,Arial,sans-serif;color:#40443b;text-align:left;letter-spacing:normal}
+:host([hidden]){display:none}
+button,[role=button],.mode{cursor:pointer}
+button:disabled{opacity:.52;cursor:default}
+.rf05-shutter:not(.open) .rf05-secondary{visibility:hidden}
+.receiver .rf05-shutter.open{height:auto;min-height:76px}
+.receiver .rf05-secondary{gap:4px}
+.receiver .rf05-secondary button[aria-pressed=true]{color:white;background:#55594e}
+.receiver .rf05-secondary input{min-width:0}
+.receiver .grille{cursor:zoom-in}
+.receiver .meters{cursor:pointer}
+.receiver .sleeve img,.receiver .artwork img,#enlarged img{width:100%;height:100%;object-fit:contain}
+#enlarged img{max-width:85vmin;max-height:85vmin}
+.receiver .message{min-height:12px}
+.receiver .message a{color:inherit}
+.receiver .crate{overflow-x:auto}
+.receiver .spine{flex-shrink:0}
+.receiver .optical,.rfo-housing{filter:brightness(var(--rf29d-vfd-brightness,1))}
+@media(max-width:520px){.receiver .keys button{font-size:9px;margin:0 1px}.receiver .rfi-study{--rfi-digit:16px!important}}
+.receiver .sleeve img,.receiver .artwork img{position:absolute;inset:0}
+.receiver .spine{min-width:28px;max-width:62px}
+.receiver .message a{margin-left:12px}
+main.receiver{width:100%;margin:0 auto;border-radius:2px;box-shadow:inset 0 1px #fff9,0 2px 2px #25291c3d;overflow-wrap:anywhere}
+.receiver header{margin-bottom:16px}
+.bank{display:flex;align-items:center;margin:0 -2px 22px}
+.bank button{min-width:0;margin:2px;padding:0 12px;height:30px;font:10px Helvetica,Arial,sans-serif;letter-spacing:.6px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#ede9dd;color:#41443b;border:1px solid #b8b5a7;border-radius:2px;box-shadow:0 2px #b5b1a3}
+.bank button[aria-pressed=true],.bank button:active{background:#c5c9b9;box-shadow:inset 0 2px 3px #0002;transform:translateY(1px)}
+.bank button[aria-pressed=true]:before{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:#c65b32;margin-right:4px;vertical-align:1px}
+.bank .now{margin-left:auto;max-width:30%}
+.receiver #wheel{width:38px;flex-shrink:0}
+.receiver #wheel .rf16-wheel{width:38px;height:88px}
+.receiver .rf16-wheel-slot{left:6px;top:7px;bottom:7px;width:26px}
+.receiver .rf16-roller{top:4px;bottom:4px;left:3px;right:3px}
+.receiver .rf16-wheel-index{width:6px}
+.receiver canvas,.receiver svg{max-width:100%}
+.receiver .spine span{overflow:hidden;text-overflow:ellipsis;max-height:95%}
+.receiver .rf05-secondary>*{min-width:0;max-width:100%}
+.receiver .s01,.receiver .count{box-sizing:border-box}
+.receiver .rf16-wheel,.receiver [role=slider]{touch-action:none}
+.receiver .grille,.receiver .index,.receiver header{touch-action:pan-y}
+.receiver .optical,.rfo-housing{filter:brightness(var(--rf29d-vfd-brightness,1))}
+@media(max-width:900px){
+ .bank{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-row-gap:4px}
+ .bank button{padding:0 2px;font-size:9px;letter-spacing:.2px}
+ .bank .now{grid-column:1/4;max-width:none;margin-left:2px}
+}
+@media(max-width:480px){
+ main.receiver{padding:14px}
+ .bank button{font-size:8px;letter-spacing:0}
+ .bank button[aria-pressed=true]:before{display:none}
+ .bank button[aria-pressed=true]{border-bottom:2px solid #c65b32}
+ .receiver .rf16-key{padding:0;font-size:10px}
+ .receiver .rf16-keys{gap:2px}
+ .oa03 .control-row button{padding:0;margin:0 1px}
+ .oa03 #wheel{margin-left:4px}
+ .receiver .keys{padding-left:2px}
+ .receiver .keys button{padding:0;font-size:8px}
+ .receiver .rfi-study{--rfi-digit:14px!important}
+ .s01 .mode{margin-right:8px;font-size:9px}
+}
+.receiver .rf16-key{white-space:nowrap;overflow-wrap:normal;padding:0 1px}
+.receiver .message select{display:block;max-width:100%;margin-top:8px;color:inherit;background:#eeece0;border:1px solid #b8b5a7;padding:5px}
+.receiver .rf16-study button.rf16-key{white-space:nowrap;padding:0 1px}
+@media(max-width:420px){.receiver .rf16-study button.rf16-key{font-size:10px}}
+@media (orientation:landscape) and (max-height:800px){
+ main.receiver{padding:18px}
+ .receiver header{margin-bottom:8px}
+ .bank{margin-bottom:14px}
+ .receiver .rf05-shutter{margin-top:14px}
+}
+.receiver #monitor,.s01 #screen{touch-action:pan-x pinch-zoom}

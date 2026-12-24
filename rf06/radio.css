@@ -1,0 +1,20 @@
+html.rf,html.rf body{
+ display:block!important;width:100%!important;height:auto!important;min-height:100vh!important;
+ padding:0!important;margin:0!important;background:#c9ccc4!important;overflow:auto!important;
+}
+.rf #night,.rf #shadeScreen{display:none!important}
+#rf06 {display:none}
+.rf #rf06{display:block;color:#40443b;font:14px Helvetica,Arial,sans-serif;padding:24px 20px 46px}
+#returnRF{position:fixed;bottom:8px;right:8px;z-index:9999;background:#c65b32;color:white}
+.rf #returnRF{display:none}
+.rf[data-rf-lighting=night] body{background:#555950!important}
+#memoryConfirm:not([hidden]){display:flex!important;position:fixed!important;inset:0!important;z-index:10000}
+.rf #rf06{max-width:1132px;margin:0 auto;padding:16px;box-sizing:border-box}
+.rf [data-face]{display:block;margin:0;scroll-margin-top:8px}
+.rf [data-face]+[data-face]{margin-top:4px}
+@media(max-width:700px){.rf #rf06{padding:7px}}
+html.rf{scroll-behavior:auto!important;overflow-anchor:none;overscroll-behavior-y:none}
+.rf #rf06{padding-top:8px;padding-bottom:8px}
+@media (orientation:landscape) and (max-height:850px){
+ .rf #rf06{max-width:1132px;max-width:clamp(724px,126vh,1132px)}
+}
